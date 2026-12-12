@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router';
 import App from '../../../../src/App';
 import { ProvedorApp } from '../../../../src/estado';
 import { garantirCategoriasIniciais } from '../../../../src/modulos/financas/nucleo/categoriasIniciais';
+import { confirmarOcorrencia, pularOcorrencia } from '../../../../src/modulos/financas/nucleo/acoes';
 import { carregarFinancas } from '../../../../src/modulos/financas/nucleo/dados';
 import type { Conta, Movimentacao, Ocorrencia } from '../../../../src/modulos/financas/nucleo/modelo';
 import { repositoriosFinancas } from '../../../../src/modulos/financas/nucleo/repositorios';
@@ -290,4 +291,52 @@ test('a folha cria as categorias iniciais num banco novo', async () => {
   await repositoriosFinancas(db).contas.criar(conta('Nubank', 0));
   const { folha } = await abrirFolha(db);
   expect(await within(folha).findByRole('radio', { name: 'Moradia' })).toBeInTheDocument();
+});
+
+test('movimentações ignoradas não contam para conta, categorias nem descrições', async () => {
+  const { db, ids } = await comContas('Nubank', 'Carteira');
+  const repos = repositoriosFinancas(db);
+  await repos.movimentacoes.criar({ tipo: 'despesa', valor: 100, data: hojeISO(), descricao: 'Pão', contaId: ids[0], categoriaId: 'cat:compras', situacao: 'efetivada' });
+  const regra = await repos.recorrencias.criar({
+    tipo: 'despesa', valor: 500, descricao: 'Academia', contaId: ids[1], categoriaId: 'cat:lazer', frequencia: 'mensal', inicio: hojeISO(), geraDesde: hojeISO(),
+  });
+  // Pular a ocorrência grava uma movimentação ignorada, depois da real.
+  await pularOcorrencia(db, { id: `rec:${regra.id}:${hojeISO()}`, data: hojeISO(), regra });
+  const { folha } = await abrirFolha(db);
+  expect(within(folha).getByLabelText('Conta')).toHaveValue(ids[0]);
+  const grupo = within(folha).getByRole('group', { name: 'Categoria' });
+  const nomes = within(grupo).getAllByRole('radio').map((r) => r.closest('label')!.textContent);
+  expect(nomes[0]).toBe('Compras');
+  const lista = document.getElementById(within(folha).getByLabelText('Descrição').getAttribute('list')!)!;
+  expect([...lista.querySelectorAll('option')].map((o) => o.value)).toEqual(['Pão']);
+});
+
+test('excluir uma movimentação de recorrência a marca como ignorada, com aviso próprio', async () => {
+  const { db, ids } = await comContas('Nubank');
+  const regra = await repositoriosFinancas(db).recorrencias.criar({
+    tipo: 'despesa', valor: 500, descricao: 'Academia', contaId: ids[0], frequencia: 'mensal', inicio: hojeISO(), geraDesde: hojeISO(),
+  });
+  const oc = { id: `rec:${regra.id}:${hojeISO()}`, data: hojeISO(), regra };
+  await confirmarOcorrencia(db, oc);
+  const mov = (await movs(db))[0];
+  const user = userEvent.setup();
+  renderComAbridor(db, { mov });
+  await user.click(screen.getByRole('button', { name: 'Abrir' }));
+  const folha = await screen.findByRole('dialog');
+  await user.click(within(folha).getByRole('button', { name: 'Excluir' }));
+  expect(within(folha).getByText(/a recorrência continua nos outros meses/)).toBeInTheDocument();
+  const sim = within(folha).getByRole('button', { name: 'Sim, excluir' });
+  expect(sim).toHaveFocus();
+  await user.dblClick(sim);
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect((await movs(db))).toEqual([expect.objectContaining({ id: oc.id, situacao: 'ignorada' })]);
+});
+
+test('rota desconhecida dentro de Finanças volta ao Resumo', async () => {
+  const { db } = await comContas('Nubank');
+  window.location.hash = '#/financas/nada';
+  render(<App db={db} motor={null} />);
+  const abas = await screen.findByRole('navigation', { name: 'Seções de Finanças' });
+  await waitFor(() => expect(within(abas).getByRole('link', { name: 'Resumo' })).toHaveAttribute('aria-current', 'page'));
+  expect(window.location.hash).toBe('#/financas');
 });

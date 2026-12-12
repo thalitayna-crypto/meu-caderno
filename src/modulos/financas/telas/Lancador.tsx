@@ -58,6 +58,9 @@ const QUANTAS_CATEGORIAS = 6;
 const QUANTAS_DESCRICOES = 20;
 const ERRO_VALOR = 'Informe um valor maior que zero.';
 
+/** Pulos e exclusões de recorrência ficam gravados como `ignorada`: não são uso real. */
+const reais = (dados: DadosFinancas) => dados.movimentacoes.filter((m) => m.situacao !== 'ignorada');
+
 /** Centavos no formato que o campo aceita de volta: 150000 → "1500,00". */
 const centavosParaCampo = (c: number) => (c / 100).toFixed(2).replace('.', ',');
 
@@ -65,7 +68,7 @@ const centavosParaCampo = (c: number) => (c / 100).toFixed(2).replace('.', ',');
 function categoriasPorUso(dados: DadosFinancas, natureza: 'despesa' | 'receita', hoje: DiaISO): Categoria[] {
   const desde = somarDias(hoje, -90);
   const uso = new Map<string, number>();
-  for (const m of dados.movimentacoes) {
+  for (const m of reais(dados)) {
     if (m.categoriaId && m.data > desde && m.data <= hoje) uso.set(m.categoriaId, (uso.get(m.categoriaId) ?? 0) + 1);
   }
   return dados.categorias
@@ -76,13 +79,13 @@ function categoriasPorUso(dados: DadosFinancas, natureza: 'despesa' | 'receita',
 /** A conta da movimentação criada por último, se ainda ativa; senão a primeira conta. */
 function contaPadrao(dados: DadosFinancas): string {
   const ativas = new Set(dados.contas.filter((c) => !c.arquivada).map((c) => c.id));
-  const ultima = dados.movimentacoes.filter((m) => ativas.has(m.contaId)).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))[0];
+  const ultima = reais(dados).filter((m) => ativas.has(m.contaId)).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))[0];
   return ultima?.contaId ?? [...dados.contas].filter((c) => !c.arquivada).sort((a, b) => a.ordem - b.ordem)[0]?.id ?? '';
 }
 
 function descricoesRecentes(dados: DadosFinancas): string[] {
   const vistas = new Set<string>();
-  for (const m of [...dados.movimentacoes].sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))) {
+  for (const m of reais(dados).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))) {
     const d = m.descricao.trim();
     if (d) vistas.add(d);
     if (vistas.size === QUANTAS_DESCRICOES) break;
@@ -164,6 +167,8 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
   const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const campoValor = useRef<HTMLInputElement>(null);
+  // Guarda contra clique duplo: o estado `salvando` só desabilita os botões no próximo render.
+  const ocupado = useRef(false);
   const ids = { valor: useId(), conta: useId(), destino: useId(), data: useId(), descricao: useId(), sugestoes: useId(), erro: useId(), aviso: useId() };
 
   useEffect(() => campoValor.current?.focus(), []);
@@ -189,6 +194,7 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
   };
 
   const salvar = async (outro: boolean) => {
+    if (ocupado.current) return;
     let centavos = 0;
     try { centavos = paraCentavos(valor); } catch { /* texto que não é valor: mesma mensagem do zero */ }
     const invalido =
@@ -198,6 +204,7 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
       : null;
     setErro(invalido);
     if (invalido) return;
+    ocupado.current = true;
     setSalvando(true);
     const campos = {
       tipo,
@@ -218,10 +225,11 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
       }
     } catch (e) {
       setErro(e instanceof ErroFinancas ? e.message : 'Não deu para salvar. Tente de novo.');
-      setSalvando(false);
       return;
+    } finally {
+      ocupado.current = false;
+      setSalvando(false);
     }
-    setSalvando(false);
     if (!outro) return onFechar();
     setValor('');
     setDescricao('');
@@ -231,12 +239,17 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
   };
 
   const excluir = async () => {
-    if (!mov) return;
+    if (!mov || ocupado.current) return;
+    ocupado.current = true;
+    setSalvando(true);
     try {
       await excluirMovimentacao(db, mov);
       onFechar();
     } catch {
       setErro('Não deu para excluir. Tente de novo.');
+      setSalvando(false);
+    } finally {
+      ocupado.current = false;
     }
   };
 
@@ -334,7 +347,7 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
               : 'Excluir este lançamento? Não dá para desfazer.'}
           </p>
           <div className="acoes">
-            <Botao variante="perigo" onClick={() => void excluir()}>Sim, excluir</Botao>
+            <Botao variante="perigo" autoFocus disabled={salvando} onClick={() => void excluir()}>Sim, excluir</Botao>
             <Botao variante="secundario" onClick={() => setConfirmandoExclusao(false)}>Cancelar</Botao>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from 'react-router';
+import { Navigate, NavLink, Route, Routes } from 'react-router';
 import { useLancador } from './Lancador';
 import './financas.css';
 
@@ -35,7 +35,7 @@ export function Financas() {
           <Route path="contas" element={<TituloDaAba titulo="Contas" />} />
           <Route path="categorias" element={<TituloDaAba titulo="Categorias" />} />
           <Route path="recorrentes" element={<TituloDaAba titulo="Recorrentes" />} />
-          <Route path="*" element={<TituloDaAba titulo="Resumo" />} />
+          <Route path="*" element={<Navigate to="/financas" replace />} />
         </Routes>
       </div>
       <button type="button" className="botao botao-principal lancar" onClick={() => abrir()}>Lançar</button>
