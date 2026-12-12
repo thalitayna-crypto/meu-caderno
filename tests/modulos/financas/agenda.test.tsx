@@ -62,11 +62,9 @@ test('título cai para o nome da categoria, depois para Lançamento e Transferê
   await movimentacoes.criar({ ...mov, descricao: '', data: '2026-12-11', situacao: 'prevista' });
   await movimentacoes.criar({ ...mov, tipo: 'transferencia', descricao: '', contaDestinoId: 'c2', data: '2026-12-12', situacao: 'prevista' });
   const r = formatarReais(150000);
-  expect((await fonteFinancas.itens('2026-12-01', '2026-12-31', db)).map((i) => i.titulo)).toEqual([
-    `Mercado (${r})`,
-    `Lançamento (${r})`,
-    `Transferência (${r})`,
-  ]);
+  const titulos = (await fonteFinancas.itens('2026-12-01', '2026-12-31', db)).map((i) => i.titulo);
+  // A fonte não garante ordem (itensNoIntervalo é quem ordena).
+  expect([...titulos].sort()).toEqual([`Lançamento (${r})`, `Mercado (${r})`, `Transferência (${r})`].sort());
 });
 
 test('a tela Hoje mostra o item de finanças em "Agenda de hoje"', async () => {
