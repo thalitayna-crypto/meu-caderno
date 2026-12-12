@@ -1,6 +1,6 @@
 # Finanças, etapa 2a: contas, movimentações e painel
 
-Data: 2026-12-12. Situação: aguardando aprovação.
+Data: 2026-12-12. Situação: aprovado em 2026-12-12.
 Base: Fundação publicada em https://thalitayna-crypto.github.io/meu-caderno/ (spec `2026-12-12-fundacao-design.md`).
 
 ## 1. Intenção
