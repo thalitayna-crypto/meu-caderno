@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { contarPorDia, diaDoItem, itensNoIntervalo, type ItemDeAgenda } from '../nucleo/agenda';
 import { hojeISO, horaLocal, saudacaoPara, semanaDe } from '../nucleo/datas';
 import { useApp, useConsulta, usePreferencias } from '../estado';
+import { CartaoDisponivel } from '../modulos/financas/telas/CartaoDisponivel';
 import { areaPorId } from '../visual/areas';
 import { CartaoSaudacao } from '../visual/componentes/CartaoSaudacao';
 import { EstadoVazio } from '../visual/componentes/EstadoVazio';
@@ -54,6 +55,7 @@ export function Hoje() {
       <CartaoSaudacao saudacao={saudacaoPara(horaLocal(agora))} nome={prefs.nome} dia={hoje} resumo={resumoDoDia(deHoje.length)} />
       <SemanaRastro dias={semana} hoje={hoje} marcas={contarPorDia(itens)} />
       <div className="hoje-corpo">
+        {!prefs.areasOcultas.includes('financas') && <CartaoDisponivel hoje={hoje} />}
         <MolduraAgenda titulo="Agenda de hoje">
           {deHoje.length ? (
             <ul>{deHoje.map((i) => <Compromisso key={i.chave} item={i} />)}</ul>

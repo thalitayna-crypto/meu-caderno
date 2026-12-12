@@ -35,3 +35,19 @@ label.botao { display: inline-block; }
 .boas-vindas-passos { width: 100%; text-align: left; border-top: 1px dashed var(--tracejado); padding: 16px 0 6px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 .boas-vindas-passos .titulo-secao { margin-bottom: 2px; }
 .boas-vindas-cartao .acoes { margin-top: 16px; justify-content: center; }
+
+/* Hoje: cartão de Finanças ao lado da agenda; empilhados no celular */
+.hoje-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+.hoje-corpo > .cartao-disponivel { grid-column: 2; grid-row: 1; }
+.hoje-corpo > :not(.cartao-disponivel) { grid-column: 1; grid-row: 1; }
+.cartao-disponivel {
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  background: #FCE1E9; border-radius: var(--raio); padding: 20px 22px;
+}
+.cartao-disponivel-titulo { font-size: 15px; font-weight: 700; color: var(--cacau); }
+.cartao-disponivel .a-confirmar-item { background: var(--leite); }
+@media (max-width: 899px) {
+  .hoje-corpo { grid-template-columns: minmax(0, 1fr); }
+  .hoje-corpo > .cartao-disponivel, .hoje-corpo > :not(.cartao-disponivel) { grid-column: 1; grid-row: auto; }
+  .hoje-corpo > .cartao-disponivel { order: -1; }
+}
