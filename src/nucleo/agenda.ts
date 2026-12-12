@@ -4,6 +4,7 @@
  * Hoje só leem por aqui.
  */
 import type { AreaId } from '../visual/areas';
+import type { Banco } from './banco/banco';
 import { type DiaISO, hojeISO } from './datas';
 
 export interface ItemDeAgenda {
@@ -21,7 +22,7 @@ export interface ItemDeAgenda {
 
 export interface FonteDeAgenda {
   modulo: AreaId;
-  itens(inicio: DiaISO, fim: DiaISO): Promise<ItemDeAgenda[]>;
+  itens(inicio: DiaISO, fim: DiaISO, db: Banco): Promise<ItemDeAgenda[]>;
 }
 
 const fontes = new Set<FonteDeAgenda>();
@@ -38,8 +39,8 @@ export function diaDoItem(item: ItemDeAgenda): DiaISO {
 }
 
 /** Todos os itens de todas as fontes entre os dois dias (inclusive), ordenados por início. */
-export async function itensNoIntervalo(inicio: DiaISO, fim: DiaISO): Promise<ItemDeAgenda[]> {
-  const listas = await Promise.all([...fontes].map((f) => f.itens(inicio, fim)));
+export async function itensNoIntervalo(inicio: DiaISO, fim: DiaISO, db: Banco): Promise<ItemDeAgenda[]> {
+  const listas = await Promise.all([...fontes].map((f) => f.itens(inicio, fim, db)));
   const unicos = new Map<string, ItemDeAgenda>();
   for (const item of listas.flat()) if (!unicos.has(item.chave)) unicos.set(item.chave, item);
   const chaveDeOrdem = (i: ItemDeAgenda) => (i.diaInteiro || i.inicio.length === 10 ? `${diaDoItem(i)}T00:00:00.000Z` : new Date(i.inicio).toISOString());

@@ -1,4 +1,5 @@
 import { HashRouter, Route, Routes } from 'react-router';
+import './modulos/financas';
 import { Casco } from './casco/Casco';
 import { ProvedorApp, useApp, useConsulta } from './estado';
 import { banco as bancoPadrao, lerMeta, type Banco } from './nucleo/banco/banco';

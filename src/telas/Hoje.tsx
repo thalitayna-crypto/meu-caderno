@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { contarPorDia, diaDoItem, itensNoIntervalo, type ItemDeAgenda } from '../nucleo/agenda';
 import { hojeISO, horaLocal, saudacaoPara, semanaDe } from '../nucleo/datas';
-import { useConsulta, usePreferencias } from '../estado';
+import { useApp, useConsulta, usePreferencias } from '../estado';
 import { areaPorId } from '../visual/areas';
 import { CartaoSaudacao } from '../visual/componentes/CartaoSaudacao';
 import { EstadoVazio } from '../visual/componentes/EstadoVazio';
@@ -39,11 +39,12 @@ function useAgora(): Date {
 }
 
 export function Hoje() {
+  const { db } = useApp();
   const agora = useAgora();
   const hoje = hojeISO(agora);
   const prefs = usePreferencias();
   const semana = semanaDe(hoje, prefs?.primeiroDia ?? 'segunda');
-  const itens = useConsulta(() => itensNoIntervalo(semana[0], semana[6]), [semana[0], semana[6]]);
+  const itens = useConsulta(() => itensNoIntervalo(semana[0], semana[6], db), [semana[0], semana[6], db]);
 
   if (!prefs || !itens) return null;
   const deHoje = itens.filter((i) => diaDoItem(i) === hoje);
