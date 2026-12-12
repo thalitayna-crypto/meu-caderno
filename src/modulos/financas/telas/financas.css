@@ -53,3 +53,29 @@
 .lancamento-acoes { margin-top: 4px; }
 .lancamento-sem-contas { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .lancamento-sem-contas a.botao { text-decoration: none; }
+
+/* Movimentações */
+.movimentacoes { display: flex; flex-direction: column; gap: 18px; }
+.filtros { display: flex; flex-direction: column; gap: 14px; }
+.filtros .campo { border: 0; padding: 0; margin: 0; min-width: 0; }
+.filtros-datas, .filtros-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.filtros select, .filtros input[type="date"], .filtros input[type="search"] {
+  width: 100%; max-width: none; border: 1.5px solid var(--linha); border-radius: 14px; padding: 10px 14px; background: #fff;
+}
+.dia { display: flex; flex-direction: column; gap: 8px; }
+.dia-cabecalho { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.dia-titulo { margin: 0; font-size: 15px; font-weight: 700; color: var(--vinho); text-transform: capitalize; }
+.dia-total { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.linhas, .a-confirmar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.linha, .a-confirmar-item { background: #fff; border-radius: 20px; box-shadow: inset 0 0 0 1.5px #FCE1E9; padding: 4px; }
+.linha-corpo { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; text-align: left; }
+.linha-toque { border: 0; background: none; border-radius: 16px; color: inherit; font: inherit; cursor: pointer; }
+.linha-toque:hover { background: #FCE1E9; }
+.linha-texto { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.linha-descricao { font-weight: 700; }
+.linha-detalhe { flex-basis: 100%; font-size: 13px; opacity: .8; order: 3; }
+.linha-valor { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.linha-valor-receita { color: var(--vinho); }
+.linha-acoes { padding: 0 14px 10px; }
+.a-confirmar-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.a-confirmar-texto { display: flex; flex-direction: column; font-size: 14px; }

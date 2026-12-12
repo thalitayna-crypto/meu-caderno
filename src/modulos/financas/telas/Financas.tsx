@@ -1,5 +1,6 @@
 import { Navigate, NavLink, Route, Routes } from 'react-router';
 import { useLancador } from './Lancador';
+import { Movimentacoes } from './Movimentacoes';
 import './financas.css';
 
 const ABAS = [
@@ -31,7 +32,7 @@ export function Financas() {
       <div className="pagina-corpo">
         <Routes>
           <Route index element={<TituloDaAba titulo="Resumo" />} />
-          <Route path="movimentacoes" element={<TituloDaAba titulo="Movimentações" />} />
+          <Route path="movimentacoes" element={<Movimentacoes />} />
           <Route path="contas" element={<TituloDaAba titulo="Contas" />} />
           <Route path="categorias" element={<TituloDaAba titulo="Categorias" />} />
           <Route path="recorrentes" element={<TituloDaAba titulo="Recorrentes" />} />
