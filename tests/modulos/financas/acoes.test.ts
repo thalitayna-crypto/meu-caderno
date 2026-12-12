@@ -282,3 +282,94 @@ test('excluir categoria em uso sem destino é recusado', async () => {
   await excluirCategoria(db, 'vazia', undefined, dados);
   expect(await r.categorias.obter('vazia')).toBeUndefined();
 });
+
+test('editar regra com confirmação fora de ordem não duplica a ocorrência confirmada', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db);
+  const nov = (await pendentes(db, '2026-11-01', '2026-11-30'))[0];
+  await confirmarOcorrencia(db, nov);
+  await editarRecorrencia(db, r, { valor: 170000 }, (await carregarFinancas(db)).resolvidas, HOJE);
+
+  const regras = await repositoriosFinancas(db).recorrencias.listar();
+  const nova = regras.find((x) => x.id !== r.id)!;
+  expect(regras.find((x) => x.id === r.id)?.fim).toBe('2026-12-04');
+  const lista = await pendentes(db, '2026-10-01', '2026-12-31');
+  expect(lista.map((o) => o.id)).toEqual([`rec:${r.id}:2026-10-05`, `rec:${nova.id}:2026-12-05`]);
+  expect(lista.map((o) => o.regra.valor)).toEqual([150000, 170000]);
+});
+
+test('editar regra encerrada não a revive', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { fim: '2026-11-30' });
+  await confirmarOcorrencia(db, (await pendentes(db, '2026-10-01', '2026-10-31'))[0]);
+  await editarRecorrencia(db, r, { valor: 170000, inicio: '2026-12-20' }, (await carregarFinancas(db)).resolvidas, HOJE);
+
+  const regras = await repositoriosFinancas(db).recorrencias.listar();
+  expect(regras).toHaveLength(1);
+  expect(regras[0]).toMatchObject({ valor: 170000, fim: '2026-11-30', inicio: '2026-10-05' });
+  expect(await pendentes(db, '2026-12-01', '2027-12-31')).toHaveLength(0);
+});
+
+test('a regra nova da divisão herda o fim da antiga', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { fim: '2027-02-28' });
+  await confirmarOcorrencia(db, (await pendentes(db, '2026-10-01', '2026-10-31'))[0]);
+  await editarRecorrencia(db, r, { valor: 170000 }, (await carregarFinancas(db)).resolvidas, HOJE);
+  const nova = (await repositoriosFinancas(db).recorrencias.listar()).find((x) => x.id !== r.id)!;
+  expect(nova).toMatchObject({ geraDesde: '2026-12-05', fim: '2027-02-28' });
+});
+
+test('editar regra para transferência descarta a categoria', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db);
+  await editarRecorrencia(db, r, { tipo: 'transferencia', contaDestinoId: 'c2' }, new Set(), HOJE);
+  const atual = (await repositoriosFinancas(db).recorrencias.obter(r.id))!;
+  expect(atual).toMatchObject({ tipo: 'transferencia', contaDestinoId: 'c2' });
+  expect(atual.categoriaId).toBeUndefined();
+});
+
+test('reativar regra que tinha fim mantém o fim', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { fim: '2027-03-31' });
+  await pausarRecorrencia(db, r, '2026-10-01');
+  await reativarRecorrencia(db, (await repositoriosFinancas(db).recorrencias.obter(r.id))!, HOJE);
+  const regras = await repositoriosFinancas(db).recorrencias.listar();
+  expect(regras.find((x) => x.id === r.id)?.fim).toBe('2026-09-30');
+  expect(regras.find((x) => x.id !== r.id)?.fim).toBe('2027-03-31');
+  expect((await pendentes(db, '2026-12-01', '2027-12-31')).map((o) => o.data)).toEqual(['2027-01-05', '2027-02-05', '2027-03-05']);
+});
+
+test('excluir categoria movendo para ela mesma ou para uma subcategoria é recusado', async () => {
+  const db = await bancoPronto();
+  const r = repositoriosFinancas(db);
+  const cat = { natureza: 'despesa' as const, cor: '#000', ordem: 0, arquivada: false };
+  await r.categorias.criar({ ...cat, nome: 'Casa' }, 'casa');
+  await r.categorias.criar({ ...cat, nome: 'Luz', paiId: 'casa' }, 'luz');
+  await criarRegra(db, { categoriaId: 'casa' });
+  const dados = await carregarFinancas(db);
+  for (const destino of ['casa', 'luz']) {
+    await expect(excluirCategoria(db, 'casa', destino, dados)).rejects.toThrow('Escolha uma categoria de destino fora da que será excluída.');
+  }
+  expect(await r.categorias.obter('luz')).toBeDefined();
+});
+
+test('reativar não estende o fim que vinha antes da pausa', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { inicio: '2026-08-20', geraDesde: '2026-08-20', fim: '2026-09-15' });
+  await pausarRecorrencia(db, r, '2026-10-01');
+  await reativarRecorrencia(db, (await repositoriosFinancas(db).recorrencias.obter(r.id))!, HOJE);
+  expect((await repositoriosFinancas(db).recorrencias.obter(r.id))?.fim).toBe('2026-09-15');
+  expect((await pendentes(db, '2026-08-01', '2027-12-31')).map((o) => o.data)).toEqual(['2026-08-20']);
+});
+
+test('ocorrência atrasada de mês anterior continua na regra antiga ao editar', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db);
+  await confirmarOcorrencia(db, (await pendentes(db, '2026-10-01', '2026-10-31'))[0]);
+  await editarRecorrencia(db, r, { valor: 170000 }, (await carregarFinancas(db)).resolvidas, HOJE);
+  const lista = await pendentes(db, '2026-10-01', '2026-12-31');
+  expect(lista.map((o) => [o.data, o.regra.valor])).toEqual([
+    ['2026-11-05', 150000],
+    ['2026-12-05', 170000],
+  ]);
+});

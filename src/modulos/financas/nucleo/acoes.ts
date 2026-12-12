@@ -1,6 +1,6 @@
 import type { Banco } from '../../../nucleo/banco/banco';
 import type { RegistroBase } from '../../../nucleo/banco/tipos';
-import { type DiaISO, somarDias } from '../../../nucleo/datas';
+import { type DiaISO, mesDe, primeiroDiaDoMes, somarDias } from '../../../nucleo/datas';
 import type { DadosFinancas } from './dados';
 import { type Movimentacao, type Ocorrencia, type Recorrencia, type TipoMov, idDaOcorrencia } from './modelo';
 import { proximaOcorrencia } from './recorrencia';
@@ -110,36 +110,57 @@ export async function pularOcorrencia(db: Banco, oc: Ocorrencia): Promise<void> 
   await repositoriosFinancas(db).movimentacoes.criar({ ...movimentacaoDaOcorrencia(oc), situacao: 'ignorada' }, oc.id);
 }
 
+
 type MudancasRecorrencia = Partial<Pick<Recorrencia, 'tipo' | 'valor' | 'descricao' | 'contaId' | 'contaDestinoId' | 'categoriaId' | 'frequencia' | 'inicio'>>;
+/** Aplica a regra de tipo às mudanças: transferência perde a categoria; os outros tipos, a conta de destino. */
+function mudancasNormalizadas(regra: Recorrencia, mudancas: MudancasRecorrencia): MudancasRecorrencia {
+  const tipo = mudancas.tipo ?? regra.tipo;
+  const destino = 'contaDestinoId' in mudancas ? mudancas.contaDestinoId : regra.contaDestinoId;
+  const categoria = 'categoriaId' in mudancas ? mudancas.categoriaId : regra.categoriaId;
+  return { ...mudancas, ...camposDoTipo(tipo, destino, categoria) };
+}
+
+const menorDia = (a: DiaISO, b: DiaISO | undefined) => (b !== undefined && b < a ? b : a);
 
 /**
- * Sem ocorrência resolvida, a regra muda no lugar. Com alguma, a regra se divide na próxima
- * ocorrência em aberto: o que já foi confirmado ou pulado continua preso à regra antiga.
+ * Sem ocorrência resolvida, a regra muda no lugar. Com alguma, a regra se divide na primeira
+ * ocorrência depois da última resolvida e a partir do mês de hoje: o passado (confirmado, pulado ou
+ * ainda atrasado) continua preso à regra antiga, com os valores antigos.
  */
-export async function editarRecorrencia(db: Banco, regra: Recorrencia, mudancas: MudancasRecorrencia, resolvidas: Set<string>, _hoje: DiaISO): Promise<void> {
-  // A divisão depende só das ocorrências resolvidas; `hoje` fica no contrato para as telas.
+export async function editarRecorrencia(db: Banco, regra: Recorrencia, mudancas: MudancasRecorrencia, resolvidas: Set<string>, hoje: DiaISO): Promise<void> {
   const repos = repositoriosFinancas(db);
+  const normalizadas = mudancasNormalizadas(regra, mudancas);
   const prefixo = idDaOcorrencia(regra.id, '');
-  const temResolvida = [...resolvidas].some((id) => id.startsWith(prefixo));
-  const d0 = temResolvida ? proximaOcorrencia(regra, resolvidas, regra.geraDesde) : undefined;
-  if (!d0) {
-    await repos.recorrencias.atualizar(regra.id, mudancas);
+  const datasResolvidas = [...resolvidas].filter((id) => id.startsWith(prefixo)).map((id) => id.slice(prefixo.length));
+  if (datasResolvidas.length === 0) {
+    await repos.recorrencias.atualizar(regra.id, normalizadas);
     return;
   }
-  await repos.recorrencias.atualizar(regra.id, { fim: somarDias(d0, -1) });
-  const { fim: _fim, ...antiga } = semBase(regra);
-  await repos.recorrencias.criar(semVazios({ ...antiga, ...mudancas, geraDesde: d0 }));
+  const ultimaResolvida = datasResolvidas.reduce((a, b) => (a > b ? a : b));
+  const corte = [primeiroDiaDoMes(mesDe(hoje)), somarDias(ultimaResolvida, 1)].reduce((a, b) => (a > b ? a : b));
+  const d0 = proximaOcorrencia(regra, resolvidas, corte);
+  if (!d0) {
+    // Nada mais a gerar: só os campos que não mexem nas datas mudam, para a regra não renascer.
+    const { inicio: _i, frequencia: _f, ...semDatas } = normalizadas;
+    await repos.recorrencias.atualizar(regra.id, semDatas);
+    return;
+  }
+  await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(d0, -1), regra.fim) });
+  await repos.recorrencias.criar(semVazios({ ...semBase(regra), ...normalizadas, geraDesde: d0 }));
 }
 
 export async function pausarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
   await repositoriosFinancas(db).recorrencias.atualizar(regra.id, { pausadaDesde: hoje });
 }
 
-/** Encerra a regra pausada na véspera da pausa e começa outra a partir de hoje: o período pausado não volta. */
+/**
+ * Encerra a regra pausada na véspera da pausa (ou antes, se já tinha fim) e começa outra a
+ * partir de hoje, com o mesmo fim: o período pausado não volta.
+ */
 export async function reativarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
   if (!regra.pausadaDesde) return;
   const repos = repositoriosFinancas(db);
-  await repos.recorrencias.atualizar(regra.id, { fim: somarDias(regra.pausadaDesde, -1) });
+  await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(regra.pausadaDesde, -1), regra.fim) });
   const { pausadaDesde: _p, ...antiga } = semBase(regra);
   await repos.recorrencias.criar(semVazios({ ...antiga, geraDesde: hoje }));
 }
@@ -167,6 +188,7 @@ export async function excluirConta(db: Banco, contaId: string, dados: DadosFinan
 export async function excluirCategoria(db: Banco, id: string, destinoId: string | undefined, dados: DadosFinancas): Promise<void> {
   const repos = repositoriosFinancas(db);
   const ids = new Set([id, ...dados.categorias.filter((c) => c.paiId === id).map((c) => c.id)]);
+  if (destinoId && ids.has(destinoId)) throw new ErroFinancas('Escolha uma categoria de destino fora da que será excluída.');
   const movs = dados.movimentacoes.filter((m) => m.categoriaId && ids.has(m.categoriaId));
   const regras = dados.recorrencias.filter((r) => r.categoriaId && ids.has(r.categoriaId));
   if (movs.length + regras.length > 0) {
