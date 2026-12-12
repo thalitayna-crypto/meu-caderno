@@ -1,0 +1,55 @@
+/* Finanças: cor da área #E46F8E, tom #FCE1E9. */
+
+/* Abas em pílula */
+.abas { display: flex; gap: 8px; padding: 4px var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
+.aba {
+  flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
+  color: var(--cacau); background: #fff; box-shadow: inset 0 0 0 1.5px var(--linha);
+}
+.aba:hover { background: #FCE1E9; }
+.aba[aria-current="page"] { background: #E46F8E; color: #fff; box-shadow: none; }
+
+/* Botão "Lançar": fixo no canto; no celular, acima da barra inferior. */
+.lancar {
+  position: fixed; right: 32px; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 15;
+  padding: 14px 26px; font-size: 16px; box-shadow: 0 10px 24px rgba(122, 31, 61, .28);
+}
+@media (max-width: 899px) { .lancar { right: 20px; bottom: calc(108px + env(safe-area-inset-bottom)); } }
+
+/* Folha de lançamento: sobe de baixo no celular, centralizada no computador. */
+.folha-fundo {
+  position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(91, 58, 51, .35);
+}
+.folha-lancamento {
+  width: 100%; max-width: 520px; max-height: calc(100dvh - 40px); overflow-y: auto;
+  background: var(--leite); color: var(--cacau); border-radius: var(--raio); box-shadow: var(--sombra); padding: 24px 24px 22px;
+}
+@media (max-width: 899px) {
+  .folha-fundo { align-items: flex-end; padding: 0; }
+  .folha-lancamento { border-radius: var(--raio) var(--raio) 0 0; max-height: 92dvh; padding: 22px 18px calc(20px + env(safe-area-inset-bottom)); }
+}
+
+.lancamento { display: flex; flex-direction: column; gap: 16px; }
+.lancamento-valor {
+  display: flex; align-items: baseline; gap: 8px; padding: 8px 18px; border-radius: 20px; background: #fff;
+  border: 1.5px solid #FCE1E9; font-family: var(--fonte-titulo); color: var(--vinho);
+}
+.lancamento-valor span { font-size: 20px; font-weight: 600; }
+.lancamento .campo .lancamento-valor input {
+  flex: 1; min-width: 0; max-width: none; border: 0; border-radius: 0; padding: 0; background: none; font-family: inherit; font-size: 30px; font-weight: 600; color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.lancamento-valor:focus-within { border-color: #E46F8E; }
+.lancamento .campo .lancamento-valor input:focus-visible { outline: none; }
+.lancamento-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.lancamento select, .lancamento input[type="date"] {
+  border: 1.5px solid var(--linha); border-radius: 14px; padding: 10px 14px; background: #fff;
+}
+.lancamento .campo input[type="text"] { max-width: none; background: #fff; }
+.lancamento .pilula-opcao:has(input:disabled) { opacity: .6; cursor: default; }
+.pilula-mais { border: 0; color: var(--vinho); padding-left: 14px; }
+.lancamento-repetir { align-self: flex-start; }
+.lancamento-acoes { margin-top: 4px; }
+.lancamento-sem-contas { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.lancamento-sem-contas a.botao { text-decoration: none; }

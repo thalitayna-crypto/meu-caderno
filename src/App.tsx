@@ -4,6 +4,8 @@ import { Casco } from './casco/Casco';
 import { ProvedorApp, useApp, useConsulta } from './estado';
 import { banco as bancoPadrao, lerMeta, type Banco } from './nucleo/banco/banco';
 import type { Motor } from './nucleo/sincronizacao/motor';
+import { Financas } from './modulos/financas/telas/Financas';
+import { ProvedorLancador } from './modulos/financas/telas/Lancador';
 import { motor as motorPadrao } from './servicos';
 import { AreaEmBreve } from './telas/AreaEmBreve';
 import { BoasVindas } from './telas/BoasVindas';
@@ -24,14 +26,17 @@ function Rotas() {
   if (!estado.vista) return <BoasVindas />;
   return (
     <Casco>
-      <Routes>
-        <Route path="/" element={<Hoje />} />
-        {AREAS.filter((a) => a.id !== 'hoje').map((a) => (
-          <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
-        ))}
-        <Route path="/configuracoes" element={<Configuracoes />} />
-        <Route path="*" element={<Hoje />} />
-      </Routes>
+      <ProvedorLancador>
+        <Routes>
+          <Route path="/" element={<Hoje />} />
+          <Route path="/financas/*" element={<Financas />} />
+          {AREAS.filter((a) => a.id !== 'hoje' && a.id !== 'financas').map((a) => (
+            <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
+          ))}
+          <Route path="/configuracoes" element={<Configuracoes />} />
+          <Route path="*" element={<Hoje />} />
+        </Routes>
+      </ProvedorLancador>
     </Casco>
   );
 }

@@ -22,7 +22,7 @@ function RodapeSync() {
 
 function ItemDoMenu({ area }: { area: Area }) {
   return (
-    <NavLink to={area.rota} end className="menu-item">
+    <NavLink to={area.rota} end={area.rota === '/'} className="menu-item">
       <span className="menu-ponto" style={{ background: area.cor }} aria-hidden="true" />
       {area.nome}
     </NavLink>
@@ -72,7 +72,7 @@ export function Casco({ children }: { children: ReactNode }) {
         <div className="barra-sync"><RodapeSync /></div>
         <nav aria-label="Áreas principais" className="barra">
           {naBarra.map((a) => (
-            <NavLink key={a.id} to={a.rota} end className="barra-item">
+            <NavLink key={a.id} to={a.rota} end={a.rota === '/'} className="barra-item">
               <span className="menu-ponto" style={{ background: a.cor }} aria-hidden="true" />
               {a.nome}
             </NavLink>
