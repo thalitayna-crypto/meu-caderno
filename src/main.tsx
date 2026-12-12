@@ -7,6 +7,7 @@ import './visual/componentes.css';
 import './casco/casco.css';
 import './telas/telas.css';
 import App from './App';
+import { AvisoAtualizacao } from './casco/AvisoAtualizacao';
 import { concluirConexaoSeHouver } from './nucleo/sincronizacao/conexao';
 import { APP_KEY, motor } from './servicos';
 
@@ -14,6 +15,7 @@ function montar() {
   createRoot(document.getElementById('raiz')!).render(
     <StrictMode>
       <App />
+      <AvisoAtualizacao />
     </StrictMode>,
   );
 }

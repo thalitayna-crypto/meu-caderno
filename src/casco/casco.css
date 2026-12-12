@@ -61,3 +61,10 @@ body { background: var(--fundo); }
   .barra-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
   .mais-pontos { font-size: 10px; letter-spacing: 1px; line-height: 8px; height: 8px; color: var(--vinho); }
 }
+
+.aviso-atualizacao {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 20;
+  display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 20px; border-radius: var(--raio-pilula);
+  background: #fff; box-shadow: var(--sombra); font-weight: 700; font-size: 14.5px; white-space: nowrap;
+}
+@media (max-width: 899px) { .aviso-atualizacao { bottom: calc(108px + env(safe-area-inset-bottom)); } }
