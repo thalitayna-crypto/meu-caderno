@@ -1,0 +1,33 @@
+# Fundação: decisões tomadas na execução e pendências menores
+
+- Setup: Ruling: root commit 4003256 on main holds only pre-existing material (briefing images, spec, plan, mockups); all plan work goes on branch `fundacao` — a git repo needs a root commit; cost if wrong: one doc-only commit on main.
+- Setup: Ruling: git had no identity; set repo-local provisional identity "Meu Caderno (provisório)" <provisorio@meu-caderno.invalid> to avoid publishing the private email in a public repo — before push, ask the owner for the identity to use and rewrite authorship (repo is unpushed, so this is cheap); cost if wrong: one rebase --reset-author.
+- Setup: Ruling: added .gitattributes (eol=lf) and core.autocrlf=false — consistent line endings across Windows/CI; cost if wrong: none.
+- Task 1: Ruling: added @types/node dev dependency — vite.config.ts reads process.env.BASE_PATH and tsc needs node types; cost if wrong: none.
+- Task 2: Ruling: plan/spec examples called 12/12/2026 'sexta' but it is a Saturday; tests now use 'Sábado, 12 de dezembro' and 11/12 for Friday; weeks recomputed (seg-start 07..13) — calendar fact; later tasks (9,10) use corrected values; cost if wrong: none.
+- Task 2: Ruling: added helpers somarDias, horaLocal, numeroDoDia beyond plan list — needed by Hoje/SemanaRastro; cost if wrong: none.
+- Task 3: Ruling: lerPreferencias returns the default WITHOUT writing it (plan said "cria") — writing on read would stamp a fresh record on a new device that could beat real preferences from another device at first sync; cost if wrong: none (salvar creates on first change).
+- Task 3: Ruling: repositorio.criar accepts optional fixed id; added lerMeta/gravarMeta/apagarMeta and EVENTO_ALTERADO exports in banco.ts — needed for preferences singleton and motor; cost if wrong: none.
+- Task 6: Ruling: added ErroDropbox tipo 'autorizacao' for HTTP 401 on file calls (plan folded it into 'desconectado' via motor) — lets the motor renew once and only then report 'reconectar' if renewal returns invalid_grant; cost if wrong: none.
+- Task 7: Ruling: motor writes merged data with per-record `incorporar` (only records that beat the current local version) instead of gravarInstantaneo's clear+put — an edit made while a sync is in flight would otherwise be wiped; cost if wrong: none.
+- Task 7: Ruling: pendente is cleared at cycle start and restored on failure; skips upload when local has nothing newer than remote (temNovidades) — avoids an upload and conflict risk on every app open; cost if wrong: an extra sync.
+- Task 7: Ruling: 'reconectar' persisted in meta so it survives reload; 401 on file calls renews token once then continues; malformed remote file → erro "O arquivo no Dropbox não pôde ser lido. …" without overwriting it; cost if wrong: user must reconnect.
+- Task 8: Ruling: date-only items (inicio 'AAAA-MM-DD') sort first in their day; added diaDoItem and areaPorId helpers — needed by Hoje; cost if wrong: none.
+- Task 9: Ruling: component styles live in src/visual/componentes.css (plan listed only tokens.css); Botao gained a 'perigo' variant for Desconectar; icons rendered from the snail SVG via headless Edge (no extra npm deps); side-by-side visual check deferred to Task 10 when the Hoje screen exists — cost if wrong: none.
+- Task 10: Ruling: estado is .tsx (has a provider); live data via Dexie liveQuery (useConsulta) so screens update after sync without custom events; App takes optional db/motor props (tests pass their own); servicos.ts builds the real motor only when VITE_DROPBOX_APP_KEY exists; Casco renders after preferences load (no flicker of hidden areas); "Mais" uses <dialog>; resumo "1 compromisso hoje." singular — cost if wrong: none.
+- Task 11: Ruling: welcome screen without sync configured shows a single "Começar" (no "Conectar Dropbox"/"Agora não" pair) — a connect button that cannot work is forbidden by the spec; test 1 uses a motor; cost if wrong: label wording only.
+- Task 11: Ruling: restore timestamp = proximoCarimbo(newest stamp in current+backup) instead of plain "now" — guarantees the restore wins even against records stamped by a device with a clock ahead; cost if wrong: none.
+- Task 11: Ruling: import confirmation is an inline role="dialog" panel showing counts for both modes; name saves on blur/Enter (not per keystroke) to avoid a write+sync per letter; Dropbox OAuth return handled in main.tsx before mounting and lands on #/configuracoes; tests use tests/ajudantes.ts bancoPronto() (welcome already seen) — cost if wrong: none.
+- Task 12: Ruling: AvisoAtualizacao mounted in main.tsx (outside App) so tests don't need the PWA virtual module; workflow builds once in `testar` and uploads the Pages artifact only on main; added workflow_dispatch and .env.example; .claude/launch.json kept for local preview — cost if wrong: none.
+- Task 12: Ruling: full-suite run hit Testing Library's 1 s findBy default under parallel load (2 flaky screen tests); raised asyncUtilTimeout to 5 s in tests/setup.ts; two consecutive full runs green — cost if wrong: slower failure reports.
+- Final: minor (deferred): equal-timestamp tie handled differently in incorporar/temNovidades vs mesclar (very rare divergence)
+- Final: minor (deferred): itensNoIntervalo cross-day ordering for evening events (matters when the Calendário stage arrives)
+- Final: minor (deferred): CI concurrency group shared with PR runs; BASE_PATH wrong if repo is named <user>.github.io
+- Final: minor (deferred): restore only tombstones records this device knows; consider syncing first when connected
+- Final: minor (deferred): Desconectar does not revoke the token at Dropbox
+- Final: minor (deferred): storage.persist() requested only on the welcome screen
+- Final: minor (deferred): sync footer briefly shows "Conecte o Dropbox…" before the state loads
+- Final: minor (deferred): no OAuth state parameter (PKCE covers it); newer-schema message says "backup" for the Dropbox file
+- Final: Ruling: per-record LWW on the preferences singleton (simultaneous edits to different fields on two devices keep one) — spec chose record-level merge; cost if wrong: rare lost preference edit.
+- Final: Ruling: iOS installed-app OAuth round trip, pre-restore download on iOS standalone, offline check on the BASE_PATH subpath — need the published URL and a real device; moved to the owner's publication checklist; cost if wrong: found at first real use.
+- Final: Ruling: maskable icon reuses icone-512 (snail at 72% width fits the safe zone loosely) — cost if wrong: slightly cropped icon on some Android launchers.
