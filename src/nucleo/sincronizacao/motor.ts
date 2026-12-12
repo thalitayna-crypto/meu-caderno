@@ -17,6 +17,8 @@ export interface PortaDropbox {
   baixar(token: string): Promise<{ texto: string; rev: string } | null>;
   enviar(token: string, texto: string, rev: string | null): Promise<{ rev: string }>;
   renovarAcesso(appKey: string, cred: CredencialDropbox): Promise<CredencialDropbox>;
+  /** Cancela o acesso no próprio Dropbox (opcional). */
+  revogar?(token: string): Promise<void>;
 }
 
 export interface Motor {
@@ -36,7 +38,7 @@ const ESPERA_APOS_ERRO = 30_000;
 const MAX_CICLOS_SEGUIDOS = 3;
 const MAX_TENTATIVAS = 3;
 const MSG_CONFLITO = 'Outro aparelho está sincronizando agora. Tentaremos de novo em instantes.';
-const MSG_PERMISSAO = 'O app no Dropbox está sem as permissões files.content.read e files.content.write. Marque as duas na aba Permissions do App Console, clique em Submit e depois desconecte e conecte de novo aqui.';
+export const MSG_PERMISSAO = 'O app no Dropbox está sem as permissões files.content.read e files.content.write. Marque as duas na aba Permissions do App Console, clique em Submit e depois desconecte e conecte de novo aqui.';
 const MSG_GENERICA = 'Não foi possível sincronizar agora. Tentaremos de novo em instantes.';
 
 /** O local tem algo que o remoto ainda não tem? */
@@ -174,6 +176,9 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
     },
     async desconectar() {
       await emAndamento?.catch(() => undefined);
+      // Cancela a autorização no Dropbox, para a próxima conexão receber as permissões atuais.
+      const cred = await lerMeta<CredencialDropbox>(db, 'dropbox');
+      if (cred?.accessToken && dropbox.revogar) await dropbox.revogar(cred.accessToken).catch(() => undefined);
       await apagarMeta(db, 'dropbox');
       await apagarMeta(db, 'reconectar');
       mudar({ tipo: 'desconectado' });

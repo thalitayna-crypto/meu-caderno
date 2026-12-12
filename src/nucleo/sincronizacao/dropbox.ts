@@ -4,6 +4,9 @@
  */
 export const CAMINHO_ARQUIVO = '/dados.json';
 
+/** Permissões que o app precisa; também precisam estar marcadas no App Console. */
+export const PERMISSOES = ['files.content.read', 'files.content.write'];
+
 export interface CredencialDropbox {
   refreshToken: string;
   accessToken?: string;
@@ -44,6 +47,7 @@ export function urlDeAutorizacao(appKey: string, redirectUri: string, desafio: s
     code_challenge_method: 'S256',
     token_access_type: 'offline',
     redirect_uri: redirectUri,
+    scope: PERMISSOES.join(' '),
   });
   return `https://www.dropbox.com/oauth2/authorize?${p}`;
 }
@@ -96,6 +100,9 @@ async function pedirToken(http: typeof fetch, corpo: Record<string, string>): Pr
     throw new ErroDropbox('outro', `Dropbox respondeu ${r.status}: ${resumo}`);
   }
   const d = await r.json();
+  if (typeof d.scope === 'string' && !PERMISSOES.every((p) => d.scope.split(' ').includes(p))) {
+    throw new ErroDropbox('permissao', `O Dropbox concedeu só: ${d.scope}`);
+  }
   return { refreshToken: d.refresh_token, accessToken: d.access_token, expiraEm: Date.now() + Number(d.expires_in ?? 0) * 1000 };
 }
 
@@ -110,6 +117,12 @@ export async function trocarCodigo(appKey: string, codigo: string, verificador: 
 export async function renovarAcesso(appKey: string, cred: CredencialDropbox, http: typeof fetch = fetch): Promise<CredencialDropbox> {
   const novo = await pedirToken(http, { grant_type: 'refresh_token', refresh_token: cred.refreshToken, client_id: appKey });
   return { refreshToken: cred.refreshToken, accessToken: novo.accessToken, expiraEm: novo.expiraEm };
+}
+
+/** Cancela o token no Dropbox (e o acesso de renovação ligado a ele). */
+export async function revogar(token: string, http: typeof fetch = fetch): Promise<void> {
+  const r = await chamar(http, 'https://api.dropboxapi.com/2/auth/token/revoke', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok && r.status !== 401) throw await erroDeResposta(r);
 }
 
 export async function baixar(token: string, http: typeof fetch = fetch): Promise<{ texto: string; rev: string } | null> {

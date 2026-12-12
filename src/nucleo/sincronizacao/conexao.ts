@@ -1,6 +1,7 @@
 /** Ida e volta do login no Dropbox (PKCE): o app sai para dropbox.com e volta com ?code=. */
 import type { Motor } from './motor';
-import { desafioS256, gerarVerificador, trocarCodigo, urlDeAutorizacao } from './dropbox';
+import { ErroDropbox, desafioS256, gerarVerificador, trocarCodigo, urlDeAutorizacao } from './dropbox';
+import { MSG_PERMISSAO } from './motor';
 
 const CHAVE_VERIFICADOR = 'meu-caderno:dropbox-verificador';
 
@@ -37,8 +38,10 @@ export async function concluirConexaoSeHouver(motor: Motor | null, appKey: strin
     // Não espera a sincronização inteira: o app abre logo e o rodapé mostra o andamento.
     void motor.conectar(cred);
     return true;
-  } catch {
-    motor.informarErro('Não foi possível conectar ao Dropbox. Tente de novo em Configurações.');
+  } catch (e) {
+    motor.informarErro(e instanceof ErroDropbox && e.tipo === 'permissao'
+      ? MSG_PERMISSAO
+      : 'Não foi possível conectar ao Dropbox. Tente de novo em Configurações.');
     return false;
   }
 }

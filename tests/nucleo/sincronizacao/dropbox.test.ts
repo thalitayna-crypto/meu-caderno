@@ -19,7 +19,7 @@ test('url de autorização tem todos os parâmetros', () => {
   expect(u.origin + u.pathname).toBe('https://www.dropbox.com/oauth2/authorize');
   expect(Object.fromEntries(u.searchParams)).toEqual({
     client_id: 'chave', response_type: 'code', code_challenge: 'desafio', code_challenge_method: 'S256',
-    token_access_type: 'offline', redirect_uri: 'http://localhost:5173/',
+    token_access_type: 'offline', redirect_uri: 'http://localhost:5173/', scope: 'files.content.read files.content.write',
   });
 });
 
