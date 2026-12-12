@@ -1,0 +1,57 @@
+import Dexie, { type Table } from 'dexie';
+import type { RegistroBase } from './tipos';
+
+/** Tabelas cujos registros vão para o Dropbox e para o backup. Cada etapa adiciona as suas aqui. */
+export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias'];
+
+export interface ItemMeta {
+  chave: string;
+  valor: unknown;
+}
+
+/**
+ * Banco local (IndexedDB). Para adicionar tabelas numa etapa futura, crie um novo
+ * `this.version(n).stores({...})` com TODAS as tabelas anteriores mais as novas.
+ */
+export class Banco extends Dexie {
+  preferencias!: Table<RegistroBase, string>;
+  /** Dados só deste aparelho (não sincronizam): id do aparelho, credencial do Dropbox etc. */
+  meta!: Table<ItemMeta, string>;
+
+  constructor(nome = 'meu-caderno') {
+    super(nome);
+    this.version(1).stores({
+      preferencias: 'id, atualizadoEm',
+      meta: 'chave',
+    });
+  }
+}
+
+export function criarBanco(nome?: string): Banco {
+  return new Banco(nome);
+}
+
+/** Instância usada pelo app. */
+export const banco = criarBanco();
+
+export async function lerMeta<T = unknown>(db: Banco, chave: string): Promise<T | undefined> {
+  return (await db.meta.get(chave))?.valor as T | undefined;
+}
+
+export async function gravarMeta(db: Banco, chave: string, valor: unknown): Promise<void> {
+  await db.meta.put({ chave, valor });
+}
+
+export async function apagarMeta(db: Banco, chave: string): Promise<void> {
+  await db.meta.delete(chave);
+}
+
+export async function obterAparelhoId(db: Banco): Promise<string> {
+  const existente = await lerMeta<string>(db, 'aparelhoId');
+  if (existente) return existente;
+  const novo = crypto.randomUUID();
+  await gravarMeta(db, 'aparelhoId', novo);
+  return novo;
+}
+
+export const EVENTO_ALTERADO = 'meu-caderno:alterado';
