@@ -12,7 +12,7 @@ export interface CredencialDropbox {
 }
 
 /** autorizacao = o token de acesso não vale mais (renove); desconectado = o acesso foi revogado (conecte de novo). */
-export type TipoErroDropbox = 'conflito' | 'desconectado' | 'autorizacao' | 'rede' | 'outro';
+export type TipoErroDropbox = 'conflito' | 'desconectado' | 'autorizacao' | 'permissao' | 'rede' | 'outro';
 
 export class ErroDropbox extends Error {
   constructor(public tipo: TipoErroDropbox, mensagem: string) {
@@ -79,6 +79,8 @@ async function erroDeResposta(r: Response): Promise<ErroDropbox> {
   const resumo = await lerErro(r);
   if (r.status === 401) return new ErroDropbox('autorizacao', resumo || 'Acesso expirado.');
   if (r.status === 409 && resumo.includes('conflict')) return new ErroDropbox('conflito', resumo);
+  // O app no App Console está sem as permissões (escopos) necessárias.
+  if (resumo.includes('required scope') || resumo.includes('missing_scope')) return new ErroDropbox('permissao', resumo);
   return new ErroDropbox('outro', `Dropbox respondeu ${r.status}: ${resumo}`);
 }
 

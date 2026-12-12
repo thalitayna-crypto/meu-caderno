@@ -44,3 +44,23 @@ test('sem o cabeçalho de revisão, baixar busca a revisão nos metadados', asyn
   expect(await baixar('tok', http)).toEqual({ texto: '{"a":1}', rev: 'r42' });
   expect(chamadas[1]).toBe('https://api.dropboxapi.com/2/files/get_metadata');
 });
+
+test('permissão faltando no app do Dropbox explica como resolver', async () => {
+  const db = criarBanco(`diag-${++n}`);
+  const porta: PortaDropbox = {
+    baixar: async () => { throw new ErroDropbox('permissao', 'sem escopo'); },
+    enviar: async () => ({ rev: '1' }),
+    renovarAcesso: async (_k, c) => c,
+  };
+  const motor = criarMotor(db, porta, 'k');
+  await motor.conectar(cred);
+  expect(motor.estado()).toEqual({
+    tipo: 'erro',
+    mensagem: 'O app no Dropbox está sem as permissões files.content.read e files.content.write. Marque as duas na aba Permissions do App Console, clique em Submit e depois desconecte e conecte de novo aqui.',
+  });
+});
+
+test('resposta 400 de escopo faltando vira erro de permissão', async () => {
+  const http = (async () => new Response('Error in call to API function "files/download": Your app (ID: 1) is not permitted to access this endpoint because it does not have the required scope \'files.content.read\'.', { status: 400 })) as unknown as typeof fetch;
+  await expect(baixar('tok', http)).rejects.toMatchObject({ tipo: 'permissao' });
+});

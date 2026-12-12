@@ -36,6 +36,7 @@ const ESPERA_APOS_ERRO = 30_000;
 const MAX_CICLOS_SEGUIDOS = 3;
 const MAX_TENTATIVAS = 3;
 const MSG_CONFLITO = 'Outro aparelho está sincronizando agora. Tentaremos de novo em instantes.';
+const MSG_PERMISSAO = 'O app no Dropbox está sem as permissões files.content.read e files.content.write. Marque as duas na aba Permissions do App Console, clique em Submit e depois desconecte e conecte de novo aqui.';
 const MSG_GENERICA = 'Não foi possível sincronizar agora. Tentaremos de novo em instantes.';
 
 /** O local tem algo que o remoto ainda não tem? */
@@ -133,6 +134,7 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
         }
         if (e.tipo === 'rede') return mudar({ tipo: 'offline' });
         if (e.tipo === 'conflito') return mudar({ tipo: 'erro', mensagem: MSG_CONFLITO });
+        if (e.tipo === 'permissao') return mudar({ tipo: 'erro', mensagem: MSG_PERMISSAO });
       }
       if (e instanceof Error && e.name === 'ErroDeArquivo') return mudar({ tipo: 'erro', mensagem: `O arquivo no Dropbox não pôde ser lido. ${e.message}` });
       console.error('Falha na sincronização', e);
