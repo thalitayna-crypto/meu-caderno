@@ -153,7 +153,7 @@ function SecaoBackup() {
       {pendente && r && (
         <div className="confirmacao" role="dialog" aria-modal="true" aria-labelledby={idDialogo}>
           <h3 id={idDialogo} className="titulo titulo-secao">Importar este backup?</h3>
-          <p><b>Juntar com meus dados</b> mantém o que está aqui e traz o que falta.</p>
+          <p><b>Juntar com meus dados</b> mantém o que está aqui e traz o que falta, mas não desfaz exclusões feitas depois do backup.</p>
           <p className="nota">Vai adicionar {r.adicionar}, atualizar {r.atualizar} e excluir {r.excluir} registros.</p>
           <p><b>Voltar para esta cópia</b> deixa tudo exatamente como estava no backup, inclusive nos outros aparelhos.</p>
           <p className="nota">Vai adicionar {pendente.resumos.restaurar.adicionar}, atualizar {pendente.resumos.restaurar.atualizar} e excluir {pendente.resumos.restaurar.excluir} registros.</p>

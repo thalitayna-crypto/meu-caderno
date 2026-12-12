@@ -24,7 +24,9 @@ export function criarRepositorio<T extends RegistroBase>(db: Banco, tabela: stri
 
   return {
     async criar(dados, id) {
-      const agora = proximoCarimbo();
+      // Com id fixo, pode existir uma lápide: o carimbo novo precisa ficar depois dela.
+      const anterior = id ? await t().get(id) : undefined;
+      const agora = proximoCarimbo(anterior?.atualizadoEm);
       const registro = { ...dados, id: id ?? crypto.randomUUID(), criadoEm: agora, atualizadoEm: agora, aparelho: await obterAparelhoId(db) } as T;
       await t().put(registro);
       await registrarAlteracao(db);

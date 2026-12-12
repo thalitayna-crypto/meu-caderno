@@ -26,8 +26,19 @@ export async function concluirConexaoSeHouver(motor: Motor | null, appKey: strin
   history.replaceState(null, '', `${location.pathname}#/configuracoes`);
   const verificador = sessionStorage.getItem(CHAVE_VERIFICADOR);
   sessionStorage.removeItem(CHAVE_VERIFICADOR);
-  if (!codigo || !verificador || !motor) return false;
-  const cred = await trocarCodigo(appKey, codigo, verificador, enderecoDeRetorno(), http);
-  await motor.conectar(cred);
-  return true;
+  if (!motor) return false;
+  if (!codigo) {
+    motor.informarErro('A conexão com o Dropbox foi cancelada.');
+    return false;
+  }
+  try {
+    if (!verificador) throw new Error('verificador ausente');
+    const cred = await trocarCodigo(appKey, codigo, verificador, enderecoDeRetorno(), http);
+    // Não espera a sincronização inteira: o app abre logo e o rodapé mostra o andamento.
+    void motor.conectar(cred);
+    return true;
+  } catch {
+    motor.informarErro('Não foi possível conectar ao Dropbox. Tente de novo em Configurações.');
+    return false;
+  }
 }

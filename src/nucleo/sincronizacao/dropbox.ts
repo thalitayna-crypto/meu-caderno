@@ -48,11 +48,21 @@ export function urlDeAutorizacao(appKey: string, redirectUri: string, desafio: s
   return `https://www.dropbox.com/oauth2/authorize?${p}`;
 }
 
+/** Tempo máximo de uma chamada: depois disso vale como sem internet, para nada ficar travado. */
+const LIMITE_MS = 30_000;
+
 async function chamar(http: typeof fetch, url: string, init: RequestInit): Promise<Response> {
+  const controle = new AbortController();
+  let relogio: ReturnType<typeof setTimeout> | undefined;
+  const limite = new Promise<never>((_, rejeitar) => {
+    relogio = setTimeout(() => { controle.abort(); rejeitar(new Error('tempo esgotado')); }, LIMITE_MS);
+  });
   try {
-    return await http(url, init);
+    return await Promise.race([http(url, { ...init, signal: controle.signal }), limite]);
   } catch {
     throw new ErroDropbox('rede', 'Sem conexão com o Dropbox.');
+  } finally {
+    clearTimeout(relogio);
   }
 }
 

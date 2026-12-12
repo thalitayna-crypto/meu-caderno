@@ -26,9 +26,14 @@ export interface Motor {
   conectar(cred: CredencialDropbox): Promise<void>;
   desconectar(): Promise<void>;
   iniciarGatilhos(): () => void;
+  /** Mostra um erro vindo de fora do ciclo (por exemplo, na volta do login do Dropbox). */
+  informarErro(mensagem: string): void;
 }
 
 const ESPERA_APOS_EDICAO = 5000;
+const ESPERA_APOS_ERRO = 30_000;
+/** Ciclos seguidos no máximo quando chegam edições durante a sincronização. */
+const MAX_CICLOS_SEGUIDOS = 3;
 const MAX_TENTATIVAS = 3;
 const MSG_CONFLITO = 'Outro aparelho está sincronizando agora. Tentaremos de novo em instantes.';
 const MSG_GENERICA = 'Não foi possível sincronizar agora. Tentaremos de novo em instantes.';
@@ -132,8 +137,16 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
     }
   }
 
+  /** Roda o ciclo e repete enquanto houver edições feitas durante ele. */
+  async function cicloComRepeticao(): Promise<void> {
+    for (let i = 0; i < MAX_CICLOS_SEGUIDOS; i++) {
+      await ciclo();
+      if (estadoAtual.tipo !== 'sincronizado' || !(await lerMeta<boolean>(db, 'pendente'))) return;
+    }
+  }
+
   function sincronizar(): Promise<void> {
-    if (!emAndamento) emAndamento = ciclo().finally(() => { emAndamento = null; });
+    if (!emAndamento) emAndamento = cicloComRepeticao().finally(() => { emAndamento = null; });
     return emAndamento;
   }
 
@@ -144,6 +157,9 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
       return () => ouvintes.delete(fn);
     },
     sincronizar,
+    informarErro(mensagem) {
+      mudar({ tipo: 'erro', mensagem });
+    },
     async conectar(cred) {
       await gravarMeta(db, 'dropbox', cred);
       await apagarMeta(db, 'reconectar');
@@ -157,6 +173,12 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
     },
     iniciarGatilhos() {
       let espera: ReturnType<typeof setTimeout> | undefined;
+      let novaTentativa: ReturnType<typeof setTimeout> | undefined;
+      const aoMudarEstado = (e: EstadoSync) => {
+        clearTimeout(novaTentativa);
+        if (e.tipo === 'erro') novaTentativa = setTimeout(() => void sincronizar(), ESPERA_APOS_ERRO);
+      };
+      ouvintes.add(aoMudarEstado);
       const aoAlterar = () => {
         clearTimeout(espera);
         espera = setTimeout(() => void sincronizar(), ESPERA_APOS_EDICAO);
@@ -169,6 +191,8 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
       void sincronizar();
       return () => {
         clearTimeout(espera);
+        clearTimeout(novaTentativa);
+        ouvintes.delete(aoMudarEstado);
         window.removeEventListener(EVENTO_ALTERADO, aoAlterar);
         window.removeEventListener('online', aoVoltarInternet);
         document.removeEventListener('visibilitychange', aoVoltarAoApp);

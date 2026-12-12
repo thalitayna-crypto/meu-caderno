@@ -20,7 +20,6 @@ function montar() {
   );
 }
 
-// Na volta do login do Dropbox, termina a conexão antes de mostrar o app.
-concluirConexaoSeHouver(motor, APP_KEY)
-  .catch((e) => console.error('Falha ao concluir a conexão com o Dropbox', e))
-  .finally(montar);
+montar();
+// Na volta do login do Dropbox, termina a conexão; erros aparecem no estado da sincronização.
+void concluirConexaoSeHouver(motor, APP_KEY);
