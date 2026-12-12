@@ -117,8 +117,18 @@ export async function baixar(token: string, http: typeof fetch = fetch): Promise
   });
   if (r.status === 409 && (await lerErro(r)).includes('not_found')) return null;
   if (!r.ok) throw await erroDeResposta(r);
-  const meta = JSON.parse(r.headers.get('Dropbox-API-Result') ?? '{}');
-  return { texto: await r.text(), rev: String(meta.rev) };
+  const texto = await r.text();
+  const cabecalho = r.headers.get('Dropbox-API-Result');
+  const rev = cabecalho ? JSON.parse(cabecalho).rev : undefined;
+  if (rev) return { texto, rev: String(rev) };
+  // Alguns navegadores não deixam ler esse cabeçalho: pergunta a revisão separadamente.
+  const m = await chamar(http, 'https://api.dropboxapi.com/2/files/get_metadata', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path: CAMINHO_ARQUIVO }),
+  });
+  if (!m.ok) throw await erroDeResposta(m);
+  return { texto, rev: String((await m.json()).rev) };
 }
 
 export async function enviar(token: string, texto: string, rev: string | null, http: typeof fetch = fetch): Promise<{ rev: string }> {

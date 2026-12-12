@@ -126,14 +126,19 @@ export function criarMotor(db: Banco, dropbox: PortaDropbox, appKey: string): Mo
     } catch (e) {
       if (tinhaPendente) await gravarMeta(db, 'pendente', true);
       if (e instanceof ErroDropbox) {
-        if (e.tipo === 'desconectado') {
+        // 'autorizacao' aqui = recusado mesmo depois de renovar o token (por exemplo, permissões faltando).
+        if (e.tipo === 'desconectado' || e.tipo === 'autorizacao') {
           await gravarMeta(db, 'reconectar', true);
           return mudar({ tipo: 'reconectar' });
         }
         if (e.tipo === 'rede') return mudar({ tipo: 'offline' });
         if (e.tipo === 'conflito') return mudar({ tipo: 'erro', mensagem: MSG_CONFLITO });
       }
-      mudar({ tipo: 'erro', mensagem: e instanceof Error && e.name === 'ErroDeArquivo' ? `O arquivo no Dropbox não pôde ser lido. ${e.message}` : MSG_GENERICA });
+      if (e instanceof Error && e.name === 'ErroDeArquivo') return mudar({ tipo: 'erro', mensagem: `O arquivo no Dropbox não pôde ser lido. ${e.message}` });
+      console.error('Falha na sincronização', e);
+      // O detalhe técnico vai junto, para dar para descobrir a causa pela própria tela.
+      const detalhe = e instanceof Error && e.message ? ` (${e.message.slice(0, 160)})` : '';
+      mudar({ tipo: 'erro', mensagem: `${MSG_GENERICA}${detalhe}` });
     }
   }
 

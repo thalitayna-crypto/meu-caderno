@@ -52,6 +52,8 @@ Os dados ficam no arquivo `Aplicativos/<nome do app>/dados.json` do seu Dropbox.
 
 O app nasce em *development mode* no Dropbox, o que permite até 500 contas conectadas. Para uso pessoal, isso basta e não é preciso pedir *production*.
 
+**Se as permissões foram marcadas depois de conectar:** o acesso antigo não as recebe. Desconecte e conecte de novo em Configurações.
+
 **Se aparecer "Conecte o Dropbox de novo":** o acesso foi revogado (por exemplo, pela página de apps conectados do Dropbox). Nada do que está no aparelho se perde. Basta conectar de novo em Configurações.
 
 ## Instalar no celular e no iPad
