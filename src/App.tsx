@@ -1,10 +1,12 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import { Casco } from './casco/Casco';
-import { ProvedorApp } from './estado';
-import { banco as bancoPadrao, type Banco } from './nucleo/banco/banco';
+import { ProvedorApp, useApp, useConsulta } from './estado';
+import { banco as bancoPadrao, lerMeta, type Banco } from './nucleo/banco/banco';
 import type { Motor } from './nucleo/sincronizacao/motor';
 import { motor as motorPadrao } from './servicos';
 import { AreaEmBreve } from './telas/AreaEmBreve';
+import { BoasVindas } from './telas/BoasVindas';
+import { Configuracoes } from './telas/Configuracoes';
 import { Hoje } from './telas/Hoje';
 import { AREAS } from './visual/areas';
 
@@ -13,19 +15,31 @@ interface Props {
   motor?: Motor | null;
 }
 
+function Rotas() {
+  const { db } = useApp();
+  // `{ vista }` para distinguir "ainda carregando" (undefined) de "nunca vista".
+  const estado = useConsulta(async () => ({ vista: (await lerMeta<boolean>(db, 'boasVindasVista')) === true }), [db]);
+  if (!estado) return null;
+  if (!estado.vista) return <BoasVindas />;
+  return (
+    <Casco>
+      <Routes>
+        <Route path="/" element={<Hoje />} />
+        {AREAS.filter((a) => a.id !== 'hoje').map((a) => (
+          <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
+        ))}
+        <Route path="/configuracoes" element={<Configuracoes />} />
+        <Route path="*" element={<Hoje />} />
+      </Routes>
+    </Casco>
+  );
+}
+
 export default function App({ db = bancoPadrao, motor = motorPadrao }: Props) {
   return (
     <ProvedorApp db={db} motor={motor}>
       <HashRouter>
-        <Casco>
-          <Routes>
-            <Route path="/" element={<Hoje />} />
-            {AREAS.filter((a) => a.id !== 'hoje').map((a) => (
-              <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
-            ))}
-            <Route path="*" element={<Hoje />} />
-          </Routes>
-        </Casco>
+        <Rotas />
       </HashRouter>
     </ProvedorApp>
   );

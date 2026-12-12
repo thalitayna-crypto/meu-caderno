@@ -1,6 +1,8 @@
-import { type Banco, TABELAS_SINCRONIZAVEIS } from '../banco/banco';
+import { type Banco, EVENTO_ALTERADO, TABELAS_SINCRONIZAVEIS, gravarMeta, obterAparelhoId } from '../banco/banco';
+import { proximoCarimbo } from '../banco/relogio';
 import { type Instantaneo, type RegistroBase, VERSAO_ESQUEMA } from '../banco/tipos';
 import { FUSO_PADRAO } from '../datas';
+import { mesclar, restaurar } from './mesclar';
 
 export class ErroDeArquivo extends Error {
   constructor(mensagem: string) {
@@ -88,4 +90,29 @@ export function baixarArquivo(nome: string, conteudo: string): void {
   a.download = nome;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export type ModoImportacao = 'juntar' | 'restaurar';
+
+/** Calcula o resultado de importar `copia` em cada modo, sem gravar nada. */
+export async function prepararImportacao(db: Banco, copia: Instantaneo, modo: ModoImportacao) {
+  const atual = await gerarInstantaneo(db);
+  const resultado = modo === 'juntar'
+    ? mesclar(atual, copia)
+    : restaurar(atual, copia, proximoCarimbo(maiorCarimbo(atual, copia)), await obterAparelhoId(db));
+  return { atual, resultado, resumo: resumir(atual, resultado) };
+}
+
+/** Grava o resultado de uma importação e marca para sincronizar. */
+export async function aplicarImportacao(db: Banco, resultado: Instantaneo): Promise<void> {
+  await gravarInstantaneo(db, resultado);
+  await gravarMeta(db, 'pendente', true);
+  window.dispatchEvent(new Event(EVENTO_ALTERADO));
+}
+
+/** O carimbo mais recente dos dois instantâneos: a restauração precisa ficar depois dele. */
+function maiorCarimbo(...insts: Instantaneo[]): string | undefined {
+  let maior: string | undefined;
+  for (const inst of insts) for (const regs of Object.values(inst.tabelas)) for (const r of regs) if (!maior || r.atualizadoEm > maior) maior = r.atualizadoEm;
+  return maior;
 }

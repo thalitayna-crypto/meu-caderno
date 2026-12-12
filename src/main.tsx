@@ -5,10 +5,20 @@ import '@fontsource-variable/nunito';
 import './visual/tokens.css';
 import './visual/componentes.css';
 import './casco/casco.css';
+import './telas/telas.css';
 import App from './App';
+import { concluirConexaoSeHouver } from './nucleo/sincronizacao/conexao';
+import { APP_KEY, motor } from './servicos';
 
-createRoot(document.getElementById('raiz')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+function montar() {
+  createRoot(document.getElementById('raiz')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
+// Na volta do login do Dropbox, termina a conexão antes de mostrar o app.
+concluirConexaoSeHouver(motor, APP_KEY)
+  .catch((e) => console.error('Falha ao concluir a conexão com o Dropbox', e))
+  .finally(montar);
