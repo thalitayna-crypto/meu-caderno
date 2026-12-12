@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Fundação.** Já funcionam a tela Hoje, as Configurações, o backup e a sincronização. As áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Finanças (contas, movimentações e painel).** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e a área Finanças. As áreas Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -75,6 +75,32 @@ Em **Configurações → Backup**:
   - **Juntar com meus dados:** mantém o que está no aparelho e traz o que falta do backup. Se o mesmo registro existe nos dois, fica a versão editada por último.
   - **Voltar para esta cópia:** deixa tudo exatamente como estava no backup, inclusive nos outros aparelhos sincronizados. Antes disso, o app baixa automaticamente uma cópia dos dados atuais, para você poder desfazer.
 
+## Finanças
+
+Tudo em Finanças é digitado por você: o app **não se conecta a nenhum banco** e não lê extratos. Os dados ficam no aparelho e seguem o mesmo backup e a mesma sincronização do resto do app. O botão **Lançar** (e **Lançar gasto**, na tela Hoje) abre a folha para registrar uma despesa, uma receita ou uma transferência.
+
+As abas da área:
+
+- **Resumo:** o painel do mês, com saldo total, disponível, comparação com o mês anterior, previsão até o fim do mês e gráficos por categoria e por dia.
+- **Movimentações:** o histórico, com filtros. Cada lançamento pode ser editado ou excluído. Lançamentos com data depois de hoje ficam como previstos, e a ação **Efetivar** os confirma mantendo a data.
+- **Contas:** corrente, poupança, carteira e outras. Cada conta tem um saldo inicial e a data dele. Gastos com data anterior a essa data não alteram o saldo. Uma conta usada por uma recorrente ou como destino de transferência não pode ser excluída, mas pode ser arquivada.
+- **Categorias:** categorias e subcategorias que você cria, edita e exclui. Ao excluir uma, você escolhe para qual categoria vão as movimentações dela.
+- **Recorrentes:** contas que se repetem todo mês (aluguel, assinaturas, salário). Para criar uma, marque **Repetir todo mês** ao lançar.
+
+### Recorrentes
+
+Cada recorrente gera uma ocorrência por mês, que aparece na tela Hoje e na área Finanças como **a confirmar**:
+
+- **Confirmar** registra a movimentação com o valor previsto.
+- **Confirmar com outro valor** registra com o valor real do mês.
+- **Pular** ignora só aquele mês.
+- **Editar** muda a regra a partir de agora: vale para as próximas ocorrências, e o que já foi confirmado fica como está.
+- Também dá para pausar, reativar e encerrar. Uma recorrente do dia 31 cai no último dia dos meses mais curtos.
+
+### Conta no disponível
+
+Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do mês** (cartão na tela Hoje e no Resumo) soma o saldo das contas marcadas e desconta o que ainda está previsto e as recorrentes que ainda vão cair neste mês. Contas como poupança ou investimento já nascem desmarcadas; o saldo total continua somando todas as contas.
+
 ## Como o código está organizado
 
 ```
@@ -88,7 +114,7 @@ src/
   visual/              cores, fontes e componentes da identidade (caracol, cartão, semana)
   casco/               menu lateral, barra do celular, aviso de atualização
   telas/               Hoje, Configurações, Boas-vindas e áreas futuras
-  modulos/<nome>/      (próximas etapas) cada área do app
+  modulos/<nome>/      cada área do app (hoje: financas/, com nucleo/ e telas/)
 tests/                 espelha src/
 docs/                  briefing, design aprovado, mockups e planos de cada etapa
 ```
@@ -101,8 +127,9 @@ docs/                  briefing, design aprovado, mockups e planos de cada etapa
 
 ### Como adicionar um módulo (exemplo: Finanças)
 
-1. **Tabela nova:** em `src/nucleo/banco/banco.ts`, adicione um `this.version(2).stores({...})` com **todas** as tabelas anteriores mais as novas (por exemplo `transacoes: 'id, atualizadoEm, data'`). Nunca altere uma `version` que já foi publicada.
-2. **Sincronização:** acrescente o nome da tabela em `TABELAS_SINCRONIZAVEIS`. Com isso ela entra no Dropbox e no backup.
-3. **Calendário:** se a área tem datas, chame `registrarFonte({ modulo: 'financas', itens: (inicio, fim) => ... })` devolvendo `ItemDeAgenda`. A tela Hoje e o Calendário passam a mostrar esses itens.
-4. **Telas** em `src/modulos/financas/`, ligadas à rota da área em `src/App.tsx` (no lugar de `AreaEmBreve`).
-5. **Testes** em `tests/modulos/financas/`. O `npm test` precisa passar antes de publicar.
+1. **Pasta do módulo:** `src/modulos/<area>/`, com `nucleo/` (tipos, repositórios, cálculos puros e ações sobre o banco) e `telas/` (React). Saldos, previsões e ocorrências são **calculados** a partir dos registros; nada disso é guardado.
+2. **Tabelas novas:** em `src/nucleo/banco/banco.ts`, adicione um `this.version(n).stores({...})` com **todas** as tabelas anteriores mais as novas (Finanças usa `version(2)`). Nunca altere uma `version` que já foi publicada. Suba também `VERSAO_ESQUEMA` em `src/nucleo/banco/tipos.ts`: assim um aparelho ainda na versão antiga recusa o arquivo sincronizado em vez de apagar os dados novos.
+3. **Sincronização:** acrescente o nome de cada tabela em `TABELAS_SINCRONIZAVEIS`. Com isso ela entra no Dropbox e no backup.
+4. **Calendário:** se a área tem datas, escreva uma fonte de agenda (`src/modulos/<area>/agenda.ts`) e registre com `registrarFonte(...)` no `index.ts` do módulo, que se registra ao ser importado, uma vez, em `src/App.tsx`. A fonte devolve `ItemDeAgenda` e recebe o `db` como terceiro argumento. A tela Hoje e o Calendário passam a mostrar esses itens.
+5. **Telas** em `src/modulos/<area>/telas/`, ligadas à rota da área em `src/App.tsx` (no lugar de `AreaEmBreve`).
+6. **Testes** em `tests/modulos/<area>/`. O `npm test` precisa passar antes de publicar.
