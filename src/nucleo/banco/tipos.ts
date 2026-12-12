@@ -1,3 +1,5 @@
+import type { AreaId } from '../../visual/areas';
+
 /** Formato comum de todo registro que sincroniza entre aparelhos. */
 export interface RegistroBase {
   id: string;
@@ -9,8 +11,7 @@ export interface RegistroBase {
   aparelho: string;
 }
 
-/** Áreas do app. Substituído pela lista definitiva em src/visual/areas.ts. */
-export type AreaId = string;
+export type { AreaId };
 
 export interface Preferencias extends RegistroBase {
   nome?: string;
