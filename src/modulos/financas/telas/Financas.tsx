@@ -3,6 +3,7 @@ import { Categorias } from './Categorias';
 import { Contas } from './Contas';
 import { useLancador } from './Lancador';
 import { Movimentacoes } from './Movimentacoes';
+import { Recorrentes } from './Recorrentes';
 import './financas.css';
 
 const ABAS = [
@@ -37,7 +38,7 @@ export function Financas() {
           <Route path="movimentacoes" element={<Movimentacoes />} />
           <Route path="contas" element={<Contas />} />
           <Route path="categorias" element={<Categorias />} />
-          <Route path="recorrentes" element={<TituloDaAba titulo="Recorrentes" />} />
+          <Route path="recorrentes" element={<Recorrentes />} />
           <Route path="*" element={<Navigate to="/financas" replace />} />
         </Routes>
       </div>
