@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/nunito';
 import './visual/tokens.css';
 import './visual/componentes.css';
+import './visual/graficos/graficos.css';
 import './casco/casco.css';
 import './telas/telas.css';
 import App from './App';
