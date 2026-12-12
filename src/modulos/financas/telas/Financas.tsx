@@ -4,6 +4,7 @@ import { Contas } from './Contas';
 import { useLancador } from './Lancador';
 import { Movimentacoes } from './Movimentacoes';
 import { Recorrentes } from './Recorrentes';
+import { Resumo } from './Resumo';
 import './financas.css';
 
 const ABAS = [
@@ -13,11 +14,6 @@ const ABAS = [
   { rota: '/financas/categorias', titulo: 'Categorias' },
   { rota: '/financas/recorrentes', titulo: 'Recorrentes' },
 ];
-
-/** Lugar de cada aba até a tarefa dela chegar. */
-function TituloDaAba({ titulo }: { titulo: string }) {
-  return <h2 className="titulo titulo-secao">{titulo}</h2>;
-}
 
 /** Área Finanças: abas em pílula, uma rota por aba e o botão "Lançar" sempre à mão. */
 export function Financas() {
@@ -34,7 +30,7 @@ export function Financas() {
       </nav>
       <div className="pagina-corpo">
         <Routes>
-          <Route index element={<TituloDaAba titulo="Resumo" />} />
+          <Route index element={<Resumo />} />
           <Route path="movimentacoes" element={<Movimentacoes />} />
           <Route path="contas" element={<Contas />} />
           <Route path="categorias" element={<Categorias />} />

@@ -1,0 +1,174 @@
+import { type ReactNode, useId, useMemo, useState } from 'react';
+import { Link } from 'react-router';
+import { type MesISO, formatarDiaCurto, formatarMes, hojeISO, mesDe, primeiroDiaDoMes, somarMeses, ultimoDiaDoMes } from '../../../nucleo/datas';
+import { formatarReais } from '../../../nucleo/dinheiro';
+import { areaPorId } from '../../../visual/areas';
+import { EstadoVazio } from '../../../visual/componentes/EstadoVazio';
+import { BarrasAgrupadas } from '../../../visual/graficos/BarrasAgrupadas';
+import { BarrasHorizontais } from '../../../visual/graficos/BarrasHorizontais';
+import { Linha } from '../../../visual/graficos/Linha';
+import { comparacaoMensal, evolucaoSaldo, gastosPorCategoria, previsaoFimDoMes, saldos, serieReceitasDespesas } from '../nucleo/calculos';
+import { ListaAConfirmar } from './ListaAConfirmar';
+import { useDadosFinancas } from './usoFinancas';
+import './financas.css';
+
+const COR_RECEITAS = areaPorId('estudos').cor;
+const COR_DESPESAS = areaPorId('financas').cor;
+
+const dataDoMes = (mes: MesISO) => new Date(`${primeiroDiaDoMes(mes)}T12:00:00Z`);
+const formatoLongo = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
+const formatoCurto = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
+
+/** "novembro" */
+const nomeDoMes = (mes: MesISO) => formatoLongo.format(dataDoMes(mes));
+/** "dez" (sem o ponto do Intl) */
+const mesCurto = (mes: MesISO) => formatoCurto.format(dataDoMes(mes)).replace('.', '');
+
+/** "R$ 120,00 a mais (+12%) que no mesmo período de novembro"; sem percentual, só o valor do mês anterior. */
+function textoComparacao(atual: number, anterior: number, percentual: number | null, mesAnterior: MesISO): string {
+  const periodo = `no mesmo período de ${nomeDoMes(mesAnterior)}`;
+  if (percentual === null) return `${formatarReais(anterior)} ${periodo}`;
+  const diferenca = atual - anterior;
+  if (diferenca === 0) return `Igual ao mesmo período de ${nomeDoMes(mesAnterior)}`;
+  return diferenca > 0
+    ? `${formatarReais(diferenca)} a mais (+${percentual}%) que ${periodo}`
+    : `${formatarReais(-diferenca)} a menos (−${Math.abs(percentual)}%) que ${periodo}`;
+}
+
+/** Bloco do painel com título; vira uma região nomeada para leitores de tela. */
+function Bloco({ titulo, className = '', children }: { titulo: string; className?: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section className={`resumo-bloco ${className}`} aria-labelledby={id}>
+      <h3 id={id} className="resumo-bloco-titulo">{titulo}</h3>
+      {children}
+    </section>
+  );
+}
+
+/** Aba Resumo: o mês escolhido em saldo, receitas e despesas, previsão e gráficos. */
+export function Resumo() {
+  const dados = useDadosFinancas();
+  const [hoje] = useState(hojeISO);
+  const mesDeHoje = mesDe(hoje);
+  const [mes, setMes] = useState<MesISO>(mesDeHoje);
+  const atual = mes === mesDeHoje;
+  const mesAnterior = somarMeses(mes, -1);
+
+  const painel = useMemo(() => {
+    if (!dados) return undefined;
+    const corte = atual ? hoje : ultimoDiaDoMes(mes);
+    return {
+      corte,
+      saldo: saldos(dados, corte).total,
+      comparacao: comparacaoMensal(dados.movimentacoes, mes, hoje),
+      previsao: atual ? previsaoFimDoMes(dados, hoje) : undefined,
+      serie: serieReceitasDespesas(dados.movimentacoes, mes),
+      categorias: gastosPorCategoria(dados.movimentacoes, dados.categorias, mes),
+      evolucao: evolucaoSaldo(dados, mes, hoje),
+    };
+  }, [dados, mes, atual, hoje]);
+
+  if (!dados || !painel) return null;
+
+  if (dados.contas.length === 0) {
+    return (
+      <section className="resumo" aria-label="Resumo">
+        <EstadoVazio
+          titulo="Nenhuma conta ainda"
+          texto="Cadastre a primeira conta para ver o saldo, as receitas e as despesas do mês."
+          acao={<Link to="/financas/contas" className="botao botao-principal">Cadastrar conta</Link>}
+        />
+      </section>
+    );
+  }
+
+  const { comparacao, previsao } = painel;
+  const atrasadas = previsao?.atrasadas ?? [];
+  const deHoje = previsao?.aConfirmar.filter((o) => o.data >= hoje) ?? [];
+
+  return (
+    <section className="resumo" aria-label="Resumo">
+      <div className="resumo-mes">
+        <button type="button" className="resumo-mes-seta" aria-label="Mês anterior" onClick={() => setMes(mesAnterior)}>‹</button>
+        <h2 className="titulo titulo-secao resumo-mes-nome">{formatarMes(mes)}</h2>
+        <button type="button" className="resumo-mes-seta" aria-label="Próximo mês" disabled={atual} onClick={() => setMes(somarMeses(mes, 1))}>›</button>
+      </div>
+
+      <div className="resumo-grade">
+        <div className="resumo-coluna">
+          <Bloco titulo="Saldo total" className="resumo-saldo">
+            <p className="resumo-valor resumo-valor-grande">{formatarReais(painel.saldo)}</p>
+            <p className="resumo-nota">{atual ? 'Hoje' : `Em ${formatarDiaCurto(painel.corte)}`}</p>
+          </Bloco>
+
+          <Bloco titulo="Receitas e despesas do mês">
+            <dl className="resumo-totais">
+              <div className="resumo-total">
+                <dt><i style={{ background: COR_RECEITAS }} aria-hidden="true" />Receitas</dt>
+                <dd className="resumo-valor">{formatarReais(comparacao.atual.receitas)}</dd>
+                <dd className="resumo-nota">{textoComparacao(comparacao.atual.receitas, comparacao.anterior.receitas, comparacao.percentual.receitas, mesAnterior)}</dd>
+              </div>
+              <div className="resumo-total">
+                <dt><i style={{ background: COR_DESPESAS }} aria-hidden="true" />Despesas</dt>
+                <dd className="resumo-valor">{formatarReais(comparacao.atual.despesas)}</dd>
+                <dd className="resumo-nota">{textoComparacao(comparacao.atual.despesas, comparacao.anterior.despesas, comparacao.percentual.despesas, mesAnterior)}</dd>
+              </div>
+            </dl>
+          </Bloco>
+
+          {previsao && (
+            <div className="resumo-bloco resumo-previsao">
+              <dl className="resumo-totais">
+                <div className="resumo-total">
+                  <dt>Disponível até o fim do mês</dt>
+                  <dd className="resumo-valor">{formatarReais(previsao.disponivel)}</dd>
+                </div>
+                <div className="resumo-total">
+                  <dt>Previsão do saldo total no fim do mês</dt>
+                  <dd className="resumo-valor">{formatarReais(previsao.total)}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+
+          {atrasadas.length > 0 && (
+            <Bloco titulo="Atrasadas" className="resumo-atrasadas">
+              <ListaAConfirmar ocorrencias={atrasadas} />
+            </Bloco>
+          )}
+
+          {deHoje.length > 0 && (
+            <Bloco titulo="A confirmar">
+              <ListaAConfirmar ocorrencias={deHoje} />
+            </Bloco>
+          )}
+        </div>
+
+        <div className="resumo-coluna">
+          <div className="resumo-bloco">
+            <BarrasAgrupadas
+              titulo="Receitas e despesas nos últimos 6 meses"
+              grupos={painel.serie.map((s) => ({
+                rotulo: mesCurto(s.mes),
+                valores: [
+                  { serie: 'Receitas', valor: s.receitas, cor: COR_RECEITAS },
+                  { serie: 'Despesas', valor: s.despesas, cor: COR_DESPESAS },
+                ],
+              }))}
+            />
+          </div>
+          <div className="resumo-bloco">
+            <BarrasHorizontais
+              titulo="Gastos por categoria"
+              itens={painel.categorias.map((c) => ({ rotulo: c.nome, valor: c.valor, cor: c.cor }))}
+            />
+          </div>
+          <div className="resumo-bloco">
+            <Linha titulo="Evolução do saldo" pontos={painel.evolucao.map((p) => ({ rotulo: mesCurto(p.mes), valor: p.saldo }))} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
