@@ -155,3 +155,35 @@ test('série de 6 meses e evolução de 12 meses terminam no mês pedido', () =>
   expect(evo[11]).toEqual({ mes: '2026-12', saldo: 1100 });
   expect(evolucaoSaldo(dados, '2026-12', '2026-12-31')[11].saldo).toBe(1060);
 });
+
+test('previsão inclui efetivada com data depois de hoje', () => {
+  const dados = { ...vazio, contas: [conta({ id: 'c', saldoInicial: 10000 })], movimentacoes: [rec('c', 5000, '2026-12-20')] };
+  expect(previsaoFimDoMes(dados, '2026-12-12').total).toBe(15000);
+  expect(saldos(dados, '2026-12-12').total).toBe(10000);
+});
+
+test('previsão ignora o que é anterior à data do saldo inicial da conta', () => {
+  const dados: DadosFinancas = {
+    ...vazio,
+    contas: [conta({ id: 'c', saldoInicial: 10000, dataSaldoInicial: '2026-12-11' })],
+    movimentacoes: [desp('c', 300, '2026-12-05', { situacao: 'prevista' })],
+    recorrencias: [regra({ id: 'r', valor: 1500, inicio: '2026-12-10', geraDesde: '2026-12-10' })],
+  };
+  const r = previsaoFimDoMes(dados, '2026-12-12');
+  expect(r.total).toBe(10000);
+  expect(r.atrasadas.map((o) => o.data)).toEqual(['2026-12-10']);
+});
+
+test('saldo antes da data do saldo inicial é zero', () => {
+  const c = conta({ id: 'c', saldoInicial: 10000, dataSaldoInicial: '2026-12-01' });
+  expect(saldoDaConta(c, [], '2026-11-30')).toBe(0);
+  const dados = { ...vazio, contas: [c] };
+  expect(evolucaoSaldo(dados, '2026-12', '2026-12-31', 2)).toEqual([{ mes: '2026-11', saldo: 0 }, { mes: '2026-12', saldo: 10000 }]);
+});
+
+test('subcategoria cuja mãe sumiu fica agrupada em si mesma', () => {
+  const cats = [cat('cat:mercado', 'Mercado', { paiId: 'cat:apagada' })];
+  expect(gastosPorCategoria([desp('c', 800, '2026-12-03', { categoriaId: 'cat:mercado' })], cats, '2026-12')).toEqual([
+    { categoriaId: 'cat:mercado', nome: 'Mercado', cor: '#E46F8E', valor: 800 },
+  ]);
+});

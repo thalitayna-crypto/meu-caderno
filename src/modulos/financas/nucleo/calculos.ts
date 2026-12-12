@@ -23,6 +23,7 @@ export function efeitoNaConta(m: Efeito, contaId: string): number {
 }
 
 export function saldoDaConta(conta: Conta, movs: Movimentacao[], ate: DiaISO): number {
+  if (ate < conta.dataSaldoInicial) return 0;
   let saldo = conta.saldoInicial;
   for (const m of movs) {
     if (m.situacao !== 'efetivada' || m.data < conta.dataSaldoInicial || m.data > ate) continue;
@@ -83,15 +84,17 @@ export function previsaoFimDoMes(
   hoje: DiaISO,
 ): { total: number; disponivel: number; atrasadas: Ocorrencia[]; aConfirmar: Ocorrencia[] } {
   const fim = ultimoDiaDoMes(mesDe(hoje));
-  const porConta = { ...saldos(dados, hoje).porConta };
-  const aplicar = (m: Efeito) => {
+  // Parte confirmada: tudo o que está efetivado até o fim do mês, inclusive com data depois de hoje.
+  const porConta = { ...saldos(dados, fim).porConta };
+  const inicioDe = new Map(dados.contas.map((c) => [c.id, c.dataSaldoInicial]));
+  const aplicar = (m: Efeito, data: DiaISO) => {
     for (const id of new Set([m.contaId, m.contaDestinoId])) {
-      if (id !== undefined && id in porConta) porConta[id] += efeitoNaConta(m, id);
+      if (id !== undefined && id in porConta && data >= inicioDe.get(id)!) porConta[id] += efeitoNaConta(m, id);
     }
   };
-  for (const m of dados.movimentacoes) if (m.situacao === 'prevista' && m.data <= fim) aplicar(m);
+  for (const m of dados.movimentacoes) if (m.situacao === 'prevista' && m.data <= fim) aplicar(m, m.data);
   const pendentes = ocorrenciasPendentes(dados, INICIO_DOS_TEMPOS, fim);
-  for (const o of pendentes) aplicar(o.regra);
+  for (const o of pendentes) aplicar(o.regra, o.data);
   return {
     ...somarContas(dados.contas, porConta),
     atrasadas: pendentes.filter((o) => o.data < hoje),
