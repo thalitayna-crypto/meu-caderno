@@ -1,8 +1,9 @@
 import Dexie, { type Table } from 'dexie';
+import type { Categoria, Conta, Movimentacao, Recorrencia } from '../../modulos/financas/nucleo/modelo';
 import type { RegistroBase } from './tipos';
 
 /** Tabelas cujos registros vão para o Dropbox e para o backup. Cada etapa adiciona as suas aqui. */
-export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias'];
+export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias', 'contas', 'categorias', 'movimentacoes', 'recorrencias'];
 
 export interface ItemMeta {
   chave: string;
@@ -15,6 +16,10 @@ export interface ItemMeta {
  */
 export class Banco extends Dexie {
   preferencias!: Table<RegistroBase, string>;
+  contas!: Table<Conta, string>;
+  categorias!: Table<Categoria, string>;
+  movimentacoes!: Table<Movimentacao, string>;
+  recorrencias!: Table<Recorrencia, string>;
   /** Dados só deste aparelho (não sincronizam): id do aparelho, credencial do Dropbox etc. */
   meta!: Table<ItemMeta, string>;
 
@@ -23,6 +28,14 @@ export class Banco extends Dexie {
     this.version(1).stores({
       preferencias: 'id, atualizadoEm',
       meta: 'chave',
+    });
+    this.version(2).stores({
+      preferencias: 'id, atualizadoEm',
+      meta: 'chave',
+      contas: 'id, atualizadoEm',
+      categorias: 'id, atualizadoEm',
+      movimentacoes: 'id, atualizadoEm, data',
+      recorrencias: 'id, atualizadoEm',
     });
   }
 }

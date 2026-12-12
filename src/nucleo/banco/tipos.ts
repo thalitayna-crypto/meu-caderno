@@ -27,4 +27,4 @@ export interface Instantaneo {
   tabelas: Record<string, RegistroBase[]>;
 }
 
-export const VERSAO_ESQUEMA = 1;
+export const VERSAO_ESQUEMA = 2;

@@ -1,5 +1,6 @@
 import {
   hojeISO, semanaDe, saudacaoPara, formatarDiaLongo, formatarDiaCurto, diaDaSemanaCurto, diasEntre,
+  mesDe, primeiroDiaDoMes, ultimoDiaDoMes, somarMeses, formatarMes,
 } from '../../src/nucleo/datas';
 
 test('hojeISO usa o fuso de São Paulo', () => {
@@ -57,4 +58,14 @@ test('diasEntre', () => {
   expect(diasEntre('2026-12-12', '2026-12-15')).toBe(3);
   expect(diasEntre('2026-12-31', '2027-01-01')).toBe(1);
   expect(diasEntre('2026-12-15', '2026-12-12')).toBe(-3);
+});
+
+test('último dia do mês considera fevereiro bissexto', () => {
+  expect(ultimoDiaDoMes('2028-02')).toBe('2028-02-29');
+  expect(ultimoDiaDoMes('2027-02')).toBe('2027-02-28');
+  expect(primeiroDiaDoMes('2026-12')).toBe('2026-12-01');
+  expect(somarMeses('2026-12', 1)).toBe('2027-01');
+  expect(somarMeses('2026-01', -1)).toBe('2025-12');
+  expect(mesDe('2026-12-12')).toBe('2026-12');
+  expect(formatarMes('2026-12')).toBe('dezembro de 2026');
 });

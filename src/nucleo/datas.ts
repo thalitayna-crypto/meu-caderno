@@ -80,3 +80,29 @@ export function numeroDoDia(dia: DiaISO): number {
 export function diasEntre(a: DiaISO, b: DiaISO): number {
   return Math.round((paraUTC(b) - paraUTC(a)) / MS_DIA);
 }
+
+/** Um mês de calendário, "AAAA-MM". */
+export type MesISO = string;
+
+export function mesDe(dia: DiaISO): MesISO {
+  return dia.slice(0, 7);
+}
+
+export function primeiroDiaDoMes(mes: MesISO): DiaISO {
+  return `${mes}-01`;
+}
+
+export function ultimoDiaDoMes(mes: MesISO): DiaISO {
+  const [a, m] = mes.split('-').map(Number);
+  return deUTC(Date.UTC(a, m, 1) - MS_DIA);
+}
+
+export function somarMeses(mes: MesISO, n: number): MesISO {
+  const [a, m] = mes.split('-').map(Number);
+  return deUTC(Date.UTC(a, m - 1 + n, 1)).slice(0, 7);
+}
+
+/** "dezembro de 2026" */
+export function formatarMes(mes: MesISO): string {
+  return new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(paraUTC(primeiroDiaDoMes(mes))));
+}

@@ -1,3 +1,4 @@
+import { bancoPronto } from '../../ajudantes';
 import { criarBanco } from '../../../src/nucleo/banco/banco';
 import { lerPreferencias, salvarPreferencias } from '../../../src/nucleo/banco/preferencias';
 import {
@@ -41,4 +42,16 @@ test('resumir conta o que muda', () => {
 
 test('nome do arquivo de backup', () => {
   expect(nomeDoArquivoDeBackup(new Date('2026-12-12T17:30:00Z'))).toBe('meu-caderno-2026-12-12-1430.json');
+});
+
+test('o arquivo gerado já sai na versão 2 do esquema, com as tabelas de Finanças', async () => {
+  const inst = await gerarInstantaneo(await bancoPronto());
+  expect(inst.versaoEsquema).toBe(2);
+  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes']));
+});
+
+test('um app na versão 2 aceita arquivo da versão 2 e recusa o da versão 3', () => {
+  const com = (v: number) => JSON.stringify({ formato: 'meu-caderno', versaoEsquema: v, geradoEm: 'x', tabelas: {} });
+  expect(() => lerArquivo(com(2))).not.toThrow();
+  expect(() => lerArquivo(com(3))).toThrow('versão mais nova');
 });
