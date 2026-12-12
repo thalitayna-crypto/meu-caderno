@@ -1,4 +1,5 @@
 import { Navigate, NavLink, Route, Routes } from 'react-router';
+import { Contas } from './Contas';
 import { useLancador } from './Lancador';
 import { Movimentacoes } from './Movimentacoes';
 import './financas.css';
@@ -33,7 +34,7 @@ export function Financas() {
         <Routes>
           <Route index element={<TituloDaAba titulo="Resumo" />} />
           <Route path="movimentacoes" element={<Movimentacoes />} />
-          <Route path="contas" element={<TituloDaAba titulo="Contas" />} />
+          <Route path="contas" element={<Contas />} />
           <Route path="categorias" element={<TituloDaAba titulo="Categorias" />} />
           <Route path="recorrentes" element={<TituloDaAba titulo="Recorrentes" />} />
           <Route path="*" element={<Navigate to="/financas" replace />} />

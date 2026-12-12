@@ -47,7 +47,7 @@ test('as abas são links em pílula e a ativa tem aria-current', async () => {
   expect(nomes).toEqual(['Resumo', 'Movimentações', 'Contas', 'Categorias', 'Recorrentes']);
   expect(within(abas).getByRole('link', { name: 'Contas' })).toHaveAttribute('aria-current', 'page');
   expect(within(abas).getByRole('link', { name: 'Resumo' })).not.toHaveAttribute('aria-current');
-  expect(screen.getByRole('heading', { name: 'Contas' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Contas' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Lançar' })).toBeInTheDocument();
 });
 

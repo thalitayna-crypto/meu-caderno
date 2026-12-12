@@ -79,3 +79,18 @@
 .linha-acoes { padding: 0 14px 10px; }
 .a-confirmar-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
 .a-confirmar-texto { display: flex; flex-direction: column; font-size: 14px; }
+
+/* Contas */
+.contas { display: flex; flex-direction: column; gap: 18px; }
+.contas-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.conta-cartao {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px;
+  background: #fff; border-radius: 20px; box-shadow: inset 0 0 0 1.5px #FCE1E9; padding: 14px 18px;
+}
+.conta-cartao-aberto { display: block; }
+.conta-texto { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.conta-cartao .linha-acoes { grid-column: 1 / -1; padding: 0; }
+.conta-formulario select, .conta-formulario input[type="date"] { width: 100%; }
+.conta-disponivel { align-self: flex-start; }
+.contas-arquivadas summary { cursor: pointer; font-weight: 700; color: var(--vinho); padding: 6px 0; }
+.contas-arquivadas .contas-lista { margin-top: 10px; }

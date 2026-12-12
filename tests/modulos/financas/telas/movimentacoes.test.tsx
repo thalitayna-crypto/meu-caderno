@@ -94,7 +94,7 @@ test('"Efetivar" muda a situação da prevista', async () => {
   const user = await abrir(db);
   await user.click(await screen.findByRole('button', { name: 'Efetivar' }));
   await waitFor(async () => expect((await carregarFinancas(db)).movimentacoes[0].situacao).toBe('efetivada'));
-  expect(screen.queryByRole('button', { name: 'Efetivar' })).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Efetivar' })).not.toBeInTheDocument());
 });
 
 test('tocar numa movimentação abre o lançador para editar', async () => {
@@ -131,6 +131,6 @@ test('"Confirmar" transforma a ocorrência em movimentação efetivada', async (
   await user.click(await screen.findByRole('button', { name: 'Confirmar' }));
   await waitFor(async () => expect((await carregarFinancas(db)).movimentacoes).toHaveLength(1));
   expect((await carregarFinancas(db)).movimentacoes[0]).toMatchObject({ situacao: 'efetivada', recorrenciaId: regra.id, valor: 5000 });
-  expect(screen.queryByRole('button', { name: 'Confirmar' })).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Confirmar' })).not.toBeInTheDocument());
   expect(screen.getByText('Academia')).toBeInTheDocument();
 });
