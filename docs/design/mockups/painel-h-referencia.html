@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direção visual v4: o rastro do caracol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Nunito:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    /* Paleta "morango com chocolate" */
+    --vinho:#7A1F3D;     /* cereja/vinho: ação e destaque */
+    --cacau:#5B3A33;     /* texto: chocolate no lugar do preto */
+    --cacau-2:#8A6870;   /* texto secundário */
+    --morango:#F2A3B8;   /* rosa vivo: moldura, rastro */
+    --leite:#FFF6F7;     /* fundo: leite de morango */
+    --rosinha:#FCE6EC;   /* menu e realces */
+    --manteiga:#FFE2A0;  /* corpo do caracol, toque quente */
+    --line:#F5E1E7;
+    --m-fin:#E46F8E; --m-cal:#7A1F3D; --m-fac:#F2A3B8; --m-trab:#E8B64C; --m-acad:#A88BD0; --m-est:#8DB38A; --m-saude:#EE9873; --m-rel:#BFA79B;
+    --t-trab:#FCEFCB; --t-saude:#FDE3D8; --t-fac:#FCE1E9; --t-est:#E5F0E1;
+  }
+  body { background: #EEE4E4; font-family: "Nunito", system-ui, sans-serif; color: var(--cacau); padding: 40px 24px 80px; -webkit-font-smoothing: antialiased; }
+  .intro { max-width: 1120px; margin: 0 auto 30px; }
+  .intro h1 { font-weight: 800; font-size: 21px; margin-bottom: 6px; }
+  .intro p { font-size: 15px; max-width: 74ch; line-height: 1.55; color: #6b4d52; }
+  .palette { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 5px 12px 5px 5px; font-size: 13px; }
+  .sw i { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+  .options { display: flex; flex-direction: column; gap: 44px; max-width: 1120px; margin: 0 auto; }
+  .opt { cursor: pointer; border-radius: 26px; padding: 16px; border: 2px solid transparent; transition: border-color .15s; }
+  .opt:hover { border-color: #e2c9cf; }
+  .opt.selected { border-color: var(--vinho); background: rgba(255,255,255,.45); }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .opt-head b { font-size: 17px; font-weight: 800; }
+  .opt-head span { font-size: 14px; color: #6b4d52; }
+
+  /* ---------- janela ---------- */
+  .win { border-radius: 26px; overflow: hidden; display: grid; grid-template-columns: 220px 1fr; background: var(--leite);
+         box-shadow: 0 1px 2px rgba(122,31,61,.06), 0 16px 40px rgba(122,31,61,.09); }
+  .side { background: var(--rosinha); padding: 24px 14px; font-size: 14.5px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 26px; font-weight: 800; font-size: 16px; color: var(--vinho); }
+  .brand svg { width: 40px; height: 31px; flex: none; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 999px; color: var(--cacau); text-decoration: none; font-weight: 500; }
+  .nav a.on { background: var(--vinho); color: #fff; font-weight: 700; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .side-foot { margin-top: auto; padding: 0 12px; font-size: 12.5px; color: var(--cacau-2); }
+
+  .head { padding: 34px 44px 6px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .hello { font-size: 40px; line-height: 1.05; color: var(--vinho); }
+  .sub { margin-top: 10px; font-size: 15.5px; color: var(--cacau); }
+  .month { font-size: 15px; color: var(--cacau-2); white-space: nowrap; padding-bottom: 4px; }
+
+  /* A semana como rastro do caracol */
+  .week { position: relative; margin: 22px 44px 30px; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; z-index: 1; }
+  .day { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
+  .day small { display: block; font-size: 12.5px; color: var(--cacau-2); }
+  .day b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .day .pips { display: flex; justify-content: center; gap: 3px; height: 6px; margin-top: 6px; }
+  .day .pips i { width: 5px; height: 5px; border-radius: 50%; }
+  .day.past { opacity: .5; }
+  .day.today { background: var(--vinho); color: #fff; box-shadow: 0 6px 16px rgba(122,31,61,.25); }
+  .day.today small { color: #F9D3DE; }
+  .trail { display: block; width: 100%; height: 26px; margin-top: 16px; overflow: visible; }
+  .snail-on { position: absolute; bottom: 1px; width: 52px; height: 40px; left: calc(64.28% - 31px); z-index: 2; }
+
+  .body { padding: 0 44px 38px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: start; }
+  .title { font-size: 17px; color: var(--cacau); margin-bottom: 12px; }
+
+  .frame { background: #fff; border: 1.5px solid var(--morango); border-radius: 26px; padding: 5px; transform: rotate(-.6deg); }
+  .frame-in { border: 1px solid var(--morango); border-radius: 21px; padding: 18px 20px 10px; }
+  .ev { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px dashed #F1CFD9; font-size: 15px; }
+  .ev:first-of-type { border-top: 0; }
+  .ev time { font-weight: 800; font-size: 14px; color: var(--vinho); font-variant-numeric: tabular-nums; }
+  .ev small { display: block; color: var(--cacau-2); font-size: 13px; margin-top: 1px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+
+  .card { background: #fff; border-radius: 26px; padding: 22px 24px; border: 1px solid var(--line); }
+  .label { font-size: 14px; color: var(--cacau-2); }
+  .money { font-size: 36px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; color: var(--cacau); }
+  .money span { font-size: 18px; font-weight: 700; color: var(--cacau-2); margin-right: 3px; letter-spacing: 0; }
+  .bar { height: 10px; background: #F8E6EB; border-radius: 10px; margin: 18px 0 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 62%; background: var(--vinho); border-radius: 10px; }
+  .row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--cacau-2); }
+  .actions { display: flex; gap: 8px; margin-top: 20px; }
+  .btn { border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; }
+  .btn-p { background: var(--vinho); color: #fff; }
+  .btn-s { background: var(--rosinha); color: var(--vinho); }
+
+  .full { grid-column: 1 / -1; }
+  .dl { display: grid; grid-template-columns: 8px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .dl:first-of-type { border-top: 0; padding-top: 2px; }
+  .dl .in { font-size: 13px; color: var(--cacau-2); }
+  .dl b { font-weight: 700; font-size: 13px; color: var(--vinho); background: var(--rosinha); border-radius: 999px; padding: 4px 11px; }
+
+  /* ---------- H · Fraunces supermacia + Nunito ---------- */
+  .H .disp { font-family: "Fraunces", serif; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72; letter-spacing: -.01em; }
+  .H .title.disp { font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 24; font-size: 18px; }
+  .H .month.disp { font-weight: 500; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 24; font-style: italic; font-size: 17px; }
+
+  /* ---------- I · Bricolage Grotesque em tudo ---------- */
+  .I { font-family: "Bricolage Grotesque", sans-serif; }
+  .I .disp { font-family: "Bricolage Grotesque"; font-weight: 700; font-variation-settings: "opsz" 96; letter-spacing: -.03em; }
+  .I .title.disp { font-weight: 600; font-variation-settings: "opsz" 24; letter-spacing: -.01em; }
+  .I .month.disp { font-weight: 500; letter-spacing: 0; font-variation-settings: "opsz" 14; }
+  .I .money { letter-spacing: -.035em; }
+
+  .why { max-width: 1120px; margin: 52px auto 0; background: #fff; border-radius: 24px; padding: 26px 30px; }
+  .why h4 { font-size: 18px; font-weight: 800; color: var(--vinho); margin-bottom: 12px; }
+  .why dl { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; font-size: 14.5px; line-height: 1.5; }
+  .why dt { font-weight: 800; }
+  .why dd { color: #6b4d52; }
+
+  @media (max-width: 900px) { .win { grid-template-columns: 1fr; } .side { display: none; } .grid { grid-template-columns: 1fr !important; } .why dl { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .snail-on { animation: chega 1.6s cubic-bezier(.3,.7,.2,1) both .3s; }
+    @keyframes chega { from { transform: translateX(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="caracol" viewBox="0 0 66 50">
+      <path d="M7 43 Q7 39 13 39 L44 39 Q50 39 51.5 31 Q52.5 25 57.5 25 Q63 25 63 31 L63 39 Q63 45 56 45 L12 45 Q7 45 7 43Z" fill="#FFE2A0" stroke="#7A1F3D" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M56 26 L54 15.5 M60 26 L62 15.5" stroke="#7A1F3D" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="53.8" cy="14.5" r="2.1" fill="#7A1F3D"/><circle cx="62.2" cy="14.5" r="2.1" fill="#7A1F3D"/>
+      <path d="M56.5 33.5 q2 1.8 4 0" fill="none" stroke="#7A1F3D" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="61.6" cy="31" r="1.6" fill="#F2A3B8"/>
+      <circle cx="31" cy="26" r="14" fill="#F2A3B8" stroke="#7A1F3D" stroke-width="1.6"/>
+      <path d="M30 26 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0 a10 10 0 0 1 20 0" fill="none" stroke="#7A1F3D" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rastro" viewBox="0 0 700 22" preserveAspectRatio="none">
+      <path d="M0 11 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#7A1F3D" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M450 11 q25 8 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#F2A3B8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Quarta tentativa: o rastro do caracol</h1>
+  <p>O "Bom dia" agora tem companhia. Logo abaixo dele, a semana aparece como o caminho do caracol. Os dias que já passaram ficam com rastro contínuo em vinho, o que ainda vem fica pontilhado, e o caracol está parado no dia de hoje. As bolinhas embaixo de cada dia mostram quantos compromissos ele tem. A paleta nova é "morango com chocolate": o vinho que você ama, rosa-morango, fundo de leite de morango e texto em cacau no lugar do preto (inspirada na imagem 11).</p>
+  <div class="palette">
+    <span class="sw"><i style="background:#7A1F3D"></i>Vinho #7A1F3D</span>
+    <span class="sw"><i style="background:#5B3A33"></i>Cacau #5B3A33</span>
+    <span class="sw"><i style="background:#F2A3B8"></i>Morango #F2A3B8</span>
+    <span class="sw"><i style="background:#FCE6EC"></i>Rosinha #FCE6EC</span>
+    <span class="sw"><i style="background:#FFF6F7"></i>Leite de morango #FFF6F7</span>
+    <span class="sw"><i style="background:#FFE2A0"></i>Manteiga #FFE2A0</span>
+  </div>
+</div>
+
+<div class="options">
+  <!-- H -->
+  <div class="opt H" data-choice="h" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>H · Fraunces supermacia + Nunito</b><span>Uma serifa gordinha e arredondada, no espírito da 11, acompanhada de uma sem serifa também arredondada. As duas têm as pontas "macias", então combinam entre si.</span></div>
+    <div class="win">
+      <aside class="side">
+        <div class="brand"><svg><use href="#caracol"/></svg>Meu Caderno</div>
+        <nav class="nav">
+          <a class="on"><span class="dot" style="background:#fff"></span>Hoje</a>
+          <a><span class="dot" style="background:var(--m-fin)"></span>Finanças</a>
+          <a><span class="dot" style="background:var(--m-cal)"></span>Calendário</a>
+          <a><span class="dot" style="background:var(--m-fac)"></span>Faculdade</a>
+          <a><span class="dot" style="background:var(--m-trab)"></span>Trabalho</a>
+          <a><span class="dot" style="background:var(--m-acad)"></span>Vida acadêmica</a>
+          <a><span class="dot" style="background:var(--m-est)"></span>Estudos</a>
+          <a><span class="dot" style="background:var(--m-saude)"></span>Saúde</a>
+          <a><span class="dot" style="background:var(--m-rel)"></span>Relatórios</a>
+        </nav>
+        <div class="side-foot">Sincronizado às 09:12</div>
+      </aside>
+      <main>
+        <header class="head">
+          <div>
+            <h2 class="hello disp">Bom dia!</h2>
+            <p class="sub">Sexta-feira com quatro compromissos e uma fatura vencendo na segunda.</p>
+          </div>
+          <p class="month disp">dezembro, semana 50</p>
+        </header>
+        <div class="week">
+          <div class="days">
+            <div class="day past"><small>seg</small><b>8</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-trab)"></i></span></div>
+            <div class="day past"><small>ter</small><b>9</b><span class="pips"><i style="background:var(--m-trab)"></i></span></div>
+            <div class="day past"><small>qua</small><b>10</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-est)"></i></span></div>
+            <div class="day past"><small>qui</small><b>11</b><span class="pips"><i style="background:var(--m-saude)"></i></span></div>
+            <div class="day today"><small>sex</small><b>12</b><span class="pips"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+            <div class="day"><small>sáb</small><b>13</b><span class="pips"></span></div>
+            <div class="day"><small>dom</small><b>14</b><span class="pips"><i style="background:var(--m-est)"></i></span></div>
+          </div>
+          <svg class="trail"><use href="#rastro"/></svg>
+          <svg class="snail-on"><use href="#caracol"/></svg>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="frame"><div class="frame-in">
+              <h3 class="title disp">Agenda de hoje</h3>
+              <div class="ev"><time>09:00</time><span>Reunião de coordenação<small>sala 3</small></span><span class="chip" style="background:var(--t-trab)">Trabalho</span></div>
+              <div class="ev"><time>14:30</time><span>Dentista, Dra. Helena<small>retorno</small></span><span class="chip" style="background:var(--t-saude)">Saúde</span></div>
+              <div class="ev"><time>19:00</time><span>Didática II<small>bloco B, sala 204</small></span><span class="chip" style="background:var(--t-fac)">Faculdade</span></div>
+              <div class="ev"><time>21:30</time><span>Leitura: Paulo Freire, cap. 3<small>40 min</small></span><span class="chip" style="background:var(--t-est)">Estudos</span></div>
+            </div></div>
+            <div class="card">
+              <p class="label">Disponível até o fim do mês</p>
+              <p class="money"><span>R$</span>2.340,18</p>
+              <div class="bar"><i></i></div>
+              <div class="row"><span>R$ 1.860 gastos de R$ 3.000</span><span>62%</span></div>
+              <div class="actions"><span class="btn btn-p">Lançar gasto</span><span class="btn btn-s">Simular compra</span></div>
+            </div>
+            <div class="card full">
+              <h3 class="title disp">Próximos prazos</h3>
+              <div class="dl"><span class="dot" style="background:var(--m-fin)"></span><span>Fatura Nubank, R$ 742,90</span><span class="in">em 3 dias</span><b>seg, 15 dez</b></div>
+              <div class="dl"><span class="dot" style="background:var(--m-fac)"></span><span>Resenha: Alfabetização e Letramento</span><span class="in">em 4 dias</span><b>ter, 16 dez</b></div>
+              <div class="dl"><span class="dot" style="background:var(--m-acad)"></span><span>Submissão de resumo, ENDIPE</span><span class="in">em 8 dias</span><b>sáb, 20 dez</b></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- I -->
+  <div class="opt I" data-choice="i" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>I · Bricolage Grotesque em tudo</b><span>Uma única família com personalidade: firme e expressiva nos títulos grandes, e limpa no texto pequeno. Fica mais perto dos apps 08 e 09.</span></div>
+    <div class="win">
+      <aside class="side">
+        <div class="brand"><svg><use href="#caracol"/></svg>Meu Caderno</div>
+        <nav class="nav">
+          <a class="on"><span class="dot" style="background:#fff"></span>Hoje</a>
+          <a><span class="dot" style="background:var(--m-fin)"></span>Finanças</a>
+          <a><span class="dot" style="background:var(--m-cal)"></span>Calendário</a>
+          <a><span class="dot" style="background:var(--m-fac)"></span>Faculdade</a>
+          <a><span class="dot" style="background:var(--m-trab)"></span>Trabalho</a>
+          <a><span class="dot" style="background:var(--m-acad)"></span>Vida acadêmica</a>
+          <a><span class="dot" style="background:var(--m-est)"></span>Estudos</a>
+          <a><span class="dot" style="background:var(--m-saude)"></span>Saúde</a>
+          <a><span class="dot" style="background:var(--m-rel)"></span>Relatórios</a>
+        </nav>
+        <div class="side-foot">Sincronizado às 09:12</div>
+      </aside>
+      <main>
+        <header class="head">
+          <div>
+            <h2 class="hello disp">Bom dia!</h2>
+            <p class="sub">Sexta-feira com quatro compromissos e uma fatura vencendo na segunda.</p>
+          </div>
+          <p class="month disp">dezembro, semana 50</p>
+        </header>
+        <div class="week">
+          <div class="days">
+            <div class="day past"><small>seg</small><b>8</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-trab)"></i></span></div>
+            <div class="day past"><small>ter</small><b>9</b><span class="pips"><i style="background:var(--m-trab)"></i></span></div>
+            <div class="day past"><small>qua</small><b>10</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-est)"></i></span></div>
+            <div class="day past"><small>qui</small><b>11</b><span class="pips"><i style="background:var(--m-saude)"></i></span></div>
+            <div class="day today"><small>sex</small><b>12</b><span class="pips"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+            <div class="day"><small>sáb</small><b>13</b><span class="pips"></span></div>
+            <div class="day"><small>dom</small><b>14</b><span class="pips"><i style="background:var(--m-est)"></i></span></div>
+          </div>
+          <svg class="trail"><use href="#rastro"/></svg>
+          <svg class="snail-on"><use href="#caracol"/></svg>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="frame"><div class="frame-in">
+              <h3 class="title disp">Agenda de hoje</h3>
+              <div class="ev"><time>09:00</time><span>Reunião de coordenação<small>sala 3</small></span><span class="chip" style="background:var(--t-trab)">Trabalho</span></div>
+              <div class="ev"><time>14:30</time><span>Dentista, Dra. Helena<small>retorno</small></span><span class="chip" style="background:var(--t-saude)">Saúde</span></div>
+              <div class="ev"><time>19:00</time><span>Didática II<small>bloco B, sala 204</small></span><span class="chip" style="background:var(--t-fac)">Faculdade</span></div>
+              <div class="ev"><time>21:30</time><span>Leitura: Paulo Freire, cap. 3<small>40 min</small></span><span class="chip" style="background:var(--t-est)">Estudos</span></div>
+            </div></div>
+            <div class="card">
+              <p class="label">Disponível até o fim do mês</p>
+              <p class="money"><span>R$</span>2.340,18</p>
+              <div class="bar"><i></i></div>
+              <div class="row"><span>R$ 1.860 gastos de R$ 3.000</span><span>62%</span></div>
+              <div class="actions"><span class="btn btn-p">Lançar gasto</span><span class="btn btn-s">Simular compra</span></div>
+            </div>
+            <div class="card full">
+              <h3 class="title disp">Próximos prazos</h3>
+              <div class="dl"><span class="dot" style="background:var(--m-fin)"></span><span>Fatura Nubank, R$ 742,90</span><span class="in">em 3 dias</span><b>seg, 15 dez</b></div>
+              <div class="dl"><span class="dot" style="background:var(--m-fac)"></span><span>Resenha: Alfabetização e Letramento</span><span class="in">em 4 dias</span><b>ter, 16 dez</b></div>
+              <div class="dl"><span class="dot" style="background:var(--m-acad)"></span><span>Submissão de resumo, ENDIPE</span><span class="in">em 8 dias</span><b>sáb, 20 dez</b></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<section class="why">
+  <h4>Os fundamentos nesta versão</h4>
+  <dl>
+    <dt>Hierarquia</dt><dd>O "Bom dia!" é o maior texto e dá o tom. O resumo vem logo abaixo. Na sequência estão a semana, depois a agenda e o dinheiro, e por fim os prazos.</dd>
+    <dt>Ponto e linha</dt><dd>O rastro é uma linha com significado: contínua para os dias que passaram, pontilhada para os que virão. As bolinhas de cada dia contam os compromissos.</dd>
+    <dt>Contraste e ênfase</dt><dd>Há um único bloco cheio de vinho na tela, o dia de hoje. É ali que o olho pousa primeiro.</dd>
+    <dt>Alinhamento</dt><dd>Saudação, semana, agenda e prazos começam na mesma margem de 44px.</dd>
+    <dt>Proximidade</dt><dd>A saudação e o resumo formam um grupo. A semana e o caracol formam outro. As listas são separadas por linhas finas.</dd>
+    <dt>Repetição e unidade</dt><dd>Formas de pílula e cantos de 26px em toda a tela. Cada área tem uma única cor, que se repete na bolinha do menu, na etiqueta, no dia da semana e no prazo.</dd>
+    <dt>Cor</dt><dd>O texto é cacau sobre leite de morango, com contraste confortável e menos duro que o preto. O vinho fica para ações e destaques; o rosa-morango, para molduras e caminhos.</dd>
+    <dt>Movimento</dt><dd>Um único movimento: ao abrir o app, o caracol desliza até o dia de hoje. Quem desativou animações no aparelho não vê esse movimento.</dd>
+  </dl>
+</section>
+</body>
+</html>

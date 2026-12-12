@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão L: antes e depois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=Nunito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --vinho:#7A1F3D; --cacau:#5B3A33; --cacau-2:#8A6870; --morango:#F2A3B8; --morango-forte:#D9577C; --leite:#FFF6F7; --rosinha:#FCE6EC; --manteiga:#FFE2A0; --azul:#C9DCF2;
+          --m-fin:#E46F8E; --m-fac:#F2A3B8; --m-trab:#E8B64C; --m-est:#8DB38A; --m-saude:#EE9873; }
+  body { background: #EEE4E4; font-family: "Nunito", system-ui, sans-serif; color: var(--cacau); padding: 40px 24px 80px; -webkit-font-smoothing: antialiased; }
+  .intro, .options { max-width: 1000px; margin: 0 auto; }
+  .intro { margin-bottom: 28px; }
+  .intro h1 { font-weight: 800; font-size: 21px; margin-bottom: 6px; }
+  .intro p { font-size: 15px; line-height: 1.55; max-width: 74ch; color: #6b4d52; }
+  .options { display: flex; flex-direction: column; gap: 40px; }
+  .opt { cursor: pointer; border-radius: 26px; padding: 16px; border: 2px solid transparent; }
+  .opt:hover { border-color: #e2c9cf; }
+  .opt.selected { border-color: var(--vinho); background: rgba(255,255,255,.45); }
+  .opt-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; margin-bottom: 14px; }
+  .opt-head b { font-size: 17px; font-weight: 800; }
+  .opt-head span { font-size: 14px; color: #6b4d52; }
+  .ref { display: inline-block; font-size: 12.5px; font-weight: 700; background: #fff; border-radius: 999px; padding: 3px 10px; color: var(--vinho); margin-left: 4px; }
+
+  .main { background: var(--leite); border-radius: 26px; overflow: hidden; box-shadow: 0 1px 2px rgba(122,31,61,.06), 0 16px 40px rgba(122,31,61,.09); }
+  .disp { font-family: "Fraunces", serif; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 96; }
+  .heart { width: 13px; height: 13px; flex: none; }
+
+  /* semana / rastro (igual ao H) */
+  .week { position: relative; margin: 26px 44px 30px; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .day { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
+  .day small { display: block; font-size: 12.5px; color: var(--cacau-2); }
+  .day b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; }
+  .day .pips { display: flex; justify-content: center; gap: 3px; height: 6px; margin-top: 6px; }
+  .day .pips i { width: 5px; height: 5px; border-radius: 50%; }
+  .day.past { opacity: .5; }
+  .day.today { background: var(--vinho); color: #fff; }
+  .day.today small { color: #F9D3DE; }
+  .trail { display: block; width: 100%; height: 26px; margin-top: 16px; }
+  .snail-on { position: absolute; bottom: 1px; width: 52px; height: 40px; left: calc(64.28% - 31px); }
+
+  /* ---------- L · Cartão vichy com laço (01 e 04) ---------- */
+  .L .top { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 40px 44px 4px 52px; }
+  .vichy { position: relative; padding: 11px; transform: rotate(-1.4deg); border-radius: 4px;
+    background:
+      linear-gradient(90deg, rgba(242,163,184,.55) 50%, transparent 0) 0 0 / 12px 12px,
+      linear-gradient(rgba(242,163,184,.55) 50%, transparent 0) 0 0 / 12px 12px, #fff; }
+  .vichy-in { background: var(--leite); padding: 24px 30px 22px; }
+  .vichy h2 { font-size: 44px; font-weight: 700; color: var(--vinho); line-height: 1; }
+  .vichy p { margin-top: 12px; font-size: 15.5px; }
+  .bow { position: absolute; left: -26px; top: -22px; width: 64px; height: 44px; transform: rotate(-14deg); }
+  .bigdate { text-align: center; color: var(--vinho); padding-right: 6px; }
+  .bigdate small { display: block; font-size: 15px; font-weight: 700; color: var(--cacau-2); }
+  .bigdate b { display: block; font-size: 72px; font-weight: 900; line-height: .95; letter-spacing: -.04em; }
+  .bigdate span { display: block; font-size: 15px; font-weight: 700; }
+
+  /* ---------- M · Folha de caderno com clipe (02) ---------- */
+  .M .top { padding: 40px 44px 4px; display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 32px; align-items: center; }
+  .sheet { position: relative; transform: rotate(-.8deg); background:
+      repeating-linear-gradient(#fff 0 31px, #DCE7F5 31px 32px); border-radius: 6px; padding: 34px 30px 18px 58px;
+      box-shadow: 0 1px 2px rgba(91,58,51,.08), 0 8px 22px rgba(91,58,51,.08); }
+  .sheet::before { content: ""; position: absolute; left: 40px; top: 0; bottom: 0; width: 1.5px; background: var(--morango); }
+  .sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; border-radius: 6px 6px 0 0;
+      background: radial-gradient(circle at 50% 9px, var(--leite) 5px, transparent 5.5px) 0 0 / 34px 16px repeat-x; }
+  .sheet h2 { font-size: 40px; font-weight: 700; color: var(--vinho); line-height: 32px; margin-bottom: 14px; padding-top: 2px; }
+  .sheet ul { list-style: none; }
+  .sheet li { display: flex; align-items: center; gap: 10px; height: 32px; font-size: 15.5px; }
+  .clip { position: absolute; right: 26px; top: -20px; width: 22px; height: 58px; transform: rotate(8deg); }
+  .side-note { color: var(--cacau); }
+  .side-note b { display: block; font-size: 15px; font-weight: 800; color: var(--vinho); }
+  .side-note span { display: block; font-size: 14.5px; color: var(--cacau-2); margin-top: 2px; }
+
+  /* ---------- N · Faixa ondulada + título gordinho (06 e 11) ---------- */
+  .band { display: block; width: 100%; height: 92px; }
+  .N .top { padding: 18px 44px 0; display: flex; align-items: center; gap: 14px; }
+  .N h2 { font-size: 62px; font-weight: 800; color: var(--morango-forte); line-height: 1; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -.02em; }
+  .doodle { width: 46px; height: 40px; margin-top: -18px; }
+  .N .sub { padding: 10px 44px 0; font-size: 15.5px; }
+  /* ---------- L2 · cartão refinado ---------- */
+  .L2 .top { display: block; padding: 34px 44px 0 52px; }
+  .L2 .vichy { display: inline-block; padding: 6px; transform: rotate(-1.2deg);
+    background:
+      linear-gradient(90deg, rgba(242,163,184,.6) 50%, transparent 0) 0 0 / 7px 7px,
+      linear-gradient(rgba(242,163,184,.6) 50%, transparent 0) 0 0 / 7px 7px, #fff; }
+  .L2 .vichy-in { padding: 14px 22px 13px; }
+  .L2 .vichy h2 { font-size: 34px; }
+  .L2 .bow { width: 44px; height: 30px; left: -18px; top: -15px; }
+  .L2 .sub { margin-top: 16px; font-size: 15.5px; }
+  .L2 .sub b { font-weight: 800; color: var(--vinho); }
+  .L2 .week { margin-top: 22px; }
+
+  .crit { max-width: 1000px; margin: 48px auto 0; background: #fff; border-radius: 24px; padding: 26px 30px; }
+  .crit h4 { font-size: 18px; font-weight: 800; color: var(--vinho); margin-bottom: 12px; }
+  .crit dl { display: grid; grid-template-columns: 190px 1fr; gap: 10px 20px; font-size: 14.5px; line-height: 1.5; }
+  .crit dt { font-weight: 800; }
+  .crit dd { color: #6b4d52; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="caracol" viewBox="0 0 66 50">
+      <path d="M7 43 Q7 39 13 39 L44 39 Q50 39 51.5 31 Q52.5 25 57.5 25 Q63 25 63 31 L63 39 Q63 45 56 45 L12 45 Q7 45 7 43Z" fill="#FFE2A0" stroke="#7A1F3D" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M56 26 L54 15.5 M60 26 L62 15.5" stroke="#7A1F3D" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="53.8" cy="14.5" r="2.1" fill="#7A1F3D"/><circle cx="62.2" cy="14.5" r="2.1" fill="#7A1F3D"/>
+      <path d="M56.5 33.5 q2 1.8 4 0" fill="none" stroke="#7A1F3D" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="61.6" cy="31" r="1.6" fill="#F2A3B8"/>
+      <circle cx="31" cy="26" r="14" fill="#F2A3B8" stroke="#7A1F3D" stroke-width="1.6"/>
+      <path d="M30 26 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0 a10 10 0 0 1 20 0" fill="none" stroke="#7A1F3D" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rastro" viewBox="0 0 700 22" preserveAspectRatio="none">
+      <path d="M0 11 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#7A1F3D" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M450 11 q25 8 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#F2A3B8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="laco" viewBox="0 0 64 44">
+      <path d="M32 18 C20 2 3 6 6 18 C9 30 24 26 32 21Z" fill="#7A1F3D"/>
+      <path d="M32 18 C44 2 61 6 58 18 C55 30 40 26 32 21Z" fill="#7A1F3D"/>
+      <path d="M30 22 L21 42 L26 39.5 L30 43 L33 23Z" fill="#7A1F3D"/>
+      <path d="M34 22 L43 42 L38 39.5 L34 43 L31 23Z" fill="#7A1F3D"/>
+      <ellipse cx="32" cy="19.5" rx="4.6" ry="4.2" fill="#9B3157"/>
+      <path d="M12 14 q5 -5 11 0" stroke="#C9567E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="coracao" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 9.6 5.5C19.5 16.4 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="clipe" viewBox="0 0 22 58"><path d="M7 14 V44 a4.5 4.5 0 0 0 9 0 V8 a6.5 6.5 0 0 0 -13 0 V46 a8.5 8.5 0 0 0 17 0 V18" fill="none" stroke="#D9577C" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Cartão L: antes e depois</h1>
+  <p>Mantive tudo o que veio das referências (xadrez rosa, laço vinho, leve inclinação) e mudei só proporção e hierarquia. Abaixo explico cada ajuste pelos fundamentos.</p>
+</div>
+<div class="options">
+  <!-- L -->
+  <div class="opt L" data-choice="antes" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>Antes</b><span>A L como você viu.</span></div>
+    <div class="main">
+      <div class="top">
+        <div class="vichy">
+          <svg class="bow"><use href="#laco"/></svg>
+          <div class="vichy-in">
+            <h2 class="disp">Bom dia!</h2>
+            <p>Quatro compromissos hoje e uma fatura vencendo na segunda.</p>
+          </div>
+        </div>
+        <div class="bigdate"><small>sexta</small><b>12</b><span>dezembro</span></div>
+      </div>
+      <div class="week">
+        <div class="days">
+          <div class="day past"><small>seg</small><b>8</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-trab)"></i></span></div>
+          <div class="day past"><small>ter</small><b>9</b><span class="pips"><i style="background:var(--m-trab)"></i></span></div>
+          <div class="day past"><small>qua</small><b>10</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-est)"></i></span></div>
+          <div class="day past"><small>qui</small><b>11</b><span class="pips"><i style="background:var(--m-saude)"></i></span></div>
+          <div class="day today"><small>sex</small><b>12</b><span class="pips"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+          <div class="day"><small>sáb</small><b>13</b><span class="pips"></span></div>
+          <div class="day"><small>dom</small><b>14</b><span class="pips"><i style="background:var(--m-est)"></i></span></div>
+        </div>
+        <svg class="trail"><use href="#rastro"/></svg>
+        <svg class="snail-on"><use href="#caracol"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- L -->
+  <div class="opt L L2" data-choice="depois" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>Depois</b><span>O cartão abraça só o "Bom dia!", com moldura, laço e inclinação menores. A data entra na frase de resumo, e o "12" grande sai, porque a semana já mostra o dia de hoje.</span></div>
+    <div class="main">
+      <div class="top">
+        <div class="vichy">
+          <svg class="bow"><use href="#laco"/></svg>
+          <div class="vichy-in">
+            <h2 class="disp">Bom dia!</h2>
+          </div>
+        </div>
+        <p class="sub"><b>Sexta, 12 de dezembro.</b> Quatro compromissos hoje e uma fatura vencendo na segunda.</p>
+      </div>
+      <div class="week">
+        <div class="days">
+          <div class="day past"><small>seg</small><b>8</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-trab)"></i></span></div>
+          <div class="day past"><small>ter</small><b>9</b><span class="pips"><i style="background:var(--m-trab)"></i></span></div>
+          <div class="day past"><small>qua</small><b>10</b><span class="pips"><i style="background:var(--m-fac)"></i><i style="background:var(--m-est)"></i></span></div>
+          <div class="day past"><small>qui</small><b>11</b><span class="pips"><i style="background:var(--m-saude)"></i></span></div>
+          <div class="day today"><small>sex</small><b>12</b><span class="pips"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+          <div class="day"><small>sáb</small><b>13</b><span class="pips"></span></div>
+          <div class="day"><small>dom</small><b>14</b><span class="pips"><i style="background:var(--m-est)"></i></span></div>
+        </div>
+        <svg class="trail"><use href="#rastro"/></svg>
+        <svg class="snail-on"><use href="#caracol"/></svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+<section class="crit">
+  <h4>O que estava errado, pelos fundamentos</h4>
+  <dl>
+    <dt>Espaço</dt><dd>O cartão ocupava quase 70% da largura e tinha muita margem interna para pouco texto. Isso pesava na tela.</dd>
+    <dt>Hierarquia</dt><dd>Havia três pontos competindo pela atenção: o cartão, o "12" gigante e o dia de hoje na semana. Agora sobram dois, e em ordem clara: primeiro a saudação, depois o dia de hoje.</dd>
+    <dt>Repetição</dt><dd>A data aparecia duas vezes em tamanho grande, no "12" e na pílula da semana. Agora ela aparece uma vez por extenso, na frase, e uma vez na semana.</dd>
+    <dt>Proximidade</dt><dd>A data e o resumo eram informações do mesmo grupo, mas ficavam separadas. Agora estão na mesma frase.</dd>
+    <dt>Ponto e linha</dt><dd>O xadrez ficou mais fino (6px em vez de 11px), e o laço ficou proporcional ao cartão. Eles enfeitam sem roubar a atenção.</dd>
+    <dt>Equilíbrio</dt><dd>O cartão menor à esquerda e a pílula vinho do dia de hoje, mais à direita, criam um equilíbrio assimétrico. O lado direito vazio deixa a tela respirar.</dd>
+  </dl>
+</section>
+</body>
+</html>
