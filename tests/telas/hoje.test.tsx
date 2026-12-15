@@ -33,13 +33,13 @@ test('mostra os compromissos de hoje e o resumo', async () => {
 
 test('sem compromissos mostra o estado vazio', async () => {
   render(<App db={await novoBanco()} motor={null} />);
-  expect(await screen.findByText('Nada marcado para hoje')).toBeInTheDocument();
+  expect(await screen.findByText('Um dia livre também faz parte da agenda.')).toBeInTheDocument();
   expect(screen.getByText(/Nenhum compromisso hoje\./)).toBeInTheDocument();
 });
 
 test('a semana destaca o dia de hoje', async () => {
   const { container } = render(<App db={await novoBanco()} motor={null} />);
-  await screen.findByText('Nada marcado para hoje');
+  await screen.findByText('Um dia livre também faz parte da agenda.');
   expect(container.querySelector(`[data-dia="${hojeISO()}"]`)).toHaveAttribute('data-estado', 'hoje');
 });
 
@@ -100,7 +100,7 @@ describe('cartão de Finanças', () => {
     await comConta(db);
     await salvarPreferencias(db, { areasOcultas: ['financas'] });
     render(<App db={db} motor={null} />);
-    await screen.findByText('Nada marcado para hoje');
+    await screen.findByText('Um dia livre também faz parte da agenda.');
     expect(screen.queryByRole('region', { name: 'Disponível até o fim do mês' })).not.toBeInTheDocument();
   });
 });

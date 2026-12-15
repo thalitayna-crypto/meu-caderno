@@ -160,6 +160,22 @@ function LinhaCategoria({ categoria, dados, primeira, ultima, filha }: { categor
   const [modo, setModo] = useState<Modo>(null);
   const [ocupado, setOcupado] = useState(false);
   const fechar = () => setModo(null);
+  const maisRef = useRef<HTMLDetailsElement>(null);
+
+  // O painel "Mais" fecha ao tocar fora dele ou com Esc.
+  useEffect(() => {
+    const aoTocar = (e: PointerEvent) => {
+      const d = maisRef.current;
+      if (d?.open && !d.contains(e.target as Node)) d.open = false;
+    };
+    const aoApertar = (e: KeyboardEvent) => {
+      const d = maisRef.current;
+      if (e.key === 'Escape' && d?.open) { d.open = false; d.querySelector('summary')?.focus(); }
+    };
+    document.addEventListener('pointerdown', aoTocar);
+    document.addEventListener('keydown', aoApertar);
+    return () => { document.removeEventListener('pointerdown', aoTocar); document.removeEventListener('keydown', aoApertar); };
+  }, []);
 
   const rodar = (acao: () => Promise<void>) => {
     setOcupado(true);
@@ -184,12 +200,17 @@ function LinhaCategoria({ categoria, dados, primeira, ultima, filha }: { categor
       </div>
       <div className="acoes linha-acoes">
         <Botao variante="secundario" aria-label={`Editar ${categoria.nome}`} onClick={() => setModo('editar')}>Editar</Botao>
-        <Botao variante="secundario" aria-label={`Subir ${categoria.nome}`} disabled={ocupado || primeira} onClick={() => mover(-1)}>Subir</Botao>
-        <Botao variante="secundario" aria-label={`Descer ${categoria.nome}`} disabled={ocupado || ultima} onClick={() => mover(1)}>Descer</Botao>
-        <Botao variante="secundario" aria-label={`${categoria.arquivada ? 'Desarquivar' : 'Arquivar'} ${categoria.nome}`} disabled={ocupado} onClick={arquivar}>
-          {categoria.arquivada ? 'Desarquivar' : 'Arquivar'}
-        </Botao>
-        <Botao variante="perigo" aria-label={`Excluir ${categoria.nome}`} onClick={() => setModo('excluir')}>Excluir</Botao>
+        <details className="categoria-mais" ref={maisRef}>
+          <summary className="botao botao-secundario" aria-label={`Mais ações de ${categoria.nome}`}>Mais</summary>
+          <div className="acoes categoria-mais-corpo">
+            <Botao variante="secundario" aria-label={`Subir ${categoria.nome}`} disabled={ocupado || primeira} onClick={() => mover(-1)}>Subir</Botao>
+            <Botao variante="secundario" aria-label={`Descer ${categoria.nome}`} disabled={ocupado || ultima} onClick={() => mover(1)}>Descer</Botao>
+            <Botao variante="secundario" aria-label={`${categoria.arquivada ? 'Desarquivar' : 'Arquivar'} ${categoria.nome}`} disabled={ocupado} onClick={arquivar}>
+              {categoria.arquivada ? 'Desarquivar' : 'Arquivar'}
+            </Botao>
+            <Botao variante="perigo" aria-label={`Excluir ${categoria.nome}`} onClick={() => setModo('excluir')}>Excluir</Botao>
+          </div>
+        </details>
       </div>
       {modo === 'editar' && <FormularioCategoria categoria={categoria} dados={dados} onFechar={fechar} />}
       {modo === 'excluir' && <ExclusaoCategoria categoria={categoria} dados={dados} onFechar={fechar} />}
@@ -241,7 +262,7 @@ export function Categorias() {
   if (!dados) return null;
   return (
     <section className="contas categorias" aria-label="Categorias">
-      <h2 className="titulo titulo-secao">Categorias</h2>
+      <h2 className="visualmente-oculto">Categorias</h2>
       {criando ? (
         <FormularioCategoria dados={dados} onFechar={() => setCriando(false)} />
       ) : (

@@ -24,7 +24,8 @@ test('área futura mostra o aviso e nenhum botão falso', async () => {
   expect(within(principal).queryAllByRole('button')).toHaveLength(0);
 });
 
-test('sem Dropbox o rodapé convida a conectar', async () => {
+test('sem Dropbox configurado o rodapé não convida a conectar', async () => {
   render(<App db={await novoBanco()} motor={null} />);
-  expect((await screen.findAllByText('Conecte o Dropbox para sincronizar')).length).toBeGreaterThan(0);
+  await screen.findByRole('main');
+  expect(screen.queryAllByText('Conecte o Dropbox para sincronizar')).toHaveLength(0);
 });

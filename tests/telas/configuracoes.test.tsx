@@ -34,9 +34,9 @@ test('desligar uma área esconde do menu', async () => {
   const db = await bancoPronto();
   const usuario = userEvent.setup();
   render(<App db={db} motor={null} />);
-  await usuario.click(await screen.findByRole('checkbox', { name: 'Saúde' }));
-  await vi.waitFor(async () => expect((await lerPreferencias(db)).areasOcultas).toEqual(['saude']));
-  await vi.waitFor(() => expect(screen.queryAllByRole('link', { name: /Saúde/ })).toHaveLength(0));
+  await usuario.click(await screen.findByRole('checkbox', { name: 'Finanças' }));
+  await vi.waitFor(async () => expect((await lerPreferencias(db)).areasOcultas).toEqual(['financas']));
+  await vi.waitFor(() => expect(screen.queryAllByRole('link', { name: /Finanças/ })).toHaveLength(0));
 });
 
 test('importar backup válido mostra o resumo e junta os dados', async () => {
@@ -90,6 +90,6 @@ test('arquivo inválido mostra o erro e não abre confirmação', async () => {
 
 test('sem chave do Dropbox não existe botão de conectar', async () => {
   render(<App db={await bancoPronto()} motor={null} />);
-  expect(await screen.findByText('A sincronização ainda não foi configurada. Veja o README.')).toBeInTheDocument();
+  expect(await screen.findByText(/O Dropbox não está ligado nesta versão do app/)).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Conectar Dropbox' })).toBeNull();
 });

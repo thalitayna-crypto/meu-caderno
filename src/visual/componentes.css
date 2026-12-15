@@ -9,14 +9,15 @@
 /* Semana como rastro do droide */
 .semana { position: relative; margin: 22px var(--margem) 30px; }
 .semana-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; z-index: 1; }
-.dia { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
-.dia small { display: block; font-size: 12.5px; color: var(--chocolate-2); }
-.dia b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.dia .marcas { display: flex; justify-content: center; gap: 3px; height: 6px; margin-top: 6px; }
-.dia .marca { width: 5px; height: 5px; border-radius: 50%; }
-.dia[data-estado="passado"] { opacity: .5; }
-.dia[data-estado="hoje"] { background: var(--cereja); color: #fff; box-shadow: 0 6px 16px rgba(142, 24, 37, .25); }
-.dia[data-estado="hoje"] small { color: #F3DADD; }
+.semana-dia { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
+.semana-dia small { display: block; font-size: 12.5px; color: var(--chocolate-2); }
+.semana-dia b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.semana-dia .semana-marcas { display: flex; justify-content: center; gap: 3px; height: 6px; margin-top: 6px; }
+.semana-dia .semana-marca { width: 5px; height: 5px; border-radius: 50%; }
+.semana-dia[data-estado="passado"] { color: var(--chocolate-2); }
+.semana-dia[data-estado="passado"] b { font-weight: 600; }
+.semana-dia[data-estado="hoje"] { background: var(--branco); color: var(--cereja); box-shadow: inset 0 0 0 2px var(--cereja); }
+.semana-dia[data-estado="hoje"] small { color: var(--cereja); }
 .rastro { display: block; width: 100%; height: 26px; margin-top: 30px; overflow: visible; }
 .droide-no-rastro { position: absolute; bottom: 4px; width: 38px; height: 41px; z-index: 2; }
 .droide-no-rastro svg { display: block; }
@@ -39,6 +40,8 @@
 .compromisso:first-of-type { border-top: 0; }
 .compromisso time { font-weight: 800; font-size: 14px; color: var(--cereja); font-variant-numeric: tabular-nums; }
 .etiqueta { font-size: 12px; padding: 3px 10px; border-radius: var(--raio-pilula); font-weight: 700; white-space: nowrap; color: var(--chocolate); }
+
+.agenda-livre { padding: 14px 0 12px; color: var(--chocolate-2); }
 
 /* Estado vazio */
 .vazio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 16px 22px; }

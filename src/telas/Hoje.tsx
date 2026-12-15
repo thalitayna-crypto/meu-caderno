@@ -5,7 +5,6 @@ import { useApp, useConsulta, usePreferencias } from '../estado';
 import { CartaoDisponivel } from '../modulos/financas/telas/CartaoDisponivel';
 import { areaPorId } from '../visual/areas';
 import { CartaoSaudacao } from '../visual/componentes/CartaoSaudacao';
-import { EstadoVazio } from '../visual/componentes/EstadoVazio';
 import { MolduraAgenda } from '../visual/componentes/MolduraAgenda';
 import { SemanaRastro } from '../visual/componentes/SemanaRastro';
 
@@ -60,7 +59,7 @@ export function Hoje() {
           {deHoje.length ? (
             <ul>{deHoje.map((i) => <Compromisso key={i.chave} item={i} />)}</ul>
           ) : (
-            <EstadoVazio titulo="Nada marcado para hoje" texto="Um dia livre também faz parte da agenda." />
+            <p className="agenda-livre">Um dia livre também faz parte da agenda.</p>
           )}
         </MolduraAgenda>
       </div>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Route, Routes } from 'react-router';
 import { Categorias } from './Categorias';
 import { Contas } from './Contas';
@@ -15,9 +16,27 @@ const ABAS = [
   { rota: '/financas/recorrentes', titulo: 'Recorrentes' },
 ];
 
+/** No celular o botão "Lançar" sai da frente enquanto a pessoa rola para baixo lendo, e volta ao rolar para cima. */
+function useRolandoParaBaixo(): boolean {
+  const [baixo, setBaixo] = useState(false);
+  useEffect(() => {
+    let anterior = window.scrollY;
+    const aoRolar = () => {
+      const atual = window.scrollY;
+      if (Math.abs(atual - anterior) < 8) return;
+      setBaixo(atual > anterior && atual > 80);
+      anterior = atual;
+    };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
+  return baixo;
+}
+
 /** Área Finanças: abas em pílula, uma rota por aba e o botão "Lançar" sempre à mão. */
 export function Financas() {
   const { abrir } = useLancador();
+  const escondido = useRolandoParaBaixo();
   return (
     <div className="pagina financas">
       <header className="pagina-cabecalho">
@@ -38,7 +57,10 @@ export function Financas() {
           <Route path="*" element={<Navigate to="/financas" replace />} />
         </Routes>
       </div>
-      <button type="button" className="botao botao-principal lancar" onClick={() => abrir()}>Lançar</button>
+      <button type="button" className={`botao botao-principal lancar${escondido ? ' lancar-escondido' : ''}`} onClick={() => abrir()}>
+        <svg className="lancar-icone" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" /></svg>
+        <span className="lancar-texto">Lançar</span>
+      </button>
     </div>
   );
 }

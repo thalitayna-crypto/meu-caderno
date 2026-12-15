@@ -31,7 +31,7 @@ const SITUACOES: { valor: 'efetivada' | 'prevista' | ''; nome: string }[] = [
   { valor: 'prevista', nome: 'Prevista' },
 ];
 const NATUREZAS: { valor: 'fixa' | 'variavel' | ''; nome: string }[] = [
-  { valor: '', nome: 'Fixas e variáveis' },
+  { valor: '', nome: 'Todas' },
   { valor: 'fixa', nome: 'Fixa' },
   { valor: 'variavel', nome: 'Variável' },
 ];
@@ -150,10 +150,11 @@ export function Movimentacoes() {
   }, [dados, periodo, de, ate, hoje, tipo, situacao, natureza, categoriaId, contaId, texto]);
 
   if (!dados) return null;
+  const ativos = [tipo, situacao, natureza, categoriaId, contaId].filter(Boolean).length;
   const categorias = dados.categorias.filter((c) => !c.paiId).sort((a, b) => a.ordem - b.ordem);
   return (
     <section className="movimentacoes" aria-label="Movimentações">
-      <h2 className="titulo titulo-secao">Movimentações</h2>
+      <h2 className="visualmente-oculto">Movimentações</h2>
       <div className="filtros">
         <Pilulas legenda="Período" nome="periodo" opcoes={PERIODOS} valor={periodo} onMudar={setPeriodo} />
         {periodo === 'personalizado' && (
@@ -162,36 +163,41 @@ export function Movimentacoes() {
             <div className="campo"><label htmlFor="mov-ate">Até</label><input id="mov-ate" type="date" value={ate} min={de} onChange={(e) => e.target.value && setAte(e.target.value)} /></div>
           </div>
         )}
-        <Pilulas legenda="Tipo" nome="tipo" opcoes={TIPOS} valor={tipo} onMudar={setTipo} />
-        <Pilulas legenda="Situação" nome="situacao" opcoes={SITUACOES} valor={situacao} onMudar={setSituacao} />
-        <Pilulas legenda="Natureza" nome="natureza" opcoes={NATUREZAS} valor={natureza} onMudar={setNatureza} />
-        <div className="filtros-linha">
-          <div className="campo">
-            <label htmlFor="mov-categoria">Categoria</label>
-            <select id="mov-categoria" value={categoriaId} onChange={(e) => setCategoriaId(e.target.value)}>
-              <option value="">Todas as categorias</option>
-              {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-            </select>
-          </div>
-          <div className="campo">
-            <label htmlFor="mov-conta">Conta</label>
-            <select id="mov-conta" value={contaId} onChange={(e) => setContaId(e.target.value)}>
-              <option value="">Todas as contas</option>
-              {dados.contas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-            </select>
-          </div>
-          <div className="campo">
-            <label htmlFor="mov-busca">Buscar</label>
-            <input id="mov-busca" type="search" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Descrição ou observação" />
-          </div>
+        <div className="campo filtros-busca">
+          <label htmlFor="mov-busca">Buscar</label>
+          <input id="mov-busca" type="search" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Descrição ou observação" />
         </div>
+        <details className="filtros-mais">
+          <summary>{ativos ? `Mais filtros · ${ativos} ${ativos === 1 ? 'ativo' : 'ativos'}` : 'Mais filtros'}</summary>
+          <div className="filtros-mais-corpo">
+            <Pilulas legenda="Tipo" nome="tipo" opcoes={TIPOS} valor={tipo} onMudar={setTipo} />
+            <Pilulas legenda="Situação" nome="situacao" opcoes={SITUACOES} valor={situacao} onMudar={setSituacao} />
+            <Pilulas legenda="Natureza" nome="natureza" opcoes={NATUREZAS} valor={natureza} onMudar={setNatureza} />
+            <div className="filtros-linha">
+              <div className="campo">
+                <label htmlFor="mov-categoria">Categoria</label>
+                <select id="mov-categoria" value={categoriaId} onChange={(e) => setCategoriaId(e.target.value)}>
+                  <option value="">Todas as categorias</option>
+                  {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                </select>
+              </div>
+              <div className="campo">
+                <label htmlFor="mov-conta">Conta</label>
+                <select id="mov-conta" value={contaId} onChange={(e) => setContaId(e.target.value)}>
+                  <option value="">Todas as contas</option>
+                  {dados.contas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       {dias.length === 0 ? (
         <EstadoVazio titulo="Nada por aqui" texto="Nenhuma movimentação com esses filtros. Mude o período ou limpe a busca." />
       ) : (
         dias.map((d) => (
-          <section key={d.dia} className="dia" aria-labelledby={`dia-${d.dia}`}>
+          <section key={d.dia} className="grupo-dia" aria-labelledby={`dia-${d.dia}`}>
             <header className="dia-cabecalho">
               <h3 id={`dia-${d.dia}`} className="dia-titulo">{formatarDiaLongo(d.dia)}</h3>
               <span className="dia-total">Total do dia: {totalComSinal(d.total)}</span>

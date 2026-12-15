@@ -12,7 +12,7 @@ test('SemanaRastro marca passado, hoje e futuro e mostra uma bolinha por item', 
   expect(pilula(12)).toHaveAttribute('data-estado', 'hoje');
   for (const n of [7, 8, 9, 10, 11]) expect(pilula(n)).toHaveAttribute('data-estado', 'passado');
   expect(pilula(13)).toHaveAttribute('data-estado', 'futuro');
-  expect(pilula(10).querySelectorAll('.marca')).toHaveLength(2);
+  expect(pilula(10).querySelectorAll('.semana-marca')).toHaveLength(2);
   expect(pilula(12)).toHaveAttribute('aria-current', 'date');
 });
 

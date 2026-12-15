@@ -8,13 +8,18 @@ body { background: var(--gelo); }
   position: sticky; top: 0; height: 100dvh; overflow-y: auto;
   background: var(--columbia-claro); padding: 24px 14px 20px; font-size: 14.5px; display: flex; flex-direction: column;
 }
-.marca { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 26px; font-weight: 800; font-size: 16px; color: var(--cereja); text-decoration: none; }
+.marca-app { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 26px; font-weight: 800; font-size: 16px; color: var(--cereja); text-decoration: none; }
 .menu { display: flex; flex-direction: column; gap: 2px; }
 .menu-item { transition: background-color var(--transicao), color var(--transicao); display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: var(--raio-pilula); color: var(--chocolate); text-decoration: none; font-weight: 500; }
 .menu-item:hover:not(.active) { background: var(--branco); }
 .menu-item.active { background: var(--cereja); color: #fff; font-weight: 700; }
 .menu-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
 .menu-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.em-breve { margin-top: 14px; padding: 0 12px; font-size: 13px; color: var(--chocolate-2); }
+.em-breve summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.em-breve ul { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 4px 2px; }
+.em-breve li { display: flex; align-items: center; gap: 11px; }
+.folha .em-breve { margin-top: 8px; }
 .lateral-pe { margin-top: auto; display: flex; flex-direction: column; gap: 14px; padding-top: 20px; }
 .menu-config { padding-left: 31px; }
 
@@ -26,8 +31,8 @@ body { background: var(--gelo); }
 .sinal-erro, .sinal-reconectar { background: var(--erro); }
 
 .conteudo { min-width: 0; background: var(--gelo); }
-/* Listras cereja e azul da Puff: uma faixa fina no topo do conteúdo, o único uso delas. */
-.conteudo::before {
+/* Listras cereja e azul da Puff: uma faixa fina, só no topo de Hoje, o único uso delas. */
+.pagina-hoje::before {
   content: ""; display: block; height: 12px; margin: 18px var(--margem) 0; border-radius: 8px;
   background: repeating-linear-gradient(90deg, var(--cereja) 0 14px, var(--columbia) 14px 28px);
 }
@@ -51,18 +56,19 @@ body { background: var(--gelo); }
   .lateral { display: none; }
   .conteudo { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .semana-dias { gap: 3px; }
-  .dia { border-radius: 14px; }
-  .dia b { font-size: 17px; }
+  .semana-dia { border-radius: 14px; }
+  .semana-dia b { font-size: 17px; }
   .barra-celular {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     background: rgba(238, 243, 249, .96); backdrop-filter: blur(8px);
     border-top: 1px solid var(--borda); padding-bottom: env(safe-area-inset-bottom);
   }
   .barra-sync .rodape-sync { justify-content: center; padding: 6px 12px 0; font-size: 12px; }
-  .barra { display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 6px 6px; }
+  .barra { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 6px 6px; }
   .barra-item {
     display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px; border: 0; background: none; cursor: pointer;
     border-radius: 16px; font-size: 12px; font-weight: 600; color: var(--chocolate); text-decoration: none;
+    width: min(100%, 104px); justify-self: center;
   }
   .barra-item.active { background: var(--cereja); color: #fff; }
   .barra-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }

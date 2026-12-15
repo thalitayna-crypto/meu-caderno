@@ -60,7 +60,7 @@ function SecaoVoce() {
       <fieldset className="campo">
         <legend>Áreas no menu</legend>
         <div className="pilulas">
-          {AREAS.filter((a) => a.id !== 'hoje').map((a) => (
+          {AREAS.filter((a) => a.pronta && a.id !== 'hoje').map((a) => (
             <label key={a.id} className="pilula-opcao">
               <input type="checkbox" checked={!prefs.areasOcultas.includes(a.id)} onChange={() => alternarArea(a.id)} />
               <span className="menu-ponto" style={{ background: a.cor }} aria-hidden="true" />
@@ -68,6 +68,7 @@ function SecaoVoce() {
             </label>
           ))}
         </div>
+        <p className="nota">Em breve: {AREAS.filter((a) => !a.pronta).map((a) => a.nome).join(', ')}.</p>
       </fieldset>
     </Secao>
   );
@@ -79,7 +80,7 @@ function SecaoSincronizacao() {
   if (!motor) {
     return (
       <Secao titulo="Sincronização">
-        <p className="nota">A sincronização ainda não foi configurada. Veja o README.</p>
+        <p className="nota">O Dropbox não está ligado nesta versão do app. Seus dados ficam salvos neste aparelho; para levá-los a outro, use o backup abaixo.</p>
       </Secao>
     );
   }

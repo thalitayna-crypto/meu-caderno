@@ -10,6 +10,8 @@
   --chocolate: #3D2722;
   --chocolate-2: #6E5A55;
   --manteiga: #FFEDAD;
+  /* Receita: verde calmo (6:1 sobre branco). Cereja fica para marca e ação; negativo usa --erro. */
+  --receita: #2E6B55;
   /* Erro: vermelho mais vivo e alaranjado que a cereja, sempre com texto explicando. */
   --erro: #C2410C;
 

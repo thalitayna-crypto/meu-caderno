@@ -180,7 +180,7 @@ export function Contas() {
 
   return (
     <section className="contas" aria-label="Contas">
-      <h2 className="titulo titulo-secao">Contas</h2>
+      <h2 className="visualmente-oculto">Contas</h2>
       {dados.contas.length === 0 && !formulario ? (
         <EstadoVazio
           titulo="Nenhuma conta ainda"

@@ -87,6 +87,8 @@ export function Resumo() {
   }
 
   const { comparacao, previsao } = painel;
+  const mesesComSaldo = painel.evolucao.filter((p) => p.saldo !== 0).length;
+  const mesesComMovimento = painel.serie.filter((s) => s.receitas > 0 || s.despesas > 0).length;
   const atrasadas = previsao?.atrasadas ?? [];
   const deHoje = previsao?.aConfirmar.filter((o) => o.data >= hoje) ?? [];
 
@@ -103,7 +105,7 @@ export function Resumo() {
       <div className="resumo-grade">
         <div className="resumo-coluna">
           <Bloco titulo="Saldo total" className="resumo-saldo">
-            <p className="resumo-valor resumo-valor-grande">{formatarReais(painel.saldo)}</p>
+            <p className={`resumo-valor resumo-valor-grande${painel.saldo < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(painel.saldo)}</p>
             <p className="resumo-nota">{atual ? 'Hoje' : `Em ${formatarDiaCurto(painel.corte)}`}</p>
           </Bloco>
 
@@ -111,7 +113,7 @@ export function Resumo() {
             <dl className="resumo-totais">
               <div className="resumo-total">
                 <dt><i style={{ background: COR_RECEITAS }} aria-hidden="true" />Receitas</dt>
-                <dd className="resumo-valor">{formatarReais(comparacao.atual.receitas)}</dd>
+                <dd className="resumo-valor resumo-valor-receita">{formatarReais(comparacao.atual.receitas)}</dd>
                 <dd className="resumo-nota">{textoComparacao(comparacao.atual.receitas, comparacao.anterior.receitas, comparacao.percentual.receitas, mesAnterior)}</dd>
               </div>
               <div className="resumo-total">
@@ -127,11 +129,11 @@ export function Resumo() {
               <dl className="resumo-totais">
                 <div className="resumo-total">
                   <dt>Disponível até o fim do mês</dt>
-                  <dd className="resumo-valor">{formatarReais(previsao.disponivel)}</dd>
+                  <dd className="resumo-valor resumo-valor-disponivel">{formatarReais(previsao.disponivel)}</dd>
                 </div>
                 <div className="resumo-total">
                   <dt>Previsão do saldo total no fim do mês</dt>
-                  <dd className="resumo-valor">{formatarReais(previsao.total)}</dd>
+                  <dd className={`resumo-valor${previsao.total < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(previsao.total)}</dd>
                 </div>
               </dl>
             </div>
@@ -152,16 +154,23 @@ export function Resumo() {
 
         <div className="resumo-coluna">
           <div className="resumo-bloco">
-            <BarrasAgrupadas
-              titulo="Receitas e despesas nos últimos 6 meses"
-              grupos={painel.serie.map((s) => ({
-                rotulo: mesCurto(s.mes),
-                valores: [
-                  { serie: 'Receitas', valor: s.receitas, cor: COR_RECEITAS },
-                  { serie: 'Despesas', valor: s.despesas, cor: COR_DESPESAS },
-                ],
-              }))}
-            />
+            {mesesComMovimento >= 2 ? (
+              <BarrasAgrupadas
+                titulo="Receitas e despesas nos últimos 6 meses"
+                grupos={painel.serie.map((s) => ({
+                  rotulo: mesCurto(s.mes),
+                  valores: [
+                    { serie: 'Receitas', valor: s.receitas, cor: COR_RECEITAS },
+                    { serie: 'Despesas', valor: s.despesas, cor: COR_DESPESAS },
+                  ],
+                }))}
+              />
+            ) : (
+              <>
+                <h3 className="resumo-bloco-titulo">Receitas e despesas nos últimos 6 meses</h3>
+                <p className="resumo-nota">Ainda há movimentações em um só mês. O gráfico aparece quando houver em pelo menos dois.</p>
+              </>
+            )}
           </div>
           <div className="resumo-bloco">
             <BarrasHorizontais
@@ -170,7 +179,14 @@ export function Resumo() {
             />
           </div>
           <div className="resumo-bloco">
-            <Linha titulo="Evolução do saldo" pontos={painel.evolucao.map((p) => ({ rotulo: mesCurto(p.mes), valor: p.saldo }))} />
+            {mesesComSaldo >= 2 ? (
+              <Linha titulo="Evolução do saldo" pontos={painel.evolucao.map((p) => ({ rotulo: mesCurto(p.mes), valor: p.saldo }))} />
+            ) : (
+              <>
+                <h3 className="resumo-bloco-titulo">Evolução do saldo</h3>
+                <p className="resumo-nota">O saldo só mudou em um mês até agora. A linha aparece quando houver pelo menos dois.</p>
+              </>
+            )}
           </div>
         </div>
       </div>

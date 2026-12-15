@@ -316,12 +316,11 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
             </select>
           </div>
         )}
-      </div>
-
-      <div className="campo">
-        <label htmlFor={ids.data}>Data</label>
-        <input id={ids.data} type="date" value={data} aria-describedby={antesDoSaldoInicial ? ids.aviso : undefined} onChange={(e) => setData(e.target.value)} />
-        {antesDoSaldoInicial && <p id={ids.aviso} className="nota">Antes do saldo inicial da conta: não altera o saldo.</p>}
+        <div className="campo">
+          <label htmlFor={ids.data}>Data</label>
+          <input id={ids.data} type="date" value={data} aria-describedby={antesDoSaldoInicial ? ids.aviso : undefined} onChange={(e) => setData(e.target.value)} />
+          {antesDoSaldoInicial && <p id={ids.aviso} className="nota">Antes do saldo inicial da conta: não altera o saldo.</p>}
+        </div>
       </div>
 
       <div className="campo">

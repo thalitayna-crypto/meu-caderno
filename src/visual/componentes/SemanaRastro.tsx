@@ -28,12 +28,12 @@ export function SemanaRastro({ dias, hoje, marcas }: Props) {
           const estado = dia === hoje ? 'hoje' : dia < hoje ? 'passado' : 'futuro';
           const doDia = (marcas[dia] ?? []).slice(0, MAX_MARCAS);
           return (
-            <li key={dia} className="dia" data-dia={dia} data-estado={estado} aria-current={estado === 'hoje' ? 'date' : undefined}>
+            <li key={dia} className="semana-dia" data-dia={dia} data-estado={estado} aria-current={estado === 'hoje' ? 'date' : undefined}>
               <small>{diaDaSemanaCurto(dia)}</small>
               <b>{numeroDoDia(dia)}</b>
-              <span className="marcas" aria-label={doDia.length ? `${(marcas[dia] ?? []).length} itens` : undefined}>
+              <span className="semana-marcas" aria-label={doDia.length ? `${(marcas[dia] ?? []).length} itens` : undefined}>
                 {doDia.map((area, i) => (
-                  <i key={i} className="marca" style={{ background: estado === 'hoje' ? '#fff' : areaPorId(area).cor }} />
+                  <i key={i} className="semana-marca" style={{ background: areaPorId(area).cor }} />
                 ))}
               </span>
             </li>

@@ -286,7 +286,7 @@ export function Recorrentes() {
 
   return (
     <section className="contas recorrentes" aria-label="Recorrentes">
-      <h2 className="titulo titulo-secao">Recorrentes</h2>
+      <h2 className="visualmente-oculto">Recorrentes</h2>
       {semContas && dados.recorrencias.length === 0 ? (
         <EstadoVazio titulo="Cadastre uma conta primeiro" texto="As recorrentes precisam de uma conta para lançar." />
       ) : dados.recorrencias.length === 0 && !formulario ? (

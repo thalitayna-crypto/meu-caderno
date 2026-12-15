@@ -22,7 +22,7 @@ export function CartaoDisponivel({ hoje }: { hoje: DiaISO }) {
       <h2 id={idTitulo} className="cartao-disponivel-titulo">Disponível até o fim do mês</h2>
       {previsao ? (
         <>
-          <p className="resumo-valor resumo-valor-grande">{formatarReais(previsao.disponivel)}</p>
+          <p className={`resumo-valor resumo-valor-grande resumo-valor-disponivel`}>{formatarReais(previsao.disponivel)}</p>
           <div className="acoes">
             <button type="button" className="botao botao-principal" onClick={() => abrir()}>Lançar gasto</button>
           </div>
