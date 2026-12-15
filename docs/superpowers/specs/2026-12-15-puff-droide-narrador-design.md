@@ -1,6 +1,6 @@
 # Paleta Puff, droide mascote e narrador de Finanças
 
-Data: 2026-12-15. Situação: rascunho para aprovação.
+Data: 2026-12-15. Situação: aprovado em 2026-12-15.
 Base: app publicado em https://thalitayna-crypto.github.io/meu-caderno/ (specs `2026-12-12-fundacao-design.md` e `2026-12-12-financas-2a-design.md`).
 Mockups de referência (não versionados): `.superpowers/brainstorm/1148-1797337342/content/` — `droide-v2.html` (droide 1, "Cúpula"), `paleta-puff-gelo.html` (paleta aprovada), `narrador-layout-v3.html` (modelo A).
 
