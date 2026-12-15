@@ -21,6 +21,7 @@ const ler = (nome: string) => readFileSync(join(RAIZ, nome), 'utf-8');
 const CORES_ROSA = [
   '#7A1F3D', '#9B3157', '#F2A3B8', '#D9577C', '#FCE6EC', '#FCE1E9', '#FFF6F7', '#F5E1E7', '#F1CFD9',
   '#F7EEEF', '#5B3A33', '#8A6870', '#F6DDE5', '#F9D3DE', '#F8D7E1', '#EBC0C9', '#C9567E', '#FFE2A0',
+  '#E46F8E', '#E8B64C', '#A88BD0', '#8DB38A', '#EE9873', '#BFA79B',
 ];
 
 test('nenhuma cor da paleta rosa sobrou', () => {

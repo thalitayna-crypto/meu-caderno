@@ -7,7 +7,7 @@
   color: var(--chocolate); background: #fff; box-shadow: inset 0 0 0 1.5px var(--borda);
 }
 .aba:hover { background: var(--columbia-claro); }
-.aba[aria-current="page"] { background: #E46F8E; color: #fff; box-shadow: none; }
+.aba[aria-current="page"] { background: #3F6E9E; color: #fff; box-shadow: none; }
 
 /* Botão "Lançar": fixo no canto; no celular, acima da barra inferior. */
 .lancar {
@@ -42,7 +42,7 @@
   flex: 1; min-width: 0; max-width: none; border: 0; border-radius: 0; padding: 0; background: none; font-family: inherit; font-size: 30px; font-weight: 600; color: inherit;
   font-variant-numeric: tabular-nums;
 }
-.lancamento-valor:focus-within { border-color: #E46F8E; }
+.lancamento-valor:focus-within { border-color: #3F6E9E; }
 .lancamento .campo .lancamento-valor input:focus-visible { outline: none; }
 .lancamento-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
 .lancamento select, .lancamento input[type="date"] {
@@ -132,7 +132,7 @@
 .resumo-total dt { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
 .resumo-total dt i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .resumo-total dd { margin: 0; }
-.resumo-previsao { box-shadow: inset 0 0 0 1.5px #E46F8E; }
+.resumo-previsao { box-shadow: inset 0 0 0 1.5px #3F6E9E; }
 
 .resumo-atrasadas { box-shadow: inset 0 0 0 1.5px var(--erro); }
 .resumo-atrasadas .resumo-bloco-titulo { color: var(--erro); }
