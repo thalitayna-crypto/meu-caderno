@@ -49,3 +49,9 @@ test('SemanaRastro põe o droide no dia de hoje', () => {
   const { container } = render(<SemanaRastro dias={semanaDe('2026-12-12', 'segunda')} hoje="2026-12-12" marcas={{}} />);
   expect(container.querySelector('.droide-no-rastro [data-mascote="droide"]')).not.toBeNull();
 });
+
+test('CartaoSaudacao é limpa: sem moldura postal nem laço', () => {
+  const { container } = render(<CartaoSaudacao saudacao="Bom dia!" dia="2026-12-12" resumo="" />);
+  expect(container.querySelector('.vichy')).toBeNull();
+  expect(container.querySelector('svg')).toBeNull();
+});

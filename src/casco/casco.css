@@ -47,7 +47,6 @@ body { background: var(--gelo); }
   .casco { grid-template-columns: 1fr; }
   .lateral { display: none; }
   .conteudo { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-  .saudacao { padding: 28px var(--margem) 0 28px; }
   .semana-dias { gap: 3px; }
   .dia { border-radius: 14px; }
   .dia b { font-size: 17px; }
