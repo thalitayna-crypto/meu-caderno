@@ -14,7 +14,7 @@
 .saudacao-resumo { margin-top: 16px; font-size: 15.5px; max-width: 62ch; }
 .saudacao-resumo b { font-weight: 800; color: var(--cereja); }
 
-/* Semana como rastro do caracol */
+/* Semana como rastro do droide */
 .semana { position: relative; margin: 22px var(--margem) 30px; }
 .semana-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; z-index: 1; }
 .dia { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
@@ -26,14 +26,14 @@
 .dia[data-estado="hoje"] { background: var(--cereja); color: #fff; box-shadow: 0 6px 16px rgba(142, 24, 37, .25); }
 .dia[data-estado="hoje"] small { color: #F3DADD; }
 .rastro { display: block; width: 100%; height: 26px; margin-top: 16px; overflow: visible; }
-.caracol-no-rastro { position: absolute; bottom: 1px; width: 52px; height: 40px; z-index: 2; }
-.caracol-no-rastro svg { display: block; }
+.droide-no-rastro { position: absolute; bottom: 4px; width: 38px; height: 41px; z-index: 2; }
+.droide-no-rastro svg { display: block; }
 
 /* Movimentos do app, todos de uma vez só e nenhum com "menos movimento" ligado:
    o mascote chega deslizando no rastro, pula quando está feliz e pisca a luz quando está preocupado. */
 @media (prefers-reduced-motion: no-preference) {
-  .caracol-no-rastro { animation: caracol-chega 1.6s cubic-bezier(.3, .7, .3, 1) both; }
-  @keyframes caracol-chega { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .droide-no-rastro { animation: droide-chega 1.6s cubic-bezier(.3, .7, .3, 1) both; }
+  @keyframes droide-chega { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
   .droide-pula { transform-origin: 50% 100%; animation: droide-pula .8s cubic-bezier(.3, .7, .3, 1) .3s both; }
   @keyframes droide-pula { 0%, 100% { transform: none; } 35% { transform: translateY(-5px) rotate(-3deg); } 65% { transform: translateY(0) rotate(2deg); } }
   .droide-luz-pisca { animation: droide-pisca .5s steps(1) .3s 3; }

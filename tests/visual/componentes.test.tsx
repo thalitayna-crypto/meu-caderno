@@ -39,3 +39,13 @@ test('MolduraAgenda mostra o título e o conteúdo', () => {
   expect(screen.getByRole('heading', { name: 'Agenda de hoje' })).toBeInTheDocument();
   expect(screen.getByText('item')).toBeInTheDocument();
 });
+
+test('EstadoVazio mostra o droide tranquilo', () => {
+  const { container } = render(<EstadoVazio titulo="t" texto="x" />);
+  expect(container.querySelector('[data-mascote="droide"]')).toHaveAttribute('data-humor', 'tranquilo');
+});
+
+test('SemanaRastro põe o droide no dia de hoje', () => {
+  const { container } = render(<SemanaRastro dias={semanaDe('2026-12-12', 'segunda')} hoje="2026-12-12" marcas={{}} />);
+  expect(container.querySelector('.droide-no-rastro [data-mascote="droide"]')).not.toBeNull();
+});

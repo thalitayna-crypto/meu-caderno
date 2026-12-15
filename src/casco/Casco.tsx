@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { useEstadoSync, usePreferencias } from '../estado';
 import { AREAS, type Area } from '../visual/areas';
-import { Caracol } from '../visual/componentes/Caracol';
+import { Droide } from '../visual/componentes/Droide';
 import { textoDoEstado } from './textoDoEstado';
 
 /** Na barra do celular ficam estas quatro; o resto vai para "Mais". */
@@ -54,7 +54,7 @@ export function Casco({ children }: { children: ReactNode }) {
     <div className="casco">
       <aside className="lateral">
         <Link to="/" className="marca">
-          <Caracol tamanho={40} />
+          <Droide tamanho={34} />
           Meu Caderno
         </Link>
         <nav aria-label="Áreas" className="menu">

@@ -11,7 +11,7 @@ function arquivosDe(pasta: string): string[] {
   });
 }
 
-const EXCECOES = ['src/visual/componentes/Caracol.tsx', 'src/modulos/financas/nucleo/coresAntigas.ts'];
+const EXCECOES = ['src/modulos/financas/nucleo/coresAntigas.ts'];
 
 const arquivos = [...arquivosDe(join(RAIZ, 'src')), join(RAIZ, 'index.html'), join(RAIZ, 'vite.config.ts')]
   .map((caminho) => ({ nome: relative(RAIZ, caminho).replaceAll('\\', '/'), texto: readFileSync(caminho, 'utf-8') }));
@@ -49,4 +49,9 @@ test('theme-color cereja e fundo gelo', () => {
   const vite = ler('vite.config.ts');
   expect(vite).toContain("background_color: '#EEF3F9'");
   expect(vite).toContain("theme_color: '#8E1825'");
+});
+
+test('o caracol saiu do app', () => {
+  const achados = arquivos.filter((a) => /caracol/i.test(a.texto)).map((a) => a.nome);
+  expect(achados).toEqual([]);
 });
