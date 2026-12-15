@@ -62,3 +62,7 @@ test('ícones apontam para o droide', () => {
   expect(existsSync(join(RAIZ, 'public/icones/droide.svg'))).toBe(true);
   expect(existsSync(join(RAIZ, 'public/icones/caracol.svg'))).toBe(false);
 });
+
+test('botão secundário dentro da folha "Mais" se destaca do fundo da folha', () => {
+  expect(ler('src/casco/casco.css')).toMatch(/\.folha \.botao-secundario \{[^}]*background: var\(--branco\)/);
+});

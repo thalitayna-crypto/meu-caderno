@@ -101,3 +101,8 @@ test('valor e categoria vêm destacados, e o valor não quebra de linha', () => 
   expect(destaques).toEqual([R(250000), 'Alimentação']);
   expect(destaques[0]).toContain(' ');
 });
+
+test('só o valor é marcado para não quebrar; o nome da categoria pode quebrar', () => {
+  const f = fraseDoMes(dados([rec(300000, '2026-11-05'), desp(50000, '2026-11-08', { categoriaId: 'cat:mercado' })]), '2026-11', HOJE);
+  expect(f.partes.filter((p) => p.valor).map((p) => p.texto)).toEqual([R(250000)]);
+});

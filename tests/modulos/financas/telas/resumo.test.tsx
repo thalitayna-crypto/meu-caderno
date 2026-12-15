@@ -141,3 +141,11 @@ test('o droide do narrador é decorativo', async () => {
   expect(droide).toHaveAttribute('aria-hidden', 'true');
   expect(droide).toHaveAttribute('data-humor', 'feliz');
 });
+
+test('no balão, só o valor fica numa linha só', async () => {
+  const { db } = await comDados();
+  await abrir(db);
+  await screen.findByText('Bip-bup!');
+  const naoQuebra = [...balao().querySelectorAll('.narrador-valor')].map((e) => e.textContent!.replace(/\s/g, ' '));
+  expect(naoQuebra).toEqual([reais(250000)]);
+});

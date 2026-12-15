@@ -8,7 +8,7 @@ export function Narrador({ frase }: { frase: FraseDoMes }) {
       <Droide tamanho={62} humor={frase.humor} />
       <p className="narrador-balao">
         <span className="narrador-bip">{frase.bip}</span>{' '}
-        {frase.partes.map((p, i) => (p.destaque ? <b key={i}>{p.texto}</b> : <span key={i}>{p.texto}</span>))}
+        {frase.partes.map((p, i) => (p.destaque ? <b key={i} className={p.valor ? 'narrador-valor' : undefined}>{p.texto}</b> : <span key={i}>{p.texto}</span>))}
       </p>
     </div>
   );

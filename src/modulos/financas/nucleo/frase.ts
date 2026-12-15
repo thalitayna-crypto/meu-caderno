@@ -7,7 +7,8 @@ import { ocorrenciasPendentes } from './recorrencia';
 /** Os mesmos humores do componente Droide. */
 export type Humor = 'feliz' | 'tranquilo' | 'preocupado';
 export type Bip = 'Bip-bup!' | 'Bip.' | 'Bip… bup?';
-export interface Parte { texto: string; destaque?: boolean }
+/** `valor`: dinheiro, que não pode quebrar de linha entre o "R$" e o número. */
+export interface Parte { texto: string; destaque?: boolean; valor?: boolean }
 export interface FraseDoMes { humor: Humor; bip: Bip; partes: Parte[] }
 
 /**
@@ -55,7 +56,7 @@ export function fraseDoMes(dados: DadosFinancas, mes: MesISO, hoje: DiaISO): Fra
   const sobra = receitas - despesas;
   const limite = receitas > 0 ? receitas * 0.05 : 2000;
   const humor: Humor = Math.abs(sobra) <= limite ? 'tranquilo' : sobra > 0 ? 'feliz' : 'preocupado';
-  const valor: Parte = { texto: formatarReais(Math.abs(sobra)), destaque: true };
+  const valor: Parte = { texto: formatarReais(Math.abs(sobra)), destaque: true, valor: true };
 
   const partes: Parte[] =
     humor === 'feliz'

@@ -152,4 +152,6 @@
   background: var(--branco); box-shadow: inset 1px -1px 0 0 var(--borda); transform: rotate(45deg);
 }
 .narrador-bip { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--cereja); margin-bottom: 2px; }
-.narrador-balao b { font-weight: 800; color: var(--cereja); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.narrador-balao b { font-weight: 800; color: var(--cereja); }
+/* Só o dinheiro fica inteiro numa linha; um nome de categoria comprido pode quebrar. */
+.narrador-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }

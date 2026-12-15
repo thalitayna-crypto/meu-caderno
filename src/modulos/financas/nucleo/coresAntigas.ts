@@ -1,7 +1,5 @@
-import type { Banco } from '../../../nucleo/banco/banco';
-import { CARIMBO_INICIAL } from './categoriasIniciais';
+import { type Banco, EVENTO_ALTERADO } from '../../../nucleo/banco/banco';
 import type { Categoria } from './modelo';
-import { repositoriosFinancas } from './repositorios';
 
 /** Cor padrão da paleta rosa (em maiúsculas) → cor da paleta Puff, na mesma posição da tabela de áreas. */
 export const TROCA_DE_CORES: Readonly<Record<string, string>> = {
@@ -17,19 +15,21 @@ export const TROCA_DE_CORES: Readonly<Record<string, string>> = {
 
 /**
  * Repinta as categorias que ainda têm uma cor padrão antiga; cores escolhidas à mão ficam.
- * Uma categoria inicial nunca editada é repintada no lugar, com o carimbo antigo: cada aparelho
- * repinta a sua, e uma renomeação feita noutro aparelho continua vencendo na sincronização.
- * Devolve quantas categorias mudaram. Rodar de novo não muda nada.
+ * Repinta no lugar, com o carimbo que a categoria já tinha e sem marcar sincronização: a
+ * sincronização guarda o registro inteiro mais novo, e um carimbo de "agora" aqui poderia apagar
+ * uma edição feita noutro aparelho. Cada aparelho repinta a sua cópia; uma cópia antiga que chegue
+ * depois é repintada na próxima abertura. Devolve quantas mudaram. Rodar de novo não muda nada.
  */
 export async function migrarCoresAntigas(db: Banco): Promise<number> {
-  const repo = repositoriosFinancas(db).categorias;
+  const tabela = db.table<Categoria, string>('categorias');
   let mudou = 0;
-  for (const c of await repo.listar()) {
+  for (const c of await tabela.toArray()) {
     const nova = TROCA_DE_CORES[c.cor.toUpperCase()];
     if (!nova) continue;
-    if (c.atualizadoEm === CARIMBO_INICIAL) await db.table<Categoria, string>('categorias').put({ ...c, cor: nova });
-    else await repo.atualizar(c.id, { cor: nova });
+    await tabela.put({ ...c, cor: nova });
     mudou++;
   }
+  // Avisa as telas abertas para recarregar, sem marcar nada para sincronizar.
+  if (mudou > 0 && typeof window !== 'undefined') window.dispatchEvent(new Event(EVENTO_ALTERADO));
   return mudou;
 }

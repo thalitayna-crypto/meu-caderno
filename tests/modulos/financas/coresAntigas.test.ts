@@ -61,3 +61,14 @@ test('categorias iniciais novas já nascem com as cores novas', async () => {
   expect((await categorias.obter('cat:moradia'))!.cor).toBe('#8E1825');
   expect((await categorias.obter('cat:alimentacao'))!.cor).toBe('#3F6E9E');
 });
+
+test('categoria já editada é repintada sem ganhar carimbo novo nem marcar sincronização', async () => {
+  const { db, categorias, id } = await comCategoria('#E46F8E');
+  const antes = await categorias.obter(id);
+  await apagarMeta(db, 'pendente');
+  await migrarCoresAntigas(db);
+  const depois = await categorias.obter(id);
+  expect(depois!.cor).toBe('#3F6E9E');
+  expect(depois!.atualizadoEm).toBe(antes!.atualizadoEm);
+  expect(await lerMeta(db, 'pendente')).toBeFalsy();
+});

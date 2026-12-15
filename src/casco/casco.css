@@ -42,6 +42,8 @@ body { background: var(--gelo); }
 .folha { border: 0; border-radius: var(--raio) var(--raio) 0 0; margin: auto auto 0; width: 100%; max-width: 520px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: var(--columbia-claro); color: var(--chocolate); }
 .folha::backdrop { background: rgba(61, 39, 34, .35); }
 .folha-fechar { margin-top: 14px; width: 100%; }
+/* Na folha (fundo columbia-claro), o botão secundário fica branco com borda para não sumir. */
+.folha .botao-secundario { background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); }
 
 @media (max-width: 899px) {
   :root { --margem: 20px; }
