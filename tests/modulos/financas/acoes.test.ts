@@ -154,6 +154,28 @@ test('reativar não traz de volta o período pausado', async () => {
   expect((await pendentes(db, '2026-10-01', '2027-01-31')).map((o) => o.id)).toEqual([`rec:${nova.id}:2027-01-05`]);
 });
 
+test('pausar e reativar no mesmo dia não traz de volta a ocorrência de hoje já confirmada', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { inicio: '2026-10-12', geraDesde: '2026-12-12' });
+  const [oc] = await pendentes(db, '2026-12-12', '2026-12-12');
+  await confirmarOcorrencia(db, oc);
+  await pausarRecorrencia(db, r, HOJE);
+  await reativarRecorrencia(db, (await repositoriosFinancas(db).recorrencias.obter(r.id))!, HOJE);
+  expect((await pendentes(db, '2026-12-01', '2026-12-31')).map((o) => o.data)).toEqual([]);
+  expect((await pendentes(db, '2026-12-01', '2027-01-31')).map((o) => o.data)).toEqual(['2027-01-12']);
+});
+
+test('reativar não traz de volta uma ocorrência confirmada adiantada antes da pausa', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db, { inicio: '2026-10-20', geraDesde: '2026-12-01' });
+  const [oc] = await pendentes(db, '2026-12-01', '2026-12-31');
+  expect(oc.data).toBe('2026-12-20');
+  await confirmarOcorrencia(db, oc);
+  await pausarRecorrencia(db, r, '2026-12-13');
+  await reativarRecorrencia(db, (await repositoriosFinancas(db).recorrencias.obter(r.id))!, '2026-12-15');
+  expect((await pendentes(db, '2026-12-01', '2027-01-31')).map((o) => o.data)).toEqual(['2027-01-20']);
+});
+
 test('encerrar define fim na véspera', async () => {
   const db = await bancoPronto();
   const r = await criarRegra(db);

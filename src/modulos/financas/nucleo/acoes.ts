@@ -155,14 +155,19 @@ export async function pausarRecorrencia(db: Banco, regra: Recorrencia, hoje: Dia
 
 /**
  * Encerra a regra pausada na véspera da pausa (ou antes, se já tinha fim) e começa outra a
- * partir de hoje, com o mesmo fim: o período pausado não volta.
+ * partir de hoje, com o mesmo fim: o período pausado não volta. A nova regra começa depois da
+ * última ocorrência resolvida da antiga, para uma ocorrência já confirmada ou pulada não reaparecer
+ * com outro id.
  */
 export async function reativarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
   if (!regra.pausadaDesde) return;
   const repos = repositoriosFinancas(db);
+  const prefixo = idDaOcorrencia(regra.id, '');
+  const resolvidas = (await db.movimentacoes.toArray()).filter((m) => m.id.startsWith(prefixo)).map((m) => m.id.slice(prefixo.length));
+  const geraDesde = [hoje, ...resolvidas.map((d) => somarDias(d, 1))].reduce((a, b) => (a > b ? a : b));
   await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(regra.pausadaDesde, -1), regra.fim) });
   const { pausadaDesde: _p, ...antiga } = semBase(regra);
-  await repos.recorrencias.criar(semVazios({ ...antiga, geraDesde: hoje }));
+  await repos.recorrencias.criar(semVazios({ ...antiga, geraDesde }));
 }
 
 export async function encerrarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
