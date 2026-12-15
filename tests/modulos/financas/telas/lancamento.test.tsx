@@ -58,13 +58,14 @@ test('a folha é um diálogo modal, foca o valor e fecha com Esc e com Fechar', 
   expect(folha).toHaveAccessibleName();
   const valor = within(folha).getByLabelText('Valor');
   expect(valor).toHaveAttribute('inputmode', 'decimal');
-  expect(valor).toHaveFocus();
-  expect(within(folha).getByRole('radio', { name: 'Despesa' })).toBeChecked();
+  // O foco chega num efeito e a folha pode renderizar de novo quando os dados recarregam: espera.
+  await waitFor(() => expect(within(screen.getByRole('dialog')).getByLabelText('Valor')).toHaveFocus());
+  expect(within(screen.getByRole('dialog')).getByRole('radio', { name: 'Despesa' })).toBeChecked();
   await user.keyboard('{Escape}');
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Lançar' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  await user.click(await screen.findByRole('button', { name: 'Lançar' }));
   await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Fechar' }));
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
 
 test('lançar uma despesa de 12,50 grava 1250 na conta pré-selecionada, com data de hoje', async () => {
