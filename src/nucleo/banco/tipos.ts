@@ -27,4 +27,5 @@ export interface Instantaneo {
   tabelas: Record<string, RegistroBase[]>;
 }
 
-export const VERSAO_ESQUEMA = 2;
+/** 3: Calendário (tabela compromissos). Um app mais antigo pede para atualizar em vez de sincronizar pela metade. */
+export const VERSAO_ESQUEMA = 3;

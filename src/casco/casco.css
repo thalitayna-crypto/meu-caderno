@@ -64,7 +64,8 @@ body { background: var(--gelo); }
     border-top: 1px solid var(--borda); padding-bottom: env(safe-area-inset-bottom);
   }
   .barra-sync .rodape-sync { justify-content: center; padding: 6px 12px 0; font-size: 12px; }
-  .barra { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 6px 6px; }
+  /* Uma coluna por área pronta, mais o "Mais": nunca quebra de linha. */
+  .barra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px 6px 6px; }
   .barra-item {
     display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px; border: 0; background: none; cursor: pointer;
     border-radius: 16px; font-size: 12px; font-weight: 600; color: var(--chocolate); text-decoration: none;

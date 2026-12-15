@@ -72,3 +72,9 @@ test('cartões de destaque azul-claro têm contorno e sombra para não sumirem n
   expect(ler('src/modulos/financas/telas/financas.css')).toMatch(new RegExp(`\\.resumo-saldo \\{[^}]*${contorno.source}`));
   expect(ler('src/telas/telas.css')).toMatch(new RegExp(`\\.cartao-disponivel \\{[^}]*${contorno.source}`));
 });
+
+test('a barra do celular cabe numa linha com qualquer número de áreas prontas', () => {
+  const css = ler('src/casco/casco.css');
+  expect(css).toMatch(/\.barra \{[^}]*grid-auto-flow: column; grid-auto-columns: minmax\(0, 1fr\)/);
+  expect(css).not.toMatch(/\.barra \{[^}]*repeat\(3, 1fr\)/);
+});

@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Finanças (contas, movimentações e painel).** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e a área Finanças. As áreas Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Calendário.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças e Calendário. As áreas Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -100,6 +100,15 @@ Cada recorrente gera uma ocorrência a cada repetição (por mês, semana ou ano
 ### Conta no disponível
 
 Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do mês** (cartão na tela Hoje e no Resumo) soma o saldo das contas marcadas e aplica o que ainda vai acontecer neste mês nessas contas: soma as receitas pendentes e desconta as despesas pendentes (lançamentos previstos e recorrentes ainda a confirmar). No Resumo, ele aparece só no mês atual. Contas como poupança ou investimento já nascem desmarcadas; o saldo total continua somando todas as contas.
+
+## Calendário
+
+- **O mês em grade:** cada dia mostra bolinhas com a cor das áreas que têm algo marcado. Hoje fica em cereja; o dia escolhido, contornado. As setas trocam de mês e o botão **Hoje** volta para o dia de hoje.
+- **O dia escolhido:** a lista ao lado (embaixo, no celular) junta os compromissos do Calendário e o que vem das outras áreas, como as contas previstas de Finanças. Tocar num item de outra área abre essa área.
+- **Novo compromisso:** nome, dia, dia todo ou horário (com fim opcional), repetição (toda semana, todo mês ou todo ano, com data para terminar), local e notas. Dia 31 que se repete todo mês cai no último dia dos meses mais curtos; 29 de fevereiro, no dia 28 dos anos não bissextos.
+- **Editar e excluir:** tocar num compromisso abre a mesma folha. Num compromisso que se repete, a edição e a exclusão valem para todas as repetições.
+- **Lembretes no celular:** na folha de um compromisso salvo, **Adicionar ao Google Agenda** abre o Google Agenda já preenchido (com a repetição). Salvando lá, os lembretes do Google avisam no celular. Não precisa conectar conta nenhuma ao app.
+- Os horários são sempre os de São Paulo.
 
 ## Como o código está organizado
 

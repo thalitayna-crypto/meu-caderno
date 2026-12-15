@@ -44,14 +44,15 @@ test('nome do arquivo de backup', () => {
   expect(nomeDoArquivoDeBackup(new Date('2026-12-12T17:30:00Z'))).toBe('meu-caderno-2026-12-12-1430.json');
 });
 
-test('o arquivo gerado já sai na versão 2 do esquema, com as tabelas de Finanças', async () => {
+test('o arquivo gerado já sai na versão 3 do esquema, com as tabelas de Finanças e do Calendário', async () => {
   const inst = await gerarInstantaneo(await bancoPronto());
-  expect(inst.versaoEsquema).toBe(2);
-  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes']));
+  expect(inst.versaoEsquema).toBe(3);
+  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes', 'compromissos']));
 });
 
-test('um app na versão 2 aceita arquivo da versão 2 e recusa o da versão 3', () => {
+test('um app na versão 3 aceita arquivos das versões 2 e 3 e recusa o da versão 4', () => {
   const com = (v: number) => JSON.stringify({ formato: 'meu-caderno', versaoEsquema: v, geradoEm: 'x', tabelas: {} });
   expect(() => lerArquivo(com(2))).not.toThrow();
-  expect(() => lerArquivo(com(3))).toThrow('versão mais nova');
+  expect(() => lerArquivo(com(3))).not.toThrow();
+  expect(() => lerArquivo(com(4))).toThrow('versão mais nova');
 });
