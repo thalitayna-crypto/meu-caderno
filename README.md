@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Calendário.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças e Calendário. As áreas Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Faculdade.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário e Faculdade. As áreas Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -109,6 +109,15 @@ Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do
 - **Editar e excluir:** tocar num compromisso abre a mesma folha. Num compromisso que se repete, a edição e a exclusão valem para todas as repetições.
 - **Lembretes no celular:** na folha de um compromisso salvo, **Adicionar ao Google Agenda** abre o Google Agenda já preenchido (com a repetição). Salvando lá, os lembretes do Google avisam no celular. Não precisa conectar conta nenhuma ao app.
 - Os horários são sempre os de São Paulo.
+
+## Faculdade
+
+- **Disciplinas:** nome, professor, horários das aulas na semana (dia, início, fim e sala), período das aulas (opcional), média para passar (6 por padrão) e limite de faltas (opcional). As aulas entram sozinhas no Calendário e na tela Hoje.
+- **Provas, trabalhos e atividades:** cada uma com dia, hora (opcional), peso, nota e nota máxima (10 por padrão; aceita 7,5). Também aparecem no Calendário e no Hoje; tocar nelas abre a página da disciplina.
+- **Próximas entregas:** na visão geral, tudo que ainda não tem nota nem foi marcado como entregue, por data. As atrasadas vêm primeiro, marcadas.
+- **Média:** ponderada pelos pesos, só com as notas já lançadas, sempre na escala de 0 a 10 (um 18 de 20 conta como 9). Fica verde quando está na média e vermelha quando está abaixo.
+- **Faltas:** na página da disciplina, os botões − e + contam as faltas e mostram quantas ainda pode ter.
+- **Arquivar:** no fim do semestre, marque a disciplina como arquivada. Ela sai da agenda e da lista, e continua guardada em "Arquivadas". Excluir apaga a disciplina com todas as provas dela.
 
 ## Como o código está organizado
 

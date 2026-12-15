@@ -29,10 +29,12 @@ async function comCalculo(db: Banco) {
   return calc;
 }
 
-test('sem disciplinas, convida a cadastrar a primeira', async () => {
-  await abrir(await bancoPronto());
+test('sem disciplinas, convida a cadastrar a primeira com um botão no próprio cartão', async () => {
+  const user = await abrir(await bancoPronto());
   expect(screen.getByText('Cadastre suas disciplinas para ver aulas, provas e médias juntas.')).toBeInTheDocument();
   expect(screen.queryByText('Esta área chega numa próxima etapa.')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Cadastrar disciplina' }));
+  expect(await screen.findByRole('dialog', { name: 'Nova disciplina' })).toBeInTheDocument();
 });
 
 test('cadastra uma disciplina com horário e ela aparece na lista', async () => {

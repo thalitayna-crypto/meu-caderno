@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, Route, Routes } from 'react-router';
 import { formatarDiaCurto, hojeISO } from '../../../nucleo/datas';
+import { Botao } from '../../../visual/componentes/Botao';
 import { BotaoFlutuante } from '../../../visual/componentes/BotaoFlutuante';
 import { Droide } from '../../../visual/componentes/Droide';
 import { type Avaliacao, type Disciplina, NOME_DO_TIPO } from '../modelo';
@@ -46,6 +47,7 @@ function VisaoGeral({ dados }: { dados: DadosFaculdade }) {
             <div>
               <p className="faculdade-convite">Cadastre suas disciplinas para ver aulas, provas e médias juntas.</p>
               <p className="nota">Os horários das aulas e as datas de prova entram sozinhos no Calendário e na tela Hoje.</p>
+              <Botao className="faculdade-comecar" onClick={() => setNovaDisciplina(true)}>Cadastrar disciplina</Botao>
             </div>
           </div>
         ) : (

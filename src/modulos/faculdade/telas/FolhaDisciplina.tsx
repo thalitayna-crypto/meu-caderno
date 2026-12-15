@@ -112,7 +112,7 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
               </select>
               <input type="time" aria-label={`Início do horário ${i + 1}`} value={h.inicio} onChange={(e) => mudarHorario(i, { inicio: e.target.value })} />
               <input type="time" aria-label={`Fim do horário ${i + 1}`} value={h.fim} onChange={(e) => mudarHorario(i, { fim: e.target.value })} />
-              <input type="text" aria-label={`Sala do horário ${i + 1} (opcional)`} placeholder="Sala" value={h.sala ?? ''} maxLength={40} onChange={(e) => mudarHorario(i, { sala: e.target.value })} />
+              <input type="text" aria-label={`Sala do horário ${i + 1} (opcional)`} placeholder="Sala (opcional)" value={h.sala ?? ''} maxLength={40} onChange={(e) => mudarHorario(i, { sala: e.target.value })} />
               <button type="button" className="faculdade-remover" aria-label={`Remover horário ${i + 1}`} onClick={() => setHorarios((hs) => hs.filter((_, j) => j !== i))}>×</button>
             </div>
           ))}

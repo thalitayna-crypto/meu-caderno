@@ -11,6 +11,7 @@
 /* Primeira vez */
 .faculdade-boas-vindas { display: flex; align-items: center; gap: 16px; }
 .faculdade-convite { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.faculdade-comecar { margin-top: 12px; }
 
 /* Listas de avaliações */
 .faculdade-lista { list-style: none; margin: 0; padding: 0; }
@@ -33,9 +34,11 @@
 .faculdade-disciplinas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .faculdade-disciplina {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit;
-  border-top: 5px solid #AD6B7D; transition: box-shadow var(--transicao), transform var(--transicao);
+  /* Faixa da cor da área no topo, por dentro do cartão (uma borda ficaria curva nos cantos). */
+  box-shadow: inset 0 5px 0 #AD6B7D, inset 0 0 0 1px var(--borda), var(--sombra-cartao);
+  padding-top: 22px; transition: box-shadow var(--transicao);
 }
-.faculdade-disciplina:hover { box-shadow: inset 0 0 0 1px var(--columbia), var(--sombra); }
+.faculdade-disciplina:hover { box-shadow: inset 0 5px 0 #AD6B7D, inset 0 0 0 1px var(--columbia), var(--sombra); }
 .faculdade-disciplina:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
 .faculdade-disciplina-nome { font-family: var(--fonte-titulo); font-size: 19px; font-weight: 600; color: var(--chocolate); }
 .faculdade-horarios-texto { font-size: 13.5px; font-variant-numeric: tabular-nums; }
@@ -68,17 +71,21 @@
 
 /* Folhas */
 .faculdade-horarios { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; min-width: 0; }
-.faculdade-horario { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 6px; align-items: center; }
+/* Cada horário em duas linhas: dia, início, fim e remover; embaixo, a sala. Os campos de hora têm largura para "08:00". */
+.faculdade-horario {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(108px, auto) minmax(108px, auto) 36px; gap: 6px; align-items: center;
+  padding-bottom: 8px; border-bottom: 1px dashed var(--columbia);
+}
+.faculdade-horario input[type="text"] { grid-column: 1 / 4; grid-row: 2; }
 .faculdade-horario select, .faculdade-horario input {
   min-width: 0; width: 100%; border: 1.5px solid var(--borda); border-radius: 12px; padding: 9px 8px; background: var(--branco); font: inherit; font-size: 14px; color: var(--chocolate);
 }
 .faculdade-horario input:focus-visible, .faculdade-horario select:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
 .faculdade-remover { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--chocolate-2); font-size: 22px; cursor: pointer; }
 .faculdade-remover:hover { background: var(--gelo); color: var(--erro); }
-@media (max-width: 560px) {
-  /* Celular: dia e horários numa linha, sala e remover na seguinte. */
-  .faculdade-horario { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px dashed var(--columbia); }
-  .faculdade-horario input[type="text"] { grid-column: 1 / 3; }
+@media (max-width: 400px) {
+  .faculdade-horario { grid-template-columns: minmax(0, 1fr) minmax(96px, auto) minmax(96px, auto) 32px; gap: 4px; }
+  .faculdade-horario select, .faculdade-horario input { padding: 9px 6px; }
 }
 .faculdade-adicionar { align-self: flex-start; padding: 8px 14px; font-size: 14px; }
 .faculdade-tipos { display: flex; flex-wrap: wrap; gap: 8px; }
