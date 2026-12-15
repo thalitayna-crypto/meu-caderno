@@ -66,3 +66,9 @@ test('ícones apontam para o droide', () => {
 test('botão secundário dentro da folha "Mais" se destaca do fundo da folha', () => {
   expect(ler('src/casco/casco.css')).toMatch(/\.folha \.botao-secundario \{[^}]*background: var\(--branco\)/);
 });
+
+test('cartões de destaque azul-claro têm contorno e sombra para não sumirem no fundo gelo', () => {
+  const contorno = /box-shadow: inset 0 0 0 1px var\(--columbia\), var\(--sombra-cartao\)/;
+  expect(ler('src/modulos/financas/telas/financas.css')).toMatch(new RegExp(`\\.resumo-saldo \\{[^}]*${contorno.source}`));
+  expect(ler('src/telas/telas.css')).toMatch(new RegExp(`\\.cartao-disponivel \\{[^}]*${contorno.source}`));
+});
