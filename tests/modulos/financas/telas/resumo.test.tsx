@@ -109,3 +109,35 @@ test('sem contas mostra o estado vazio com o link "Cadastrar conta"', async () =
   const link = await screen.findByRole('link', { name: 'Cadastrar conta' });
   expect(link).toHaveAttribute('href', '#/financas/contas');
 });
+
+const nomeMesAtual = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(new Date(`${mesAtual}-01T12:00:00Z`));
+const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const balao = () => document.querySelector('.narrador-balao') as HTMLElement;
+
+test('o droide conta o mês atual acima do saldo', async () => {
+  const { db } = await comDados();
+  await abrir(db);
+  expect(await screen.findByText('Bip-bup!')).toBeInTheDocument();
+  expect(balao()).toHaveTextContent(
+    `Bip-bup! ${maiuscula(nomeMesAtual)} vai fechar no azul: devem sobrar ${reais(250000)}. Até agora, o que mais pesou foi Alimentação.`,
+  );
+  const saldo = screen.getByRole('heading', { name: 'Saldo total' });
+  expect(balao().compareDocumentPosition(saldo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test('a frase muda com o mês', async () => {
+  const { db } = await comDados();
+  const user = await abrir(db);
+  await user.click(screen.getByRole('button', { name: 'Mês anterior' }));
+  expect(await screen.findByText('Bip… bup?')).toBeInTheDocument();
+  expect(balao()).toHaveTextContent(`Bip… bup? ${maiuscula(nomeMesPassado)} fechou no vermelho: faltaram ${reais(40000)}. Mês novo, chance nova.`);
+});
+
+test('o droide do narrador é decorativo', async () => {
+  const { db } = await comDados();
+  await abrir(db);
+  await screen.findByText('Bip-bup!');
+  const droide = document.querySelector('.narrador [data-mascote="droide"]');
+  expect(droide).toHaveAttribute('aria-hidden', 'true');
+  expect(droide).toHaveAttribute('data-humor', 'feliz');
+});
