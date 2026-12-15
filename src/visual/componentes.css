@@ -29,10 +29,15 @@
 .caracol-no-rastro { position: absolute; bottom: 1px; width: 52px; height: 40px; z-index: 2; }
 .caracol-no-rastro svg { display: block; }
 
-/* O único movimento automático do app: o caracol desliza até hoje. */
+/* Movimentos do app, todos de uma vez só e nenhum com "menos movimento" ligado:
+   o mascote chega deslizando no rastro, pula quando está feliz e pisca a luz quando está preocupado. */
 @media (prefers-reduced-motion: no-preference) {
   .caracol-no-rastro { animation: caracol-chega 1.6s cubic-bezier(.3, .7, .3, 1) both; }
   @keyframes caracol-chega { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .droide-pula { transform-origin: 50% 100%; animation: droide-pula .8s cubic-bezier(.3, .7, .3, 1) .3s both; }
+  @keyframes droide-pula { 0%, 100% { transform: none; } 35% { transform: translateY(-5px) rotate(-3deg); } 65% { transform: translateY(0) rotate(2deg); } }
+  .droide-luz-pisca { animation: droide-pisca .5s steps(1) .3s 3; }
+  @keyframes droide-pisca { 50% { opacity: .15; } }
 }
 
 /* Moldura dupla da agenda */
