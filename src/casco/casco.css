@@ -4,13 +4,14 @@ body { background: var(--gelo); }
 .casco { min-height: 100dvh; display: grid; grid-template-columns: 232px 1fr; }
 
 .lateral {
+  border-right: 1px solid var(--borda);
   position: sticky; top: 0; height: 100dvh; overflow-y: auto;
   background: var(--columbia-claro); padding: 24px 14px 20px; font-size: 14.5px; display: flex; flex-direction: column;
 }
 .marca { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 26px; font-weight: 800; font-size: 16px; color: var(--cereja); text-decoration: none; }
 .menu { display: flex; flex-direction: column; gap: 2px; }
-.menu-item { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: var(--raio-pilula); color: var(--chocolate); text-decoration: none; font-weight: 500; }
-.menu-item:hover { background: rgba(255, 255, 255, .6); }
+.menu-item { transition: background-color var(--transicao), color var(--transicao); display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: var(--raio-pilula); color: var(--chocolate); text-decoration: none; font-weight: 500; }
+.menu-item:hover:not(.active) { background: var(--branco); }
 .menu-item.active { background: var(--cereja); color: #fff; font-weight: 700; }
 .menu-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
 .menu-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }

@@ -5,13 +5,13 @@
 .campo { display: flex; flex-direction: column; gap: 6px; border: 0; }
 .campo > label, .campo legend { font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
 .campo input:not([type]) , .campo input[type="text"] {
-  border: 1.5px solid var(--borda); border-radius: 14px; padding: 10px 14px; background: var(--gelo); max-width: 360px;
+  border: 1.5px solid var(--borda); border-radius: 14px; padding: 10px 14px; background: var(--branco); max-width: 360px;
 }
 .campo input:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
 .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
 .pilula-opcao {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 7px 14px 7px 10px; border-radius: var(--raio-pilula);
-  background: var(--gelo); box-shadow: inset 0 0 0 1.5px var(--borda); font-size: 14.5px; font-weight: 600;
+  background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); font-size: 14.5px; font-weight: 600;
 }
 .pilula-opcao:has(input:checked) { background: var(--columbia-claro); box-shadow: inset 0 0 0 1.5px var(--columbia); color: var(--cereja); }
 .pilula-opcao input { accent-color: var(--cereja); width: 16px; height: 16px; margin: 0; }
@@ -21,13 +21,13 @@ label.botao { display: inline-block; }
 .nota { color: var(--chocolate-2); font-size: 14.5px; }
 .nota-ok { color: #4F7A4C; font-weight: 700; }
 .aviso { color: var(--erro); font-size: 14.5px; font-weight: 700; }
-.confirmacao { display: flex; flex-direction: column; gap: 10px; background: var(--gelo); border: 1.5px solid var(--columbia); border-radius: 20px; padding: 18px 20px; }
+.confirmacao { display: flex; flex-direction: column; gap: 10px; background: var(--branco); border: 1.5px solid var(--columbia); border-radius: 20px; padding: 18px 20px; }
 .confirmacao p { font-size: 14.5px; }
 
 /* Boas-vindas */
 .boas-vindas { min-height: 100dvh; display: grid; place-items: center; padding: 32px 20px; background: var(--gelo); }
 .boas-vindas-cartao {
-  width: 100%; max-width: 520px; background: var(--gelo); border-radius: var(--raio); box-shadow: var(--sombra);
+  width: 100%; max-width: 520px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra);
   padding: 36px 32px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
 }
 .boas-vindas-cartao h1 { font-size: 38px; color: var(--cereja); margin-top: 8px; }
@@ -49,7 +49,7 @@ label.botao { display: inline-block; }
   background: var(--columbia-claro); border-radius: var(--raio); padding: 20px 22px;
 }
 .cartao-disponivel-titulo { font-size: 15px; font-weight: 700; color: var(--chocolate); }
-.cartao-disponivel .a-confirmar-item { background: var(--gelo); }
+.cartao-disponivel .a-confirmar-item { background: var(--branco); }
 @media (max-width: 899px) {
   .hoje-corpo:has(> .cartao-disponivel) { grid-template-columns: minmax(0, 1fr); }
   .hoje-corpo > .cartao-disponivel, .hoje-corpo > :not(.cartao-disponivel) { grid-column: 1; grid-row: auto; }
