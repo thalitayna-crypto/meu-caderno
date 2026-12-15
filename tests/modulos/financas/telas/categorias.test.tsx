@@ -119,3 +119,22 @@ test('excluir uma categoria sem uso pede confirmação e remove direto', async (
   await user.click(screen.getByRole('button', { name: 'Sim, excluir' }));
   await vi.waitFor(async () => expect((await categorias(db)).some((c) => c.nome === 'Educação')).toBe(false));
 });
+
+test('subcategoria cuja mãe sumiu aparece como categoria de primeiro nível e pode ser editada e excluída', async () => {
+  const db = await bancoPronto();
+  await garantirCategoriasIniciais(db);
+  const repo = repositoriosFinancas(db).categorias;
+  // A mãe foi excluída noutro aparelho, sem levar a filha (ex.: sincronizações cruzadas).
+  await repo.excluir('cat:alimentacao');
+  await repo.criar({ nome: 'Perdida', natureza: 'receita', paiId: 'cat:nunca-existiu', cor: '#000000', ordem: 99, arquivada: false });
+  const user = userEvent.setup();
+  render(<App db={db} motor={null} />);
+  const despesas = within(await screen.findByRole('region', { name: 'Despesas' }));
+  expect(await despesas.findByRole('button', { name: 'Editar Mercado' })).toBeInTheDocument();
+  expect(despesas.getByRole('button', { name: 'Excluir Restaurante' })).toBeInTheDocument();
+  const receitas = within(screen.getByRole('region', { name: 'Receitas' }));
+  await user.click(receitas.getByRole('button', { name: 'Excluir Perdida' }));
+  await user.click(await screen.findByRole('button', { name: 'Sim, excluir' }));
+  await screen.findByRole('button', { name: 'Editar Mercado' });
+  expect((await categorias(db)).some((c) => c.nome === 'Perdida')).toBe(false);
+});

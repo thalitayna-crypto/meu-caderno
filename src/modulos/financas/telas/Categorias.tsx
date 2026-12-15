@@ -199,6 +199,9 @@ function LinhaCategoria({ categoria, dados, primeira, ultima, filha }: { categor
 
 function Secao({ titulo, natureza, dados }: { titulo: string; natureza: Natureza; dados: DadosFinancas }) {
   const maes = irmasDe(dados, { natureza, paiId: undefined });
+  // Subcategoria cuja mãe não existe mais (excluída noutro aparelho): aparece no primeiro nível.
+  const ids = new Set(dados.categorias.map((c) => c.id));
+  const orfas = dados.categorias.filter((c) => c.natureza === natureza && c.paiId && !ids.has(c.paiId)).sort(porOrdem);
   return (
     <section className="categorias-secao" aria-label={titulo}>
       <h3 className="titulo titulo-secao">{titulo}</h3>
@@ -212,6 +215,16 @@ function Secao({ titulo, natureza, dados }: { titulo: string; natureza: Natureza
                 {filhas.map((f, j) => (
                   <LinhaCategoria key={f.id} categoria={f} dados={dados} primeira={j === 0} ultima={j === filhas.length - 1} filha />
                 ))}
+              </ul>
+            </li>
+          );
+        })}
+        {orfas.map((o) => {
+          const irmas = irmasDe(dados, o);
+          return (
+            <li key={o.id} className="categoria-grupo">
+              <ul className="contas-lista">
+                <LinhaCategoria categoria={o} dados={dados} primeira={irmas[0]?.id === o.id} ultima={irmas[irmas.length - 1]?.id === o.id} filha={false} />
               </ul>
             </li>
           );
