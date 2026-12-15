@@ -6,9 +6,9 @@ import { repositorioCompromissos } from '../../../src/modulos/calendario/reposit
 import { areaPorId } from '../../../src/visual/areas';
 import { bancoPronto } from '../../ajudantes';
 
-test('compromissos sincronizam e o arquivo sobe de versão', () => {
+test('compromissos sincronizam', () => {
   expect(TABELAS_SINCRONIZAVEIS).toContain('compromissos');
-  expect(VERSAO_ESQUEMA).toBe(3);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(3);
   expect(areaPorId('calendario').pronta).toBe(true);
 });
 

@@ -21,6 +21,7 @@ function horario(item: ItemDeAgenda): string {
 
 /** Onde abrir um item que veio de outra área. */
 function rotaDaOrigem(item: ItemDeAgenda): string {
+  if (item.rota) return item.rota;
   if (item.origem.tabela === 'movimentacoes') return '/financas/movimentacoes';
   if (item.origem.tabela === 'recorrencias') return '/financas/recorrentes';
   return areaPorId(item.modulo).rota;

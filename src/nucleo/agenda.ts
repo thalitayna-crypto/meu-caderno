@@ -18,6 +18,8 @@ export interface ItemDeAgenda {
   diaInteiro: boolean;
   /** Registro de onde o item veio, para abrir a tela de edição certa. */
   origem: { tabela: string; id: string };
+  /** Onde abrir o item (rota do app). Sem ela, o Calendário abre a área. */
+  rota?: string;
 }
 
 export interface FonteDeAgenda {
