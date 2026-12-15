@@ -149,3 +149,23 @@ test('no balão, só o valor fica numa linha só', async () => {
   const naoQuebra = [...balao().querySelectorAll('.narrador-valor')].map((e) => e.textContent!.replace(/\s/g, ' '));
   expect(naoQuebra).toEqual([reais(250000)]);
 });
+
+/** Espera até a categoria ter a cor pedida (o banco muda fora do React). */
+async function esperarCor(db: Banco, id: string, cor: string) {
+  for (let i = 0; i < 40; i++) {
+    if ((await db.table('categorias').get(id))?.cor === cor) return;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  throw new Error(`${id} não ficou ${cor}: está ${(await db.table('categorias').get(id))?.cor}`);
+}
+
+test('categoria com cor antiga que chega pela sincronização é repintada sem reabrir o app', async () => {
+  const { db } = await comDados();
+  await abrir(db);
+  await esperarCor(db, 'cat:mercado', '#3F6E9E');
+  // Como faz a sincronização ao incorporar: grava direto, com carimbo novo de outro aparelho.
+  const tabela = db.table('categorias');
+  await tabela.put({ ...(await tabela.get('cat:mercado')), cor: '#e46f8e', atualizadoEm: '2030-01-01T00:00:00.000Z', aparelho: 'outro' });
+  await esperarCor(db, 'cat:mercado', '#3F6E9E');
+  expect((await tabela.get('cat:mercado')).atualizadoEm).toBe('2030-01-01T00:00:00.000Z');
+});
