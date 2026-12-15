@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { useApp } from '../../../estado';
 import type { DiaISO } from '../../../nucleo/datas';
 import { Botao } from '../../../visual/componentes/Botao';
+import { Folha } from '../../../visual/componentes/Folha';
 import type { Compromisso, DadosCompromisso, Repeticao } from '../modelo';
 import { repositorioCompromissos } from '../repositorio';
 import { linkGoogleAgenda, validarCompromisso } from '../regras';
@@ -19,9 +20,7 @@ const opcional = (t: string) => (t.trim() ? t.trim() : undefined);
 /** Criar ou editar um compromisso. Numa série que se repete, a edição vale para todas as repetições. */
 export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?: Compromisso; dia: DiaISO; onFechar: () => void }) {
   const { db } = useApp();
-  const idTitulo = useId();
   const ids = { nome: useId(), dia: useId(), hora: useId(), fim: useId(), repetir: useId(), ate: useId(), local: useId(), notas: useId(), erro: useId() };
-  const caixa = useRef<HTMLDivElement>(null);
   const campoNome = useRef<HTMLInputElement>(null);
   const ocupado = useRef(false);
 
@@ -39,22 +38,6 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => campoNome.current?.focus(), []);
-  useEffect(() => {
-    const tecla = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onFechar();
-      } else if (e.key === 'Tab' && caixa.current) {
-        // Mantém o foco dentro da folha.
-        const focaveis = [...caixa.current.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled)')];
-        const [primeiro, ultimo] = [focaveis[0], focaveis[focaveis.length - 1]];
-        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo?.focus(); }
-        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro?.focus(); }
-      }
-    };
-    document.addEventListener('keydown', tecla);
-    return () => document.removeEventListener('keydown', tecla);
-  }, [onFechar]);
 
   const dados: DadosCompromisso = {
     titulo: titulo.trim(),
@@ -102,10 +85,8 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
   const erroNoNome = erro === 'Dê um nome ao compromisso.';
 
   return (
-    <div className="folha-fundo">
-      <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby={idTitulo} className="folha-lancamento">
-        <h2 id={idTitulo} className="titulo titulo-secao">{compromisso ? 'Editar compromisso' : 'Novo compromisso'}</h2>
-        <form className="compromisso-form" onSubmit={(e) => void salvar(e)} noValidate>
+    <Folha titulo={compromisso ? 'Editar compromisso' : 'Novo compromisso'} onFechar={onFechar}>
+        <form className="folha-form" onSubmit={(e) => void salvar(e)} noValidate>
           <div className="campo">
             <label htmlFor={ids.nome}>Nome</label>
             <input
@@ -116,7 +97,7 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
             />
           </div>
 
-          <div className="compromisso-linha">
+          <div className="folha-linha">
             <div className="campo">
               <label htmlFor={ids.dia}>Dia</label>
               <input id={ids.dia} type="date" value={diaEscolhido} required onChange={(e) => setDia(e.target.value)} />
@@ -128,7 +109,7 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
           </div>
 
           {!diaTodo && (
-            <div className="compromisso-linha">
+            <div className="folha-linha">
               <div className="campo">
                 <label htmlFor={ids.hora}>Início</label>
                 <input id={ids.hora} type="time" value={hora} onChange={(e) => setHora(e.target.value)} />
@@ -140,7 +121,7 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
             </div>
           )}
 
-          <div className="compromisso-linha">
+          <div className="folha-linha">
             <div className="campo">
               <label htmlFor={ids.repetir}>Repetir</label>
               <select id={ids.repetir} value={repeticao} onChange={(e) => setRepeticao(e.target.value as Repeticao)}>
@@ -184,14 +165,13 @@ export function FolhaCompromisso({ compromisso, dia, onFechar }: { compromisso?:
               </div>
             </div>
           ) : (
-            <div className="acoes compromisso-acoes">
+            <div className="acoes folha-acoes">
               <Botao type="submit" disabled={salvando}>Salvar</Botao>
               {compromisso && <Botao variante="perigo" onClick={() => setConfirmando(true)}>Excluir</Botao>}
               <Botao variante="secundario" onClick={onFechar}>Fechar</Botao>
             </div>
           )}
         </form>
-      </div>
-    </div>
+    </Folha>
   );
 }

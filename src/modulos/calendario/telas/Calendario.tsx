@@ -156,7 +156,7 @@ export function Calendario() {
         </section>
       </div>
 
-      <button type="button" className="botao botao-principal calendario-novo" onClick={() => setFolha({ vez: Date.now() })}>
+      <button type="button" className="botao botao-principal botao-flutuante" onClick={() => setFolha({ vez: Date.now() })}>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" /></svg>
         <span>Novo compromisso</span>
       </button>

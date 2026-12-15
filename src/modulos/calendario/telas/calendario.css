@@ -70,34 +70,6 @@
 .calendario-local { font-size: 13px; color: var(--chocolate-2); overflow-wrap: anywhere; }
 .calendario-vazio { display: flex; align-items: center; gap: 12px; padding: 8px 0 4px; color: var(--chocolate-2); }
 
-/* Botão "Novo compromisso": fixo no canto, como o "Lançar" de Finanças. */
-.calendario-novo {
-  position: fixed; right: 32px; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 15;
-  display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font-size: 16px;
-  box-shadow: 0 10px 24px rgba(142, 24, 37, .28);
-}
-.calendario-novo svg { display: none; }
-@media (max-width: 899px) {
-  /* Celular: círculo de 52px acima da barra inferior; o texto fica para leitores de tela. */
-  .calendario-novo { right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; justify-content: center; }
-  .calendario-novo svg { display: block; }
-  .calendario-novo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-
-/* Folha do compromisso */
-.compromisso-form { display: flex; flex-direction: column; gap: 12px; padding-bottom: var(--pe-folha); margin-top: 6px; }
-.compromisso-form .campo { min-width: 0; }
-.compromisso-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
-.compromisso-form input[type="date"], .compromisso-form input[type="time"], .compromisso-form select, .compromisso-form textarea {
-  border: 1.5px solid var(--borda); border-radius: 14px; padding: 10px 14px; background: var(--branco); font: inherit; color: var(--chocolate);
-}
-.compromisso-form .campo input[type="text"] { max-width: none; }
-.compromisso-form textarea { resize: vertical; min-height: 64px; }
-.compromisso-form input:focus-visible, .compromisso-form select:focus-visible, .compromisso-form textarea:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
-.compromisso-form [aria-invalid="true"] { border-color: var(--erro); }
+/* Folha do compromisso: formulário comum em visual/componentes.css (.folha-form). */
 .compromisso-dia-todo { justify-self: start; margin-bottom: 4px; }
 .compromisso-google { align-self: flex-start; font-weight: 700; font-size: 14.5px; }
-.compromisso-acoes {
-  gap: 6px; position: sticky; bottom: 0; margin-bottom: calc(-1 * var(--pe-folha)); padding: 10px 0 var(--pe-folha); background: var(--branco);
-}
-.compromisso-acoes .botao { padding: 10px 16px; }
