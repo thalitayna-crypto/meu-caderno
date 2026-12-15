@@ -56,7 +56,7 @@ export function Linha({ titulo, pontos }: LinhaProps) {
           <g key={`${p.rotulo}-${i}`}>
             <title>{`${p.rotulo}: ${formatarReais(p.valor)}`}</title>
             <circle cx={x(i)} cy={y(p.valor)} r={12} fill="transparent" />
-            <circle data-ponto="" cx={x(i)} cy={y(p.valor)} r={4} fill={COR} stroke="var(--gelo)" strokeWidth={2} />
+            <circle data-ponto="" cx={x(i)} cy={y(p.valor)} r={4} fill={COR} stroke="var(--branco)" strokeWidth={2} />
             {(i % passo === 0 || i === pontos.length - 1) && (
               <text className="grafico-texto grafico-meio" x={x(i)} y={A - 8}>{p.rotulo}</text>
             )}

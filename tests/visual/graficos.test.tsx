@@ -75,3 +75,10 @@ test('Linha só com valores positivos não desenha o eixo do zero; sem pontos mo
   expect(container.querySelector('figure > svg')).toBeNull();
   expect(screen.getByText('Ainda sem dados')).toBeInTheDocument();
 });
+
+test('o aro dos pontos da Linha tem a cor do cartão branco, sem halo azul', () => {
+  const { container } = render(<Linha titulo="Saldo" pontos={[{ rotulo: '1', valor: 1000 }, { rotulo: '2', valor: 2000 }]} />);
+  const pontos = [...container.querySelectorAll('[data-ponto]')];
+  expect(pontos.length).toBe(2);
+  for (const p of pontos) expect(p).toHaveAttribute('stroke', 'var(--branco)');
+});
