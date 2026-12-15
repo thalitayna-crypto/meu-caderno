@@ -9,7 +9,7 @@ export interface Totais {
   despesas: number;
 }
 
-const COR_SEM_CATEGORIA = '#BFA79B';
+const COR_SEM_CATEGORIA = '#8C7B74';
 const INICIO_DOS_TEMPOS: DiaISO = '0000-01-01';
 
 /** Quanto a movimentação soma (ou tira) do saldo da conta; 0 se a conta não participa. */

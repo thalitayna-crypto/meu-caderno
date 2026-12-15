@@ -111,7 +111,7 @@ src/
     agenda.ts          contrato ItemDeAgenda: como cada área mostra itens no calendário
     banco/             banco local (IndexedDB via Dexie), repositório genérico, preferências
     sincronizacao/     mesclagem, backup, cliente Dropbox, motor de sincronização
-  visual/              cores, fontes e componentes da identidade (caracol, cartão, semana)
+  visual/              cores, fontes e componentes da identidade (droide, cartão, semana)
   casco/               menu lateral, barra do celular, aviso de atualização
   telas/               Hoje, Configurações, Boas-vindas e áreas futuras
   modulos/<nome>/      cada área do app (hoje: financas/, com nucleo/ e telas/)

@@ -1,6 +1,6 @@
 import { type DiaISO, diaDaSemanaCurto, numeroDoDia } from '../../nucleo/datas';
 import { type AreaId, areaPorId } from '../areas';
-import { Caracol } from './Caracol';
+import { Droide } from './Droide';
 
 interface Props {
   dias: DiaISO[];
@@ -17,7 +17,7 @@ function onda(x0: number, x1: number, sobe: boolean): string {
   return d;
 }
 
-/** A semana como rastro do caracol: linha contínua até hoje, pontilhada depois. */
+/** A semana como rastro do droide: linha contínua até hoje, pontilhada depois. */
 export function SemanaRastro({ dias, hoje, marcas }: Props) {
   const indiceHoje = dias.indexOf(hoje);
   const xHoje = indiceHoje >= 0 ? indiceHoje * 100 + 50 : dias[0] > hoje ? 0 : 700;
@@ -41,12 +41,12 @@ export function SemanaRastro({ dias, hoje, marcas }: Props) {
         })}
       </ol>
       <svg className="rastro" viewBox="0 0 700 22" preserveAspectRatio="none" aria-hidden="true">
-        {xHoje > 0 && <path d={onda(0, xHoje, true)} fill="none" stroke="#7A1F3D" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
-        {xHoje < 700 && <path d={onda(xHoje, 700, true)} fill="none" stroke="#F2A3B8" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+        {xHoje > 0 && <path d={onda(0, xHoje, true)} fill="none" stroke="#8E1825" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+        {xHoje < 700 && <path d={onda(xHoje, 700, true)} fill="none" stroke="#C8D9EC" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
       </svg>
       {indiceHoje >= 0 && (
-        <div className="caracol-no-rastro" style={{ left: `calc(${((indiceHoje + 0.5) / 7) * 100}% - 31px)` }}>
-          <Caracol tamanho={52} />
+        <div className="droide-no-rastro" style={{ left: `calc(${((indiceHoje + 0.5) / 7) * 100}% - 19px)` }}>
+          <Droide tamanho={38} />
         </div>
       )}
     </div>

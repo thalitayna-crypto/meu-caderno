@@ -8,7 +8,7 @@ import { repositoriosFinancas } from '../nucleo/repositorios';
 import { useDadosFinancas } from './usoFinancas';
 import './financas.css';
 
-const COR_FINANCAS = '#E46F8E';
+const COR_FINANCAS = '#3F6E9E';
 type Natureza = Categoria['natureza'];
 
 const porOrdem = (a: Categoria, b: Categoria) => a.ordem - b.ordem;

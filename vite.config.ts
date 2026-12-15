@@ -15,14 +15,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icones/caracol.svg', 'icones/apple-touch-icon.png'],
+      includeAssets: ['icones/droide.svg', 'icones/apple-touch-icon.png'],
       manifest: {
         name: 'Meu Caderno',
         short_name: 'Meu Caderno',
         description: 'Organizador pessoal: finanças, faculdade, trabalho, estudos, saúde e agenda.',
         lang: 'pt-BR',
-        theme_color: '#7A1F3D',
-        background_color: '#FFF6F7',
+        theme_color: '#8E1825',
+        background_color: '#EEF3F9',
         display: 'standalone',
         start_url: base,
         scope: base,

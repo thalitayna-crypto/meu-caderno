@@ -7,22 +7,22 @@ type Inicial = { nome: string; filhas?: string[]; cor: string };
 
 // Cores tiradas das áreas em src/visual/areas.ts.
 const DESPESAS: Inicial[] = [
-  { nome: 'Moradia', cor: '#7A1F3D' },
-  { nome: 'Alimentação', cor: '#E46F8E', filhas: ['Mercado', 'Restaurante'] },
-  { nome: 'Transporte', cor: '#E8B64C' },
-  { nome: 'Saúde', cor: '#EE9873' },
-  { nome: 'Educação', cor: '#A88BD0' },
-  { nome: 'Lazer', cor: '#F2A3B8' },
-  { nome: 'Compras', cor: '#8DB38A' },
-  { nome: 'Contas e serviços', cor: '#BFA79B' },
-  { nome: 'Assinaturas', cor: '#A88BD0' },
-  { nome: 'Outros', cor: '#BFA79B' },
+  { nome: 'Moradia', cor: '#8E1825' },
+  { nome: 'Alimentação', cor: '#3F6E9E', filhas: ['Mercado', 'Restaurante'] },
+  { nome: 'Transporte', cor: '#A87A12' },
+  { nome: 'Saúde', cor: '#C06640' },
+  { nome: 'Educação', cor: '#7D6BB0' },
+  { nome: 'Lazer', cor: '#AD6B7D' },
+  { nome: 'Compras', cor: '#4E8A76' },
+  { nome: 'Contas e serviços', cor: '#8C7B74' },
+  { nome: 'Assinaturas', cor: '#7D6BB0' },
+  { nome: 'Outros', cor: '#8C7B74' },
 ];
 const RECEITAS: Inicial[] = [
-  { nome: 'Salário', cor: '#8DB38A' },
-  { nome: 'Bolsa', cor: '#E8B64C' },
-  { nome: 'Freelance', cor: '#A88BD0' },
-  { nome: 'Outros', cor: '#BFA79B' },
+  { nome: 'Salário', cor: '#4E8A76' },
+  { nome: 'Bolsa', cor: '#A87A12' },
+  { nome: 'Freelance', cor: '#7D6BB0' },
+  { nome: 'Outros', cor: '#8C7B74' },
 ];
 
 function semAcento(texto: string): string {

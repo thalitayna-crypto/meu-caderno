@@ -8,7 +8,9 @@ import { BarrasAgrupadas } from '../../../visual/graficos/BarrasAgrupadas';
 import { BarrasHorizontais } from '../../../visual/graficos/BarrasHorizontais';
 import { Linha } from '../../../visual/graficos/Linha';
 import { comparacaoMensal, evolucaoSaldo, gastosPorCategoria, previsaoFimDoMes, saldos, serieReceitasDespesas } from '../nucleo/calculos';
+import { fraseDoMes } from '../nucleo/frase';
 import { ListaAConfirmar } from './ListaAConfirmar';
+import { Narrador } from './Narrador';
 import { useDadosFinancas } from './usoFinancas';
 import './financas.css';
 
@@ -46,7 +48,7 @@ function Bloco({ titulo, className = '', children }: { titulo: string; className
   );
 }
 
-/** Aba Resumo: o mês escolhido em saldo, receitas e despesas, previsão e gráficos. */
+/** Aba Resumo: o droide conta o mês; depois saldo, receitas e despesas, previsão e gráficos. */
 export function Resumo() {
   const dados = useDadosFinancas();
   const [hoje] = useState(hojeISO);
@@ -66,6 +68,7 @@ export function Resumo() {
       serie: serieReceitasDespesas(dados.movimentacoes, mes),
       categorias: gastosPorCategoria(dados.movimentacoes, dados.categorias, mes),
       evolucao: evolucaoSaldo(dados, mes, hoje),
+      frase: fraseDoMes(dados, mes, hoje),
     };
   }, [dados, mes, atual, hoje]);
 
@@ -94,6 +97,8 @@ export function Resumo() {
         <h2 className="titulo titulo-secao resumo-mes-nome">{formatarMes(mes)}</h2>
         <button type="button" className="resumo-mes-seta" aria-label="Próximo mês" disabled={atual} onClick={() => setMes(somarMeses(mes, 1))}>›</button>
       </div>
+
+      <Narrador frase={painel.frase} />
 
       <div className="resumo-grade">
         <div className="resumo-coluna">

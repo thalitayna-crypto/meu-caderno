@@ -4,18 +4,18 @@
   font-family: var(--fonte-titulo);
   font-weight: 600;
   font-size: 15px;
-  color: var(--cacau);
+  color: var(--chocolate);
   margin-bottom: 8px;
 }
 .grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
-.grafico-grade { stroke: var(--linha); stroke-width: 1; }
-.grafico-base { stroke: var(--tracejado); stroke-width: 1.5; }
-.grafico-zero { stroke: var(--cacau-2); stroke-width: 1; stroke-dasharray: 4 3; }
-.grafico-texto { font-family: var(--fonte-texto); font-size: 10.5px; fill: var(--cacau-2); }
-.grafico-texto-forte { font-family: var(--fonte-texto); font-size: 11px; fill: var(--cacau); }
+.grafico-grade { stroke: var(--borda); stroke-width: 1; }
+.grafico-base { stroke: var(--columbia); stroke-width: 1.5; }
+.grafico-zero { stroke: var(--chocolate-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.grafico-texto { font-family: var(--fonte-texto); font-size: 10.5px; fill: var(--chocolate-2); }
+.grafico-texto-forte { font-family: var(--fonte-texto); font-size: 11px; fill: var(--chocolate); }
 .grafico-fim { text-anchor: end; }
 .grafico-meio { text-anchor: middle; }
-.grafico-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 13px; color: var(--cacau); }
+.grafico-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 13px; color: var(--chocolate); }
 .grafico-legenda li { display: inline-flex; align-items: center; gap: 6px; }
 .grafico-legenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .grafico rect[data-barra]:hover, .grafico circle[data-ponto]:hover { opacity: .8; }

@@ -1,4 +1,7 @@
-/** As áreas do app, na ordem do menu, com a cor de cada uma (spec, seção 6). */
+/**
+ * As áreas do app, na ordem do menu, com a cor de cada uma (paleta Puff, spec 2026-12-15 seção 4.4).
+ * Faculdade, Trabalho, Estudos e Saúde foram escurecidas em relação ao spec para dar 3:1 sobre o fundo gelo.
+ */
 export type AreaId = 'hoje' | 'financas' | 'calendario' | 'faculdade' | 'trabalho' | 'academica' | 'estudos' | 'saude' | 'relatorios';
 
 export interface Area {
@@ -12,15 +15,15 @@ export interface Area {
 }
 
 export const AREAS: readonly Area[] = [
-  { id: 'hoje', nome: 'Hoje', rota: '/', cor: '#7A1F3D', tom: '#F6DDE5' },
-  { id: 'financas', nome: 'Finanças', rota: '/financas', cor: '#E46F8E', tom: '#FCE1E9' },
-  { id: 'calendario', nome: 'Calendário', rota: '/calendario', cor: '#7A1F3D', tom: '#F6DDE5' },
-  { id: 'faculdade', nome: 'Faculdade', rota: '/faculdade', cor: '#F2A3B8', tom: '#FCE1E9' },
-  { id: 'trabalho', nome: 'Trabalho', rota: '/trabalho', cor: '#E8B64C', tom: '#FCEFCB' },
-  { id: 'academica', nome: 'Vida acadêmica', rota: '/academica', cor: '#A88BD0', tom: '#EDE5F6' },
-  { id: 'estudos', nome: 'Estudos', rota: '/estudos', cor: '#8DB38A', tom: '#E5F0E1' },
-  { id: 'saude', nome: 'Saúde', rota: '/saude', cor: '#EE9873', tom: '#FDE3D8' },
-  { id: 'relatorios', nome: 'Relatórios', rota: '/relatorios', cor: '#BFA79B', tom: '#F1EAE6' },
+  { id: 'hoje', nome: 'Hoje', rota: '/', cor: '#8E1825', tom: '#F3DADD' },
+  { id: 'financas', nome: 'Finanças', rota: '/financas', cor: '#3F6E9E', tom: '#DCE7F3' },
+  { id: 'calendario', nome: 'Calendário', rota: '/calendario', cor: '#8E1825', tom: '#F3DADD' },
+  { id: 'faculdade', nome: 'Faculdade', rota: '/faculdade', cor: '#AD6B7D', tom: '#F4E3E7' },
+  { id: 'trabalho', nome: 'Trabalho', rota: '/trabalho', cor: '#A87A12', tom: '#FFF3CC' },
+  { id: 'academica', nome: 'Vida acadêmica', rota: '/academica', cor: '#7D6BB0', tom: '#E7E3F3' },
+  { id: 'estudos', nome: 'Estudos', rota: '/estudos', cor: '#4E8A76', tom: '#DDEFE8' },
+  { id: 'saude', nome: 'Saúde', rota: '/saude', cor: '#C06640', tom: '#F8E2D7' },
+  { id: 'relatorios', nome: 'Relatórios', rota: '/relatorios', cor: '#8C7B74', tom: '#ECE6E3' },
 ];
 
 export function areaPorId(id: AreaId): Area {

@@ -4,7 +4,7 @@ import { gravarMeta } from '../nucleo/banco/banco';
 import { iniciarConexao } from '../nucleo/sincronizacao/conexao';
 import { APP_KEY } from '../servicos';
 import { Botao } from '../visual/componentes/Botao';
-import { Caracol } from '../visual/componentes/Caracol';
+import { Droide } from '../visual/componentes/Droide';
 
 /** Primeira abertura: como instalar e, se quiser, conectar o Dropbox. */
 export function BoasVindas() {
@@ -24,7 +24,7 @@ export function BoasVindas() {
   return (
     <main className="boas-vindas">
       <div className="boas-vindas-cartao">
-        <Caracol tamanho={112} />
+        <Droide tamanho={104} humor="feliz" />
         <h1 className="titulo titulo-solto">Meu Caderno</h1>
         <p className="boas-vindas-lema">Sua vida inteira, num lugar só.</p>
 
