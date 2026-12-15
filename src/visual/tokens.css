@@ -1,23 +1,22 @@
-/* Identidade visual aprovada (spec, seção 6): "morango com chocolate". */
+/* Paleta Puff com fundo azul-gelo (spec 2026-12-15-puff-droide-narrador, seção 4.1). */
 :root {
-  --vinho: #7A1F3D;
-  --vinho-2: #9B3157;
-  --cacau: #5B3A33;
-  --cacau-2: #8A6870;
-  --morango: #F2A3B8;
-  --morango-forte: #D9577C;
-  --rosinha: #FCE6EC;
-  --leite: #FFF6F7;
-  --manteiga: #FFE2A0;
-  --linha: #F5E1E7;
-  --tracejado: #F1CFD9;
-  --fundo: #F7EEEF;
-  --erro: #A3283E;
+  --gelo: #EEF3F9;
+  --branco: #FFFFFF;
+  --columbia: #C8D9EC;
+  --columbia-claro: #DCE7F3;
+  --borda: #DCE5EF;
+  --cereja: #8E1825;
+  --cereja-2: #A8283A;
+  --chocolate: #3D2722;
+  --chocolate-2: #6E5A55;
+  --manteiga: #FFEDAD;
+  /* Erro: vermelho mais vivo e alaranjado que a cereja, sempre com texto explicando. */
+  --erro: #C2410C;
 
   --raio: 26px;
   --raio-pilula: 999px;
   --margem: 44px;
-  --sombra: 0 1px 2px rgba(122, 31, 61, .06), 0 16px 40px rgba(122, 31, 61, .09);
+  --sombra: 0 1px 2px rgba(40, 60, 90, .06), 0 16px 40px rgba(40, 60, 90, .10);
 
   --fonte-texto: 'Nunito Variable', system-ui, sans-serif;
   --fonte-titulo: 'Fraunces Variable', Georgia, serif;
@@ -31,27 +30,27 @@ body {
   font-family: var(--fonte-texto);
   font-size: 15.5px;
   line-height: 1.5;
-  color: var(--cacau);
-  background: var(--leite);
+  color: var(--chocolate);
+  background: var(--gelo);
   -webkit-font-smoothing: antialiased;
 }
 
 button, input, select { font: inherit; color: inherit; }
-a { color: var(--vinho); }
+a { color: var(--cereja); }
 ol, ul { list-style: none; }
 
-:focus-visible { outline: 2.5px solid var(--vinho); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; border-radius: 8px; }
 
 .titulo {
   font-family: var(--fonte-titulo);
   font-weight: 600;
   font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 24;
   letter-spacing: -.01em;
-  color: var(--cacau);
+  color: var(--chocolate);
 }
 .titulo-solto { font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 96; font-weight: 700; }
 .titulo-secao { font-size: 18px; margin-bottom: 12px; }
-.titulo-pagina { font-size: 30px; color: var(--vinho); line-height: 1.1; }
+.titulo-pagina { font-size: 30px; color: var(--cereja); line-height: 1.1; }
 
 .visualmente-oculto {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;

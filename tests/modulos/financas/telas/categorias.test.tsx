@@ -55,7 +55,7 @@ test('uma categoria nova sem mãe usa a cor das finanças', async () => {
   await user.type(screen.getByLabelText('Nome'), 'Pets');
   await user.click(screen.getByRole('button', { name: 'Salvar' }));
   await screen.findByText('Pets');
-  expect((await porNome(db, 'Pets')).cor).toBe('#E46F8E');
+  expect((await porNome(db, 'Pets')).cor).toBe('#3F6E9E');
 });
 
 test('renomeia e muda a cor de uma categoria', async () => {

@@ -135,7 +135,7 @@ test('gastos por categoria somam subcategorias na mãe e agrupam categoria exclu
   ];
   expect(gastosPorCategoria(movs, cats, '2026-12')).toEqual([
     { categoriaId: 'cat:alimentacao', nome: 'Alimentação', cor: expect.any(String), valor: 7000 },
-    { categoriaId: null, nome: 'Sem categoria', cor: '#BFA79B', valor: 1200 },
+    { categoriaId: null, nome: 'Sem categoria', cor: '#8C7B74', valor: 1200 },
   ]);
 });
 

@@ -41,8 +41,8 @@ export function SemanaRastro({ dias, hoje, marcas }: Props) {
         })}
       </ol>
       <svg className="rastro" viewBox="0 0 700 22" preserveAspectRatio="none" aria-hidden="true">
-        {xHoje > 0 && <path d={onda(0, xHoje, true)} fill="none" stroke="#7A1F3D" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
-        {xHoje < 700 && <path d={onda(xHoje, 700, true)} fill="none" stroke="#F2A3B8" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+        {xHoje > 0 && <path d={onda(0, xHoje, true)} fill="none" stroke="#8E1825" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+        {xHoje < 700 && <path d={onda(xHoje, 700, true)} fill="none" stroke="#C8D9EC" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
       </svg>
       {indiceHoje >= 0 && (
         <div className="caracol-no-rastro" style={{ left: `calc(${((indiceHoje + 0.5) / 7) * 100}% - 31px)` }}>
