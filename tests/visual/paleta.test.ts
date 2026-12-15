@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const RAIZ = join(__dirname, '..', '..');
@@ -54,4 +54,11 @@ test('theme-color cereja e fundo gelo', () => {
 test('o caracol saiu do app', () => {
   const achados = arquivos.filter((a) => /caracol/i.test(a.texto)).map((a) => a.nome);
   expect(achados).toEqual([]);
+});
+
+test('ícones apontam para o droide', () => {
+  expect(ler('index.html')).toContain('icones/droide.svg');
+  expect(ler('vite.config.ts')).toContain("'icones/droide.svg'");
+  expect(existsSync(join(RAIZ, 'public/icones/droide.svg'))).toBe(true);
+  expect(existsSync(join(RAIZ, 'public/icones/caracol.svg'))).toBe(false);
 });

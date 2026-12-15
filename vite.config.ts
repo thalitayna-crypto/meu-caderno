@@ -15,7 +15,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icones/caracol.svg', 'icones/apple-touch-icon.png'],
+      includeAssets: ['icones/droide.svg', 'icones/apple-touch-icon.png'],
       manifest: {
         name: 'Meu Caderno',
         short_name: 'Meu Caderno',
