@@ -1,9 +1,11 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import './modulos/financas';
+import './modulos/calendario';
 import { Casco } from './casco/Casco';
 import { ProvedorApp, useApp, useConsulta } from './estado';
 import { banco as bancoPadrao, lerMeta, type Banco } from './nucleo/banco/banco';
 import type { Motor } from './nucleo/sincronizacao/motor';
+import { Calendario } from './modulos/calendario/telas/Calendario';
 import { Financas } from './modulos/financas/telas/Financas';
 import { ProvedorLancador } from './modulos/financas/telas/Lancador';
 import { motor as motorPadrao } from './servicos';
@@ -30,7 +32,8 @@ function Rotas() {
         <Routes>
           <Route path="/" element={<Hoje />} />
           <Route path="/financas/*" element={<Financas />} />
-          {AREAS.filter((a) => a.id !== 'hoje' && a.id !== 'financas').map((a) => (
+          <Route path="/calendario" element={<Calendario />} />
+          {AREAS.filter((a) => !a.pronta).map((a) => (
             <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
           ))}
           <Route path="/configuracoes" element={<Configuracoes />} />

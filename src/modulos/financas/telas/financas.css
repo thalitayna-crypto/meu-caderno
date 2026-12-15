@@ -28,21 +28,7 @@
 /* Folga no fim de toda página de Finanças, para o botão "Lançar" não cobrir a última linha. */
 .financas .pagina-corpo { padding-bottom: 76px; }
 
-/* Folha de lançamento: sobe de baixo no celular, centralizada no computador. */
-.folha-fundo {
-  position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 20px;
-  background: rgba(61, 39, 34, .35);
-}
-.folha-lancamento {
-  width: 100%; max-width: 520px; max-height: calc(100dvh - 40px); overflow-y: auto;
-  background: var(--branco); color: var(--chocolate); border-radius: var(--raio); box-shadow: var(--sombra); padding: 24px 24px 0;
-  --pe-folha: 22px;
-}
-@media (max-width: 899px) {
-  .folha-fundo { align-items: flex-end; padding: 0; }
-  .folha-lancamento { border-radius: var(--raio) var(--raio) 0 0; max-height: 92dvh; padding: 22px 18px 0; --pe-folha: calc(20px + env(safe-area-inset-bottom)); }
-}
-
+/* A folha (.folha-fundo, .folha-lancamento) fica em visual/componentes.css: o Calendário usa a mesma. */
 .lancamento { display: flex; flex-direction: column; gap: 12px; padding-bottom: var(--pe-folha); }
 .lancamento-valor {
   display: flex; align-items: baseline; gap: 8px; padding: 4px 18px; border-radius: 20px; background: #fff;

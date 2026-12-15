@@ -1,0 +1,103 @@
+/* Calendário: cor da área cereja #8E1825, tom #F3DADD. */
+
+.calendario .pagina-corpo, .calendario-corpo { padding: 0 var(--margem) 96px; }
+.calendario-corpo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 899px) { .calendario-corpo { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Cartões brancos, como os blocos do Resumo. */
+.calendario-mes, .calendario-dia-painel {
+  background: var(--branco); border-radius: var(--raio); padding: 18px;
+  box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao);
+}
+
+/* Navegação do mês */
+.calendario-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.calendario-mes-nome { min-width: 0; flex: 1; }
+.calendario-mes-nome::first-letter { text-transform: uppercase; }
+.calendario-seta {
+  flex: none; width: 38px; height: 38px; border: 0; border-radius: var(--raio-pilula); cursor: pointer;
+  background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); color: var(--cereja); font-size: 22px; line-height: 1; padding-bottom: 3px;
+  transition: background-color var(--transicao);
+}
+.calendario-seta:hover { background: var(--columbia-claro); }
+.calendario-mes-nome { order: 0; }
+.calendario-hoje { flex: none; padding: 7px 14px; font-size: 14px; }
+
+/* Grade: 7 colunas, cabeçalho com os dias da semana. */
+.calendario-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendario-semana { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--chocolate-2); padding-bottom: 6px; }
+.calendario-dia {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  min-height: 56px; padding: 7px 2px 6px; border: 0; border-radius: 14px; cursor: pointer;
+  background: transparent; color: var(--chocolate); font: inherit;
+  transition: background-color var(--transicao), box-shadow var(--transicao);
+}
+.calendario-dia:hover { background: var(--columbia-claro); }
+.calendario-dia:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
+.calendario-dia-fora { color: #9C8C88; }
+.calendario-numero {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+/* Hoje: número em cereja cheia. Escolhido: contorno cereja no dia inteiro. */
+.calendario-dia[aria-current="date"] .calendario-numero { background: var(--cereja); color: #fff; }
+.calendario-dia[aria-pressed="true"] { background: var(--columbia-claro); box-shadow: inset 0 0 0 2px var(--cereja); }
+.calendario-marcas { display: flex; gap: 3px; height: 6px; }
+.calendario-marca { width: 6px; height: 6px; border-radius: 50%; }
+@media (max-width: 899px) {
+  .calendario-mes, .calendario-dia-painel { padding: 14px 10px; }
+  .calendario-dia { min-height: 48px; border-radius: 12px; }
+  .calendario-numero { width: 28px; height: 28px; font-size: 14.5px; }
+  .calendario-dia-painel { padding: 16px; }
+}
+
+/* Lista do dia */
+.calendario-dia-painel > h2 { margin-bottom: 8px; }
+.calendario-lista { list-style: none; margin: 0; padding: 0; }
+.calendario-lista li + li { border-top: 1px dashed var(--columbia); }
+.calendario-item {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%;
+  padding: 12px 8px; margin: 0 -8px; border: 0; border-radius: 12px; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; text-decoration: none;
+  transition: background-color var(--transicao);
+  box-sizing: content-box;
+}
+.calendario-item:hover { background: var(--gelo); }
+.calendario-item:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 0; }
+.calendario-hora { font-weight: 800; font-size: 13.5px; color: var(--cereja); font-variant-numeric: tabular-nums; }
+.calendario-texto { display: flex; flex-direction: column; min-width: 0; }
+.calendario-titulo { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.calendario-local { font-size: 13px; color: var(--chocolate-2); overflow-wrap: anywhere; }
+.calendario-vazio { display: flex; align-items: center; gap: 12px; padding: 8px 0 4px; color: var(--chocolate-2); }
+
+/* Botão "Novo compromisso": fixo no canto, como o "Lançar" de Finanças. */
+.calendario-novo {
+  position: fixed; right: 32px; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 15;
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font-size: 16px;
+  box-shadow: 0 10px 24px rgba(142, 24, 37, .28);
+}
+.calendario-novo svg { display: none; }
+@media (max-width: 899px) {
+  /* Celular: círculo de 52px acima da barra inferior; o texto fica para leitores de tela. */
+  .calendario-novo { right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .calendario-novo svg { display: block; }
+  .calendario-novo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Folha do compromisso */
+.compromisso-form { display: flex; flex-direction: column; gap: 12px; padding-bottom: var(--pe-folha); margin-top: 6px; }
+.compromisso-form .campo { min-width: 0; }
+.compromisso-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+.compromisso-form input[type="date"], .compromisso-form input[type="time"], .compromisso-form select, .compromisso-form textarea {
+  border: 1.5px solid var(--borda); border-radius: 14px; padding: 10px 14px; background: var(--branco); font: inherit; color: var(--chocolate);
+}
+.compromisso-form .campo input[type="text"] { max-width: none; }
+.compromisso-form textarea { resize: vertical; min-height: 64px; }
+.compromisso-form input:focus-visible, .compromisso-form select:focus-visible, .compromisso-form textarea:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
+.compromisso-form [aria-invalid="true"] { border-color: var(--erro); }
+.compromisso-dia-todo { justify-self: start; margin-bottom: 4px; }
+.compromisso-google { align-self: flex-start; font-weight: 700; font-size: 14.5px; }
+.compromisso-acoes {
+  gap: 6px; position: sticky; bottom: 0; margin-bottom: calc(-1 * var(--pe-folha)); padding: 10px 0 var(--pe-folha); background: var(--branco);
+}
+.compromisso-acoes .botao { padding: 10px 16px; }
