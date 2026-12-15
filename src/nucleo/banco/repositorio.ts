@@ -12,7 +12,8 @@ export interface Repositorio<T extends RegistroBase> {
   excluir(id: string): Promise<void>;
 }
 
-async function registrarAlteracao(db: Banco) {
+/** Marca que há mudanças para sincronizar e avisa a tela. */
+export async function registrarAlteracao(db: Banco): Promise<void> {
   await gravarMeta(db, 'pendente', true);
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVENTO_ALTERADO));
 }
