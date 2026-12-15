@@ -30,7 +30,7 @@ function semAcento(texto: string): string {
 }
 
 /** Carimbo das categorias iniciais: mais velho que qualquer edição, para nunca vencer uma na sincronização. */
-const CARIMBO_INICIAL = '1970-01-01T00:00:00.000Z';
+export const CARIMBO_INICIAL = '1970-01-01T00:00:00.000Z';
 
 /**
  * Cria as categorias iniciais com ids fixos, para dois aparelhos novos não duplicarem.
