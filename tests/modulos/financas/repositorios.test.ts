@@ -42,7 +42,7 @@ test('categorias iniciais de um aparelho novo não desfazem edições e exclusõ
   await garantirCategoriasIniciais(b);
   const [ia, ib] = [await gerarInstantaneo(a), await gerarInstantaneo(b)];
   for (const unido of [mesclar(ia, ib), mesclar(ib, ia)]) {
-    const cats = unido.tabelas.categorias as { id: string; nome: string; cor: string; excluidoEm?: string }[];
+    const cats = unido.tabelas.categorias as unknown as { id: string; nome: string; cor: string; excluidoEm?: string }[];
     expect(cats.find((c) => c.id === 'cat:lazer')).toMatchObject({ nome: 'Diversão', cor: '#000000' });
     expect(cats.find((c) => c.id === 'cat:mercado')?.excluidoEm).toBeDefined();
   }

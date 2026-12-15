@@ -145,8 +145,11 @@ export async function editarRecorrencia(db: Banco, regra: Recorrencia, mudancas:
     await repos.recorrencias.atualizar(regra.id, semDatas);
     return;
   }
-  await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(d0, -1), regra.fim) });
-  await repos.recorrencias.criar(semVazios({ ...semBase(regra), ...normalizadas, geraDesde: d0 }));
+  // Numa transação: a regra antiga nunca termina sem a sucessora.
+  await db.transaction('rw', db.recorrencias, db.meta, async () => {
+    await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(d0, -1), regra.fim) });
+    await repos.recorrencias.criar(semVazios({ ...semBase(regra), ...normalizadas, geraDesde: d0 }));
+  });
 }
 
 export async function pausarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
@@ -165,9 +168,11 @@ export async function reativarRecorrencia(db: Banco, regra: Recorrencia, hoje: D
   const prefixo = idDaOcorrencia(regra.id, '');
   const resolvidas = (await db.movimentacoes.toArray()).filter((m) => m.id.startsWith(prefixo)).map((m) => m.id.slice(prefixo.length));
   const geraDesde = [hoje, ...resolvidas.map((d) => somarDias(d, 1))].reduce((a, b) => (a > b ? a : b));
-  await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(regra.pausadaDesde, -1), regra.fim) });
   const { pausadaDesde: _p, ...antiga } = semBase(regra);
-  await repos.recorrencias.criar(semVazios({ ...antiga, geraDesde }));
+  await db.transaction('rw', db.recorrencias, db.meta, async () => {
+    await repos.recorrencias.atualizar(regra.id, { fim: menorDia(somarDias(regra.pausadaDesde!, -1), regra.fim) });
+    await repos.recorrencias.criar(semVazios({ ...antiga, geraDesde }));
+  });
 }
 
 export async function encerrarRecorrencia(db: Banco, regra: Recorrencia, hoje: DiaISO): Promise<void> {
@@ -196,10 +201,11 @@ export async function excluirCategoria(db: Banco, id: string, destinoId: string 
   if (destinoId && ids.has(destinoId)) throw new ErroFinancas('Escolha uma categoria de destino fora da que será excluída.');
   const movs = dados.movimentacoes.filter((m) => m.categoriaId && ids.has(m.categoriaId));
   const regras = dados.recorrencias.filter((r) => r.categoriaId && ids.has(r.categoriaId));
-  if (movs.length + regras.length > 0) {
-    if (!destinoId) throw new ErroFinancas('Escolha para qual categoria mover os lançamentos.');
+  if (movs.length + regras.length > 0 && !destinoId) throw new ErroFinancas('Escolha para qual categoria mover os lançamentos.');
+  // Numa transação: os lançamentos só mudam de categoria se a exclusão também acontecer.
+  await db.transaction('rw', [db.movimentacoes, db.recorrencias, db.categorias, db.meta], async () => {
     for (const m of movs) await repos.movimentacoes.atualizar(m.id, { categoriaId: destinoId });
     for (const r of regras) await repos.recorrencias.atualizar(r.id, { categoriaId: destinoId });
-  }
-  for (const c of ids) await repos.categorias.excluir(c);
+    for (const c of ids) await repos.categorias.excluir(c);
+  });
 }

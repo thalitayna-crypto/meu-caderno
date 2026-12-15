@@ -130,6 +130,20 @@ test('editar regra sem nada confirmado atualiza no lugar', async () => {
   expect(regras.find((x) => x.id === r.id)?.fim).toBeUndefined();
 });
 
+test('editar regra é tudo ou nada: se a regra nova falha, a antiga não termina', async () => {
+  const db = await bancoPronto();
+  const r = await criarRegra(db);
+  for (const oc of await pendentes(db, '2026-10-01', '2026-11-30')) await confirmarOcorrencia(db, oc);
+  const dados = await carregarFinancas(db);
+  db.recorrencias.hook('creating', () => {
+    throw new Error('falha simulada');
+  });
+  await expect(editarRecorrencia(db, r, { valor: 170000 }, dados.resolvidas, HOJE)).rejects.toThrow();
+  const regras = await repositoriosFinancas(db).recorrencias.listar();
+  expect(regras).toHaveLength(1);
+  expect(regras[0].fim).toBeUndefined();
+});
+
 test('pausar esconde as ocorrências de hoje em diante', async () => {
   const db = await bancoPronto();
   const r = await criarRegra(db, { inicio: '2026-12-12', geraDesde: '2026-12-12' });
@@ -287,6 +301,23 @@ test('excluir categoria-mãe move lançamentos dela e das subcategorias e exclui
   expect(dados.categorias.map((c) => c.id)).toEqual(['outros']);
   expect(dados.movimentacoes.map((m) => m.categoriaId)).toEqual(['outros', 'outros']);
   expect(dados.recorrencias.map((x) => x.categoriaId)).toEqual(['outros']);
+});
+
+test('excluir categoria é tudo ou nada: se a exclusão falha, os lançamentos não mudam de categoria', async () => {
+  const db = await bancoPronto();
+  const r = repositoriosFinancas(db);
+  const cat = { natureza: 'despesa' as const, cor: '#000', ordem: 0, arquivada: false };
+  await r.categorias.criar({ ...cat, nome: 'Casa' }, 'casa');
+  await r.categorias.criar({ ...cat, nome: 'Outros' }, 'outros');
+  await lancar(db, { tipo: 'despesa', valor: 100, data: '2026-12-01', descricao: '', contaId: 'c1', categoriaId: 'casa', repetirTodoMes: false }, HOJE);
+  await criarRegra(db, { categoriaId: 'casa' });
+  db.categorias.hook('updating', () => {
+    throw new Error('falha simulada');
+  });
+  await expect(excluirCategoria(db, 'casa', 'outros', await carregarFinancas(db))).rejects.toThrow();
+  const dados = await carregarFinancas(db);
+  expect(dados.movimentacoes.map((m) => m.categoriaId)).toEqual(['casa']);
+  expect(dados.recorrencias.map((x) => x.categoriaId)).toEqual(['casa']);
 });
 
 test('excluir categoria em uso sem destino é recusado', async () => {
