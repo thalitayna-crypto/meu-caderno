@@ -73,7 +73,7 @@ Em **Configurações → Backup**:
 - **Exportar dados** baixa um arquivo `meu-caderno-AAAA-MM-DD-HHMM.json` com tudo.
 - **Importar backup** lê um desses arquivos, mostra quantos registros vão ser adicionados, atualizados e excluídos, e oferece dois caminhos:
   - **Juntar com meus dados:** mantém o que está no aparelho e traz o que falta do backup. Se o mesmo registro existe nos dois, fica a versão editada por último.
-  - **Voltar para esta cópia:** deixa tudo exatamente como estava no backup, inclusive nos outros aparelhos sincronizados. Antes disso, o app baixa automaticamente uma cópia dos dados atuais, para você poder desfazer.
+  - **Voltar para esta cópia:** deixa tudo exatamente como estava no backup, inclusive nos outros aparelhos sincronizados. Antes disso, o app baixa automaticamente uma cópia dos dados atuais, para você poder desfazer. Atenção: voltar para uma cópia feita antes de Finanças existir apaga os dados de Finanças (contas, categorias, movimentações e recorrentes), porque eles não estavam no backup.
 
 ## Finanças
 
@@ -81,15 +81,15 @@ Tudo em Finanças é digitado por você: o app **não se conecta a nenhum banco*
 
 As abas da área:
 
-- **Resumo:** o painel do mês, com saldo total, disponível, comparação com o mês anterior, previsão até o fim do mês e gráficos por categoria e por dia.
+- **Resumo:** o painel do mês, com saldo total, disponível, comparação com o mês anterior, o **Disponível até o fim do mês** (só no mês atual) e gráficos de receitas e despesas dos últimos 6 meses, gastos por categoria e evolução do saldo.
 - **Movimentações:** o histórico, com filtros. Cada lançamento pode ser editado ou excluído. Lançamentos com data depois de hoje ficam como previstos, e a ação **Efetivar** os confirma mantendo a data.
-- **Contas:** corrente, poupança, carteira e outras. Cada conta tem um saldo inicial e a data dele. Gastos com data anterior a essa data não alteram o saldo. Uma conta usada por uma recorrente ou como destino de transferência não pode ser excluída, mas pode ser arquivada.
+- **Contas:** corrente, poupança, carteira e outras. Cada conta tem um saldo inicial e a data dele. Gastos com data anterior a essa data não alteram o saldo. Uma conta com movimentações ou recorrências (como origem ou destino) não pode ser excluída, só arquivada.
 - **Categorias:** categorias e subcategorias que você cria, edita e exclui. Ao excluir uma, você escolhe para qual categoria vão as movimentações dela.
-- **Recorrentes:** contas que se repetem todo mês (aluguel, assinaturas, salário). Para criar uma, marque **Repetir todo mês** ao lançar.
+- **Recorrentes:** contas que se repetem (aluguel, assinaturas, salário). A frequência é mensal por padrão, e também pode ser semanal ou anual. Para criar uma, marque **Repetir todo mês** na folha de lançamento ou use **Nova recorrente** nesta aba.
 
 ### Recorrentes
 
-Cada recorrente gera uma ocorrência por mês, que aparece na tela Hoje e na área Finanças como **a confirmar**:
+Cada recorrente gera uma ocorrência a cada repetição (por mês, semana ou ano), que aparece na tela Hoje e na área Finanças como **a confirmar**:
 
 - **Confirmar** registra a movimentação com o valor previsto.
 - **Confirmar com outro valor** registra com o valor real do mês.
@@ -99,7 +99,7 @@ Cada recorrente gera uma ocorrência por mês, que aparece na tela Hoje e na ár
 
 ### Conta no disponível
 
-Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do mês** (cartão na tela Hoje e no Resumo) soma o saldo das contas marcadas e desconta o que ainda está previsto e as recorrentes que ainda vão cair neste mês. Contas como poupança ou investimento já nascem desmarcadas; o saldo total continua somando todas as contas.
+Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do mês** (cartão na tela Hoje e no Resumo) soma o saldo das contas marcadas e aplica o que ainda vai acontecer neste mês nessas contas: soma as receitas pendentes e desconta as despesas pendentes (lançamentos previstos e recorrentes ainda a confirmar). No Resumo, ele aparece só no mês atual. Contas como poupança ou investimento já nascem desmarcadas; o saldo total continua somando todas as contas.
 
 ## Como o código está organizado
 
