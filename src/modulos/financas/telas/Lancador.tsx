@@ -165,6 +165,8 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
   const [todasCategorias, setTodasCategorias] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
+  // A frase sobre a recorrência continuar só vale se a regra ainda existe e não terminou.
+  const regraViva = Boolean(mov?.recorrenciaId && dados.recorrencias.some((r) => r.id === mov.recorrenciaId && !(r.fim && r.fim < hoje)));
   const [salvando, setSalvando] = useState(false);
   const campoValor = useRef<HTMLInputElement>(null);
   // Guarda contra clique duplo: o estado `salvando` só desabilita os botões no próximo render.
@@ -342,7 +344,7 @@ function Formulario({ dados, alvo, onFechar }: { dados: DadosFinancas; alvo: Alv
       {confirmandoExclusao ? (
         <div className="confirmacao">
           <p>
-            {mov?.recorrenciaId
+            {regraViva
               ? 'Excluir este lançamento? Ele sai das contas, e a recorrência continua nos outros meses.'
               : 'Excluir este lançamento? Não dá para desfazer.'}
           </p>

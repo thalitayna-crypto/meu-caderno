@@ -142,7 +142,7 @@ function Abridor({ mov, ocorrencia }: { mov?: Movimentacao; ocorrencia?: Ocorren
 }
 
 function renderComAbridor(db: Banco, alvo: { mov?: Movimentacao; ocorrencia?: Ocorrencia }) {
-  render(
+  return render(
     <ProvedorApp db={db} motor={null}>
       <HashRouter>
         <ProvedorLancador><Abridor {...alvo} /></ProvedorLancador>
@@ -330,6 +330,27 @@ test('excluir uma movimentação de recorrência a marca como ignorada, com avis
   await user.dblClick(sim);
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect((await movs(db))).toEqual([expect.objectContaining({ id: oc.id, situacao: 'ignorada' })]);
+});
+
+test('excluir movimentação de recorrência excluída ou encerrada usa a confirmação comum', async () => {
+  const { db, ids } = await comContas('Nubank');
+  const repos = repositoriosFinancas(db);
+  const base = { tipo: 'despesa' as const, valor: 500, contaId: ids[0], frequencia: 'mensal' as const, inicio: hojeISO(), geraDesde: hojeISO() };
+  const excluida = await repos.recorrencias.criar({ ...base, descricao: 'Academia' });
+  const encerrada = await repos.recorrencias.criar({ ...base, descricao: 'Curso', fim: somarDias(hojeISO(), -1) });
+  for (const regra of [excluida, encerrada]) await confirmarOcorrencia(db, { id: `rec:${regra.id}:${hojeISO()}`, data: hojeISO(), regra });
+  await repos.recorrencias.excluir(excluida.id);
+  for (const descricao of ['Academia', 'Curso']) {
+    const mov = (await movs(db)).find((m) => m.descricao === descricao)!;
+    const user = userEvent.setup();
+    const { unmount } = renderComAbridor(db, { mov });
+    await user.click(screen.getByRole('button', { name: 'Abrir' }));
+    const folha = await screen.findByRole('dialog');
+    await user.click(within(folha).getByRole('button', { name: 'Excluir' }));
+    expect(within(folha).getByText('Excluir este lançamento? Não dá para desfazer.')).toBeInTheDocument();
+    expect(within(folha).queryByText(/a recorrência continua/)).not.toBeInTheDocument();
+    unmount();
+  }
 });
 
 test('rota desconhecida dentro de Finanças volta ao Resumo', async () => {
