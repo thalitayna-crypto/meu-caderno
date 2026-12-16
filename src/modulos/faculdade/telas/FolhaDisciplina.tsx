@@ -3,18 +3,35 @@ import { useNavigate } from 'react-router';
 import { useApp } from '../../../estado';
 import { Botao } from '../../../visual/componentes/Botao';
 import { Folha } from '../../../visual/componentes/Folha';
-import type { DadosDisciplina, Disciplina, Horario } from '../modelo';
-import { DIAS_DA_SEMANA, lerNota, validarDisciplina } from '../regras';
+import {
+  type AreaDoConhecimento, CORES_DISCIPLINA, type DadosDisciplina, type Disciplina, type Horario, type Modalidade, NOME_DA_AREA, NOME_DA_MODALIDADE,
+} from '../modelo';
+import { DIAS_DA_SEMANA, lerNota, proximaCorLivre, validarDisciplina } from '../regras';
 import { repositoriosFaculdade } from '../repositorios';
 
 const opcional = (t: string) => (t.trim() ? t.trim() : undefined);
 const numeroDecimal = (n: number) => String(n).replace('.', ',');
 
-/** Criar ou editar uma disciplina: nome, professor, horários da semana, período, média para passar e limite de faltas. */
-export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Disciplina; onFechar: () => void }) {
+const MODALIDADES: Modalidade[] = ['presencial', 'hibrida', 'online'];
+const AJUDA_DA_MODALIDADE: Record<Modalidade, string> = {
+  presencial: 'Aulas na sala, com chamada.',
+  hibrida: 'Aulas e 2 questionários do AVA, que somam até 2 pontos na média.',
+  online: 'DOL: 4 questionários do AVA e a prova AV2, com prazos no Calendário.',
+};
+const inteiroOpcional = (t: string) => (t.trim() ? Number(t.trim()) : undefined);
+const inteiroValido = (n: number | undefined) => n === undefined || (Number.isInteger(n) && n >= 0);
+
+/**
+ * Criar ou editar uma disciplina: nome, professor, modalidade, cor, área, horários da semana, período,
+ * carga horária, link da aula, conteúdo, média para passar e limite de faltas.
+ */
+export function FolhaDisciplina({ disciplina, disciplinas = [], onFechar }: { disciplina?: Disciplina; disciplinas?: Disciplina[]; onFechar: () => void }) {
   const { db } = useApp();
   const navegar = useNavigate();
-  const ids = { nome: useId(), professor: useId(), inicio: useId(), fim: useId(), media: useId(), limite: useId(), erro: useId() };
+  const ids = {
+    nome: useId(), professor: useId(), inicio: useId(), fim: useId(), media: useId(), limite: useId(), erro: useId(),
+    area: useId(), carga: useId(), link: useId(), conteudo: useId(), ajudaModalidade: useId(),
+  };
   const campoNome = useRef<HTMLInputElement>(null);
   const ocupado = useRef(false);
 
@@ -26,6 +43,12 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
   const [media, setMedia] = useState(disciplina ? numeroDecimal(disciplina.mediaMinima) : '6');
   const [limite, setLimite] = useState(disciplina?.limiteFaltas === undefined ? '' : String(disciplina.limiteFaltas));
   const [arquivada, setArquivada] = useState(disciplina?.arquivada ?? false);
+  const [modalidade, setModalidade] = useState<Modalidade>(disciplina?.modalidade ?? 'presencial');
+  const [cor, setCor] = useState(disciplina?.cor ?? proximaCorLivre(disciplinas.filter((d) => !d.arquivada)));
+  const [area, setArea] = useState<AreaDoConhecimento | ''>(disciplina?.area ?? '');
+  const [carga, setCarga] = useState(disciplina?.cargaHoraria === undefined ? '' : String(disciplina.cargaHoraria));
+  const [link, setLink] = useState(disciplina?.link ?? '');
+  const [conteudo, setConteudo] = useState(disciplina?.conteudoTotal === undefined ? '' : String(disciplina.conteudoTotal));
   const [erro, setErro] = useState<string | null>(null);
   const [confirmando, setConfirmando] = useState(false);
   const [salvando, setSalvando] = useState(false);
@@ -38,7 +61,10 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
     e.preventDefault();
     if (ocupado.current) return;
     const mediaMinima = lerNota(media, 10);
-    const limiteFaltas = limite.trim() ? Number(limite.trim()) : undefined;
+    const limiteFaltas = inteiroOpcional(limite);
+    const cargaHoraria = inteiroOpcional(carga);
+    const conteudoTotal = inteiroOpcional(conteudo);
+    const linkLimpo = link.trim() ? (/^https?:\/\//i.test(link.trim()) ? link.trim() : `https://${link.trim()}`) : undefined;
     const dados: DadosDisciplina = {
       nome: nome.trim(),
       professor: opcional(professor),
@@ -49,10 +75,20 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
       faltas: disciplina?.faltas ?? 0,
       limiteFaltas,
       arquivada,
+      modalidade,
+      cor,
+      area: area || undefined,
+      cargaHoraria,
+      link: linkLimpo,
+      conteudoTotal,
+      conteudoFeito: conteudoTotal === undefined ? undefined : Math.min(disciplina?.conteudoFeito ?? 0, conteudoTotal),
+      presencas: disciplina?.presencas,
     };
-    const problema = limiteFaltas !== undefined && !(Number.isInteger(limiteFaltas) && limiteFaltas >= 0)
+    const problema = !inteiroValido(limiteFaltas)
       ? 'O limite de faltas precisa ser um número inteiro.'
-      : validarDisciplina(dados);
+      : !inteiroValido(cargaHoraria) ? 'A carga horária precisa ser um número inteiro de horas.'
+        : !inteiroValido(conteudoTotal) ? 'O conteúdo precisa ser um número inteiro (de capítulos, unidades…).'
+          : validarDisciplina(dados);
     setErro(problema);
     if (problema) return;
     ocupado.current = true;
@@ -102,6 +138,38 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
           <input id={ids.professor} type="text" value={professor} autoComplete="off" maxLength={100} onChange={(e) => setProfessor(e.target.value)} />
         </div>
 
+        <fieldset className="campo">
+          <legend>Modalidade</legend>
+          <div className="faculdade-tipos" aria-describedby={ids.ajudaModalidade}>
+            {MODALIDADES.map((m) => (
+              <label key={m} className="pilula-opcao">
+                <input type="radio" name="modalidade" checked={modalidade === m} onChange={() => setModalidade(m)} />
+                {NOME_DA_MODALIDADE[m]}
+              </label>
+            ))}
+          </div>
+          <p id={ids.ajudaModalidade} className="nota">{AJUDA_DA_MODALIDADE[modalidade]}</p>
+        </fieldset>
+
+        <fieldset className="campo">
+          <legend>Cor</legend>
+          <div className="fac-cores">
+            {CORES_DISCIPLINA.map((c) => (
+              <label key={c.id} className="fac-cor" style={{ background: c.valor }} title={c.nome}>
+                <input type="radio" name="cor" aria-label={c.nome} checked={cor === c.id} onChange={() => setCor(c.id)} />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="campo">
+          <label htmlFor={ids.area}>Área (opcional)</label>
+          <select id={ids.area} value={area} onChange={(e) => setArea(e.target.value as AreaDoConhecimento | '')}>
+            <option value="">—</option>
+            {(Object.keys(NOME_DA_AREA) as AreaDoConhecimento[]).map((a) => <option key={a} value={a}>{NOME_DA_AREA[a]}</option>)}
+          </select>
+        </div>
+
         <fieldset className="campo faculdade-horarios">
           <legend>Horários das aulas</legend>
           {horarios.length === 0 && <p className="nota">Sem horários: a disciplina não aparece na agenda, só as provas e entregas.</p>}
@@ -142,10 +210,25 @@ export function FolhaDisciplina({ disciplina, onFechar }: { disciplina?: Discipl
           </div>
         </div>
 
+        <div className="folha-linha">
+          <div className="campo">
+            <label htmlFor={ids.carga}>Carga horária em horas (opcional)</label>
+            <input id={ids.carga} type="text" inputMode="numeric" value={carga} maxLength={4} onChange={(e) => setCarga(e.target.value)} />
+          </div>
+          <div className="campo">
+            <label htmlFor={ids.conteudo}>Capítulos ou unidades (opcional)</label>
+            <input id={ids.conteudo} type="text" inputMode="numeric" value={conteudo} maxLength={3} onChange={(e) => setConteudo(e.target.value)} />
+          </div>
+        </div>
+        <div className="campo">
+          <label htmlFor={ids.link}>Link da sala virtual ou do AVA (opcional)</label>
+          <input id={ids.link} type="url" inputMode="url" value={link} maxLength={300} placeholder="https://…" autoComplete="off" onChange={(e) => setLink(e.target.value)} />
+        </div>
+
         {disciplina && (
           <label className="pilula-opcao faculdade-arquivar">
             <input type="checkbox" checked={arquivada} onChange={(e) => setArquivada(e.target.checked)} />
-            Arquivada (semestre que já acabou)
+            Concluída (o semestre acabou)
           </label>
         )}
 

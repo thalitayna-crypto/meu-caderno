@@ -13,34 +13,17 @@
 .faculdade-convite { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 .faculdade-comecar { margin-top: 12px; }
 
-/* Listas de avaliações */
-.faculdade-lista { list-style: none; margin: 0; padding: 0; }
-.faculdade-lista li + li { border-top: 1px dashed var(--columbia); }
-.faculdade-item {
-  display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: calc(100% + 16px);
-  margin: 0 -8px; padding: 11px 8px; border: 0; border-radius: 12px; background: none; cursor: pointer;
-  font: inherit; color: inherit; text-align: left; transition: background-color var(--transicao);
-}
-.faculdade-item:hover { background: var(--gelo); }
-.faculdade-item:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 0; }
-.faculdade-quando { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 13.5px; font-weight: 800; color: var(--cereja); font-variant-numeric: tabular-nums; }
-.faculdade-atrasada { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--erro); border-radius: var(--raio-pilula); padding: 2px 8px; }
-.faculdade-texto { display: flex; flex-direction: column; min-width: 0; }
-.faculdade-titulo { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
-.faculdade-nota { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--chocolate); white-space: nowrap; }
-@media (max-width: 899px) { .faculdade-item { grid-template-columns: 92px minmax(0, 1fr) auto; } }
-
 /* Cartões das disciplinas */
 .faculdade-disciplinas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .faculdade-disciplina {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit;
-  /* Faixa da cor da área no topo, por dentro do cartão (uma borda ficaria curva nos cantos). */
-  box-shadow: inset 0 5px 0 #AD6B7D, inset 0 0 0 1px var(--borda), var(--sombra-cartao);
+  /* Faixa da cor da disciplina no topo, por dentro do cartão (uma borda ficaria curva nos cantos). */
+  box-shadow: inset 0 5px 0 var(--cor-disciplina, #AD6B7D), inset 0 0 0 1px var(--borda), var(--sombra-cartao);
   padding-top: 22px; transition: box-shadow var(--transicao);
 }
-.faculdade-disciplina:hover { box-shadow: inset 0 5px 0 #AD6B7D, inset 0 0 0 1px var(--columbia), var(--sombra); }
+.faculdade-disciplina:hover { box-shadow: inset 0 5px 0 var(--cor-disciplina, #AD6B7D), inset 0 0 0 1px var(--columbia), var(--sombra); }
 .faculdade-disciplina:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
-.faculdade-disciplina-nome { font-family: var(--fonte-titulo); font-size: 19px; font-weight: 600; color: var(--chocolate); }
+.faculdade-disciplina-nome { min-width: 0; overflow-wrap: anywhere; font-family: var(--fonte-titulo); font-size: 19px; font-weight: 600; color: var(--chocolate); }
 .faculdade-horarios-texto { font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .faculdade-numeros-linha { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--columbia); font-size: 14px; font-weight: 700; }
 .faculdade-media-na-media { color: var(--receita); }
@@ -91,3 +74,198 @@
 .faculdade-tipos { display: flex; flex-wrap: wrap; gap: 8px; }
 .faculdade-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .faculdade-arquivar, .faculdade-entregue { align-self: flex-start; }
+
+/* ---------- Segunda versão: abas, resumo do semestre, grade, tarefas, provas e ideias ---------- */
+
+/* Abas em pílula, na cor da área */
+.fac-abas { display: flex; gap: 8px; padding: 4px var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
+.fac-abas::-webkit-scrollbar { display: none; }
+.fac-aba {
+  flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
+  color: var(--chocolate); background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda);
+  transition: background-color var(--transicao), color var(--transicao);
+}
+.fac-aba:hover { background: #F4E3E7; }
+.fac-aba[aria-current="page"] { background: #F4E3E7; color: #7A3446; box-shadow: inset 0 0 0 2px #AD6B7D; }
+.fac-aba:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+
+.fac-cartao-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fac-link {
+  border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--cereja);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.fac-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fac-link:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; border-radius: 4px; }
+.fac-botao-pequeno { margin-top: 10px; padding: 8px 16px; font-size: 14px; }
+
+/* Topo do resumo: semestre e média geral lado a lado */
+.fac-topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.fac-grade-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 899px) { .fac-topo { grid-template-columns: minmax(0, 1fr); } }
+
+.fac-barra { height: 10px; border-radius: var(--raio-pilula); background: var(--columbia-claro); overflow: hidden; margin: 12px 0 8px; }
+.fac-barra > span { display: block; height: 100%; border-radius: inherit; min-width: 4px; }
+.fac-legenda { font-size: 14.5px; }
+.fac-legenda strong { font-variant-numeric: tabular-nums; }
+.fac-carga { margin-top: 14px; padding-top: 4px; border-top: 1px dashed var(--columbia); }
+
+.fac-media-corpo { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+.fac-anel { position: relative; flex: none; width: 88px; height: 88px; }
+.fac-anel-meio {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--fonte-titulo); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--chocolate);
+}
+.fac-medias { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.fac-medias li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; font-size: 14.5px; }
+.fac-medias-nome { color: var(--chocolate); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fac-medias-nome:hover { text-decoration: underline; }
+.fac-medias-valor { font-weight: 800; font-variant-numeric: tabular-nums; }
+.fac-medias-proj { grid-column: 2 / 4; font-size: 12.5px; color: var(--chocolate-2); }
+
+.fac-ponto { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+
+/* Etiquetas e selos */
+.fac-etiqueta {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: var(--raio-pilula);
+  font-size: 12px; font-weight: 800; white-space: nowrap; background: var(--gelo); color: var(--chocolate-2);
+}
+.fac-etiqueta-verde { background: #E2F1EA; color: #1F5A44; }
+.fac-etiqueta-amarelo { background: #FFF1C9; color: #6E5208; }
+.fac-etiqueta-vermelho { background: #FBE3DA; color: #A3360A; }
+.fac-etiqueta-cereja { background: #F4E3E7; color: #7A3446; }
+.fac-selo {
+  display: inline-block; margin: 0 0 2px; padding: 1px 8px; border-radius: var(--raio-pilula); background: var(--cereja); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; width: fit-content;
+}
+.fac-grade-titulo .fac-selo { margin: 0 0 0 8px; vertical-align: 2px; }
+.fac-alerta { color: var(--erro); font-weight: 700; }
+
+/* Aulas de hoje */
+.fac-aulas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fac-aula { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 10px; border-radius: 16px; }
+.fac-aula-proxima { background: #F8EDF0; box-shadow: inset 0 0 0 1.5px #E7C9D1; }
+.fac-aula-hora { display: flex; flex-direction: column; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--chocolate); font-size: 15px; }
+.fac-aula-hora span { font-weight: 600; font-size: 12.5px; color: var(--chocolate-2); }
+.fac-aula-texto { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.fac-aula-nome { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--chocolate); text-decoration: none; }
+.fac-aula-nome:hover { text-decoration: underline; }
+.fac-aula-marcas { grid-column: 2; display: flex; gap: 6px; margin-top: 4px; }
+.fac-marca {
+  min-height: 34px; padding: 6px 14px; border: 0; border-radius: var(--raio-pilula); cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+  background: var(--branco); color: var(--chocolate); box-shadow: inset 0 0 0 1.5px var(--borda);
+  transition: background-color var(--transicao), color var(--transicao), box-shadow var(--transicao);
+}
+.fac-marca:hover { box-shadow: inset 0 0 0 1.5px var(--columbia); }
+.fac-marca:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.fac-marca-presenca[aria-pressed="true"] { background: var(--receita); color: #fff; box-shadow: none; }
+.fac-marca-falta[aria-pressed="true"] { background: var(--erro); color: #fff; box-shadow: none; }
+
+/* Listas de provas e tarefas */
+.fac-lista { list-style: none; margin: 0; padding: 0; }
+.fac-lista > li + li { border-top: 1px dashed var(--columbia); }
+.fac-item { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; }
+.fac-item-corpo {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0 -8px; padding: 9px 8px;
+  border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--transicao);
+}
+.fac-item-corpo:hover { background: var(--gelo); }
+.fac-item-corpo:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 0; }
+.fac-item-quando { font-size: 12.5px; font-weight: 800; color: var(--cereja); font-variant-numeric: tabular-nums; }
+.fac-item-titulo { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.fac-item-linha { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--chocolate-2); min-width: 0; }
+.fac-item-disciplina { overflow-wrap: anywhere; }
+.fac-item-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+.fac-item-etiquetas:empty { display: none; }
+.fac-item-feedback { font-size: 13.5px; font-style: italic; color: var(--chocolate-2); }
+.fac-item-nota { align-self: center; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fac-item-feito .fac-item-titulo { color: var(--chocolate-2); }
+
+/* Botão redondo de "entregue" */
+.fac-check {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 12px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--branco); color: transparent; box-shadow: inset 0 0 0 2px var(--columbia);
+  transition: background-color var(--transicao), color var(--transicao), box-shadow var(--transicao);
+}
+.fac-check:hover { box-shadow: inset 0 0 0 2px var(--receita); color: #9CC8B5; }
+.fac-check:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.fac-check[aria-pressed="true"] { background: var(--receita); color: #fff; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fac-check[aria-pressed="true"] { animation: fac-pop 260ms cubic-bezier(.2, .8, .2, 1.4); }
+  .fac-barra > span { transition: width 500ms cubic-bezier(.2, .8, .2, 1); }
+  .fac-anel-valor { transition: stroke-dashoffset 600ms cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes fac-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+
+.fac-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--chocolate-2); font-size: 14.5px; }
+.fac-dica { margin-top: 8px; }
+
+/* Filtros das tarefas */
+.fac-filtros { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.fac-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.fac-chip {
+  flex: none; min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--raio-pilula); cursor: pointer; font: inherit; font-size: 14px; font-weight: 700;
+  background: var(--branco); color: var(--chocolate); box-shadow: inset 0 0 0 1.5px var(--borda);
+}
+.fac-chip[aria-checked="true"] { background: var(--chocolate); color: #fff; box-shadow: none; }
+.fac-chip:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.fac-selects { display: flex; gap: 8px; flex-wrap: wrap; }
+.fac-selects select {
+  min-height: 38px; max-width: 220px; border: 1.5px solid var(--borda); border-radius: var(--raio-pilula); padding: 6px 12px;
+  background: var(--branco); font: inherit; font-size: 14px; color: var(--chocolate);
+}
+.fac-selects select:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
+@media (max-width: 560px) { .fac-selects { width: 100%; } .fac-selects select { flex: 1; max-width: none; min-width: 0; } }
+
+/* Grade da semana */
+.fac-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: start; }
+.fac-grade-dia { background: var(--branco); border-radius: 20px; padding: 14px; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); min-height: 120px; }
+.fac-grade-hoje { box-shadow: inset 0 0 0 2px #AD6B7D, var(--sombra-cartao); }
+.fac-grade-titulo { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--chocolate-2); margin-bottom: 10px; }
+.fac-grade-dia ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fac-bloco { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 12px; background: var(--gelo); border-left: 4px solid; }
+.fac-bloco-proximo { background: #F8EDF0; }
+.fac-bloco-hora { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--chocolate-2); }
+.fac-bloco-nome { font-weight: 700; color: var(--chocolate); text-decoration: none; overflow-wrap: anywhere; }
+.fac-bloco-nome:hover { text-decoration: underline; }
+@media (max-width: 699px) {
+  .fac-grade { grid-template-columns: minmax(0, 1fr); }
+  .fac-grade-dia { min-height: 0; }
+  .fac-grade-vazio { display: none; }
+}
+.fac-sem-horario { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fac-sem-horario li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Disciplinas */
+.fac-conteudo { display: flex; flex-direction: column; margin-top: 2px; }
+.fac-conteudo .fac-barra { margin: 6px 0 4px; height: 8px; }
+.faculdade-cabecalho::before { content: ''; width: 44px; height: 6px; border-radius: var(--raio-pilula); background: var(--cor-disciplina, #AD6B7D); margin-bottom: 6px; order: 1; }
+.faculdade-cabecalho > * { order: 2; }
+.faculdade-cabecalho > .faculdade-voltar { order: 0; }
+.fac-cabeca-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.fac-de { font-family: var(--fonte-texto); font-size: 15px; font-weight: 600; color: var(--chocolate-2); }
+.fac-calculadora { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--columbia); font-size: 14px; font-weight: 600; }
+
+/* Questionários do AVA */
+.fac-slots { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.fac-slots li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border-radius: 16px; background: var(--gelo); }
+.fac-slot-nome { font-weight: 800; }
+.fac-slot-feito { background: #E2F1EA !important; }
+
+/* Folha da disciplina: cores */
+.fac-cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.fac-cor { position: relative; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); }
+.fac-cor input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.fac-cor:has(input:checked) { box-shadow: 0 0 0 3px var(--branco), 0 0 0 5px var(--chocolate); }
+.fac-cor:has(input:focus-visible) { outline: 2.5px solid var(--cereja); outline-offset: 6px; }
+
+/* Ideias */
+.fac-ideias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.fac-ideia {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; transition: box-shadow var(--transicao);
+}
+.fac-ideia:hover { box-shadow: inset 0 0 0 1px var(--columbia), var(--sombra); }
+.fac-ideia:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.fac-ideia-titulo { font-family: var(--fonte-titulo); font-size: 18px; font-weight: 600; color: var(--chocolate); overflow-wrap: anywhere; }
+.fac-ideia-notas { font-size: 14px; color: var(--chocolate-2); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }

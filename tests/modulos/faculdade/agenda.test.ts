@@ -2,7 +2,7 @@ import { itensNoIntervalo } from '../../../src/nucleo/agenda';
 import { TABELAS_SINCRONIZAVEIS } from '../../../src/nucleo/banco/banco';
 import { VERSAO_ESQUEMA } from '../../../src/nucleo/banco/tipos';
 import '../../../src/modulos/faculdade';
-import { repositoriosFaculdade } from '../../../src/modulos/faculdade/repositorios';
+import { repositoriosFaculdade, salvarSemestre } from '../../../src/modulos/faculdade/repositorios';
 import { areaPorId } from '../../../src/visual/areas';
 import { bancoPronto } from '../../ajudantes';
 
@@ -35,4 +35,17 @@ test('aulas e avaliações entram na agenda, abrindo a página da disciplina', a
       origem: { tabela: 'avaliacoes', id: p1.id }, rota: `/faculdade/${calc.id}`,
     },
   ]);
+});
+
+test('prazos dos questionários do AVA entram na agenda; as aulas param no fim do semestre', async () => {
+  const db = await bancoPronto();
+  const { disciplinas, avaliacoes } = repositoriosFaculdade(db);
+  await salvarSemestre(db, { inicio: '2026-08-03', fim: '2026-12-15' });
+  const dol = await disciplinas.criar({
+    nome: 'Ética', modalidade: 'online', horarios: [{ diaSemana: 1, inicio: '19:00', fim: '20:00' }], mediaMinima: 6, faltas: 0, arquivada: false,
+  });
+  await avaliacoes.criar({ disciplinaId: dol.id, titulo: 'Questionário 2', tipo: 'questionario', data: '2026-12-18', hora: '23:59', peso: 1, notaMaxima: 10, entregue: false });
+  const itens = (await itensNoIntervalo('2026-12-14', '2026-12-27', db)).filter((i) => i.modulo === 'faculdade');
+  expect(itens.map((i) => i.titulo)).toEqual(['Aula de Ética', 'Prazo do questionário 2 (Ética)']);
+  expect(TABELAS_SINCRONIZAVEIS).toEqual(expect.arrayContaining(['semestres', 'ideias']));
 });

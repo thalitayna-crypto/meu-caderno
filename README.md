@@ -112,12 +112,18 @@ Cada conta tem a opção **Conta no disponível**. O **Disponível até o fim do
 
 ## Faculdade
 
-- **Disciplinas:** nome, professor, horários das aulas na semana (dia, início, fim e sala), período das aulas (opcional), média para passar (6 por padrão) e limite de faltas (opcional). As aulas entram sozinhas no Calendário e na tela Hoje.
-- **Provas, trabalhos e atividades:** cada uma com dia, hora (opcional), peso, nota e nota máxima (10 por padrão; aceita 7,5). Também aparecem no Calendário e no Hoje; tocar nelas abre a página da disciplina.
-- **Próximas entregas:** na visão geral, tudo que ainda não tem nota nem foi marcado como entregue, por data. As atrasadas vêm primeiro, marcadas.
-- **Média:** ponderada pelos pesos, só com as notas já lançadas, sempre na escala de 0 a 10 (um 18 de 20 conta como 9). Fica verde quando está na média e vermelha quando está abaixo.
-- **Faltas:** na página da disciplina, os botões − e + contam as faltas e mostram quantas ainda pode ter.
-- **Arquivar:** no fim do semestre, marque a disciplina como arquivada. Ela sai da agenda e da lista, e continua guardada em "Arquivadas". Excluir apaga a disciplina com todas as provas dela.
+Abas: **Resumo · Horário · Disciplinas · Tarefas · Provas · Ideias**.
+
+- **Resumo:** barra do semestre (% do período e dias que faltam), carga horária cumprida, anel da média geral com quanto falta em cada disciplina, aulas de hoje (com a próxima em destaque e os botões Presente/Faltei), próximas provas e tarefas pendentes.
+- **Horário:** a grade da semana, com o dia de hoje e a próxima aula marcados; disciplinas online aparecem à parte, com o link da plataforma.
+- **Disciplinas:** cartões com a cor de cada uma, modalidade (presencial, híbrida ou online/DOL), área, situação (em dia, atenção, atrasada), média, progresso de conteúdo e faltas. As do semestre passado ficam em "Concluídas".
+- **Tarefas:** trabalhos, listas, projetos, atividades e questionários de todas as disciplinas, com filtros (pendentes, hoje, esta semana, atrasadas, entregues; por disciplina e prioridade), situação (não iniciado, em andamento, entregue), lembretes ("faltam 3 dias") e o círculo para marcar como entregue.
+- **Provas:** as próximas, com o que estudar e os pontos já garantidos por trabalhos, e as já feitas, com nota e um comentário rápido.
+- **Ideias:** anotações de TCC e de projetos futuros.
+- **Página da disciplina:** média com a calculadora ("precisa de 4,5 em cada avaliação que falta"), faltas com alerta perto do limite, conteúdo (8 de 12), horários, link da sala virtual e todas as provas e entregas.
+- **AVA:** disciplinas híbridas têm 2 questionários de 1 ponto que somam direto na média; as online (DOL) têm 4 questionários e a AV2. A página da disciplina mostra cada um com o botão para definir o prazo, e os prazos entram no Calendário e na tela Hoje.
+- **Média:** ponderada pelos pesos, só com as notas lançadas, de 0 a 10 (um 18 de 20 conta como 9), mais os pontos extras, até 10.
+- **Semestre:** com as datas do semestre, disciplinas sem período próprio usam essas datas para as aulas no Calendário.
 
 ## Como o código está organizado
 

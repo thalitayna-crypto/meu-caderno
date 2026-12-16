@@ -1,11 +1,11 @@
 import Dexie, { type Table } from 'dexie';
 import type { Compromisso } from '../../modulos/calendario/modelo';
-import type { Avaliacao, Disciplina } from '../../modulos/faculdade/modelo';
+import type { Avaliacao, Disciplina, Ideia, Semestre } from '../../modulos/faculdade/modelo';
 import type { Categoria, Conta, Movimentacao, Recorrencia } from '../../modulos/financas/nucleo/modelo';
 import type { RegistroBase } from './tipos';
 
 /** Tabelas cujos registros vão para o Dropbox e para o backup. Cada etapa adiciona as suas aqui. */
-export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias', 'contas', 'categorias', 'movimentacoes', 'recorrencias', 'compromissos', 'disciplinas', 'avaliacoes'];
+export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias', 'contas', 'categorias', 'movimentacoes', 'recorrencias', 'compromissos', 'disciplinas', 'avaliacoes', 'semestres', 'ideias'];
 
 export interface ItemMeta {
   chave: string;
@@ -25,6 +25,8 @@ export class Banco extends Dexie {
   compromissos!: Table<Compromisso, string>;
   disciplinas!: Table<Disciplina, string>;
   avaliacoes!: Table<Avaliacao, string>;
+  semestres!: Table<Semestre, string>;
+  ideias!: Table<Ideia, string>;
   /** Dados só deste aparelho (não sincronizam): id do aparelho, credencial do Dropbox etc. */
   meta!: Table<ItemMeta, string>;
 
@@ -61,6 +63,19 @@ export class Banco extends Dexie {
       compromissos: 'id, atualizadoEm, dia',
       disciplinas: 'id, atualizadoEm',
       avaliacoes: 'id, atualizadoEm, disciplinaId, data',
+    });
+    this.version(5).stores({
+      preferencias: 'id, atualizadoEm',
+      meta: 'chave',
+      contas: 'id, atualizadoEm',
+      categorias: 'id, atualizadoEm',
+      movimentacoes: 'id, atualizadoEm, data',
+      recorrencias: 'id, atualizadoEm',
+      compromissos: 'id, atualizadoEm, dia',
+      disciplinas: 'id, atualizadoEm',
+      avaliacoes: 'id, atualizadoEm, disciplinaId, data',
+      semestres: 'id, atualizadoEm',
+      ideias: 'id, atualizadoEm',
     });
   }
 }
