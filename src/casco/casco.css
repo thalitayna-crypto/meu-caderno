@@ -73,6 +73,7 @@ body { background: var(--gelo); }
   }
   .barra-item.active { background: var(--cereja); color: #fff; }
   .barra-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
+  .barra-item-fora { box-shadow: inset 0 0 0 2px var(--cereja); }
   .mais-pontos { font-size: 10px; letter-spacing: 1px; line-height: 8px; height: 8px; color: var(--cereja); }
 }
 

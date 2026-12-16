@@ -53,6 +53,9 @@ export function Casco({ children }: { children: ReactNode }) {
   const visiveis = AREAS.filter((a) => a.id === 'hoje' || !ocultas.has(a.id));
   const prontas = visiveis.filter((a) => a.pronta);
   const emBreve = visiveis.filter((a) => !a.pronta);
+  // No celular cabem 4 áreas e o "Mais"; as outras ficam na folha do Mais.
+  const naBarra = prontas.slice(0, 4);
+  const noMais = prontas.slice(4);
   const [maisAberto, setMaisAberto] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const local = useLocation();
@@ -90,13 +93,14 @@ export function Casco({ children }: { children: ReactNode }) {
       <div className="barra-celular">
         <div className="barra-sync"><RodapeSync /></div>
         <nav aria-label="Áreas principais" className="barra">
-          {prontas.map((a) => (
+          {naBarra.map((a) => (
             <NavLink key={a.id} to={a.rota} end={a.rota === '/'} className="barra-item">
               <span className="menu-ponto" style={{ background: a.cor }} aria-hidden="true" />
               {a.nome}
             </NavLink>
           ))}
-          <button type="button" className="barra-item" aria-haspopup="dialog" onClick={() => setMaisAberto(true)}>
+          <button type="button" className={noMais.some((a) => local.pathname.startsWith(a.rota)) ? 'barra-item barra-item-fora' : 'barra-item'}
+            aria-haspopup="dialog" onClick={() => setMaisAberto(true)}>
             <span className="mais-pontos" aria-hidden="true">•••</span>
             Mais
           </button>
@@ -105,6 +109,7 @@ export function Casco({ children }: { children: ReactNode }) {
 
       <dialog ref={dialogo} className="folha" aria-label="Mais áreas" onClose={() => setMaisAberto(false)}>
         <nav aria-label="Mais áreas" className="menu">
+          {noMais.map((a) => <ItemDoMenu key={a.id} area={a} />)}
           <NavLink to="/configuracoes" className="menu-item menu-config">Configurações</NavLink>
         </nav>
         <EmBreve areas={emBreve} />

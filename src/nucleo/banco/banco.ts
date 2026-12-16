@@ -3,11 +3,12 @@ import type { Compromisso } from '../../modulos/calendario/modelo';
 import type { Avaliacao, Disciplina, Ideia, Semestre } from '../../modulos/faculdade/modelo';
 import type { ItemTrabalho } from '../../modulos/trabalho/modelo';
 import type { ItemAcademico } from '../../modulos/academica/modelo';
+import type { ItemEstudo } from '../../modulos/estudos/modelo';
 import type { Categoria, Conta, Movimentacao, Recorrencia } from '../../modulos/financas/nucleo/modelo';
 import type { RegistroBase } from './tipos';
 
 /** Tabelas cujos registros vão para o Dropbox e para o backup. Cada etapa adiciona as suas aqui. */
-export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias', 'contas', 'categorias', 'movimentacoes', 'recorrencias', 'compromissos', 'disciplinas', 'avaliacoes', 'semestres', 'ideias', 'trabalhoFichas', 'trabalhoItens', 'academico'];
+export const TABELAS_SINCRONIZAVEIS: readonly string[] = ['preferencias', 'contas', 'categorias', 'movimentacoes', 'recorrencias', 'compromissos', 'disciplinas', 'avaliacoes', 'semestres', 'ideias', 'trabalhoFichas', 'trabalhoItens', 'academico', 'estudos'];
 
 export interface ItemMeta {
   chave: string;
@@ -32,6 +33,7 @@ export class Banco extends Dexie {
   trabalhoFichas!: Table<RegistroBase, string>;
   trabalhoItens!: Table<ItemTrabalho, string>;
   academico!: Table<ItemAcademico, string>;
+  estudos!: Table<ItemEstudo, string>;
   /** Dados só deste aparelho (não sincronizam): id do aparelho, credencial do Dropbox etc. */
   meta!: Table<ItemMeta, string>;
 
@@ -112,6 +114,23 @@ export class Banco extends Dexie {
       trabalhoFichas: 'id, atualizadoEm',
       trabalhoItens: 'id, atualizadoEm, tipo',
       academico: 'id, atualizadoEm, tipo',
+    });
+    this.version(8).stores({
+      preferencias: 'id, atualizadoEm',
+      meta: 'chave',
+      contas: 'id, atualizadoEm',
+      categorias: 'id, atualizadoEm',
+      movimentacoes: 'id, atualizadoEm, data',
+      recorrencias: 'id, atualizadoEm',
+      compromissos: 'id, atualizadoEm, dia',
+      disciplinas: 'id, atualizadoEm',
+      avaliacoes: 'id, atualizadoEm, disciplinaId, data',
+      semestres: 'id, atualizadoEm',
+      ideias: 'id, atualizadoEm',
+      trabalhoFichas: 'id, atualizadoEm',
+      trabalhoItens: 'id, atualizadoEm, tipo',
+      academico: 'id, atualizadoEm, tipo',
+      estudos: 'id, atualizadoEm, tipo',
     });
   }
 }

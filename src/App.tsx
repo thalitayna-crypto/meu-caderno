@@ -12,6 +12,7 @@ import { Calendario } from './modulos/calendario/telas/Calendario';
 import { Faculdade } from './modulos/faculdade/telas/Faculdade';
 import { Trabalho } from './modulos/trabalho/telas/Trabalho';
 import { Academica } from './modulos/academica/telas/Academica';
+import { Estudos } from './modulos/estudos/telas/Estudos';
 import { Financas } from './modulos/financas/telas/Financas';
 import { ProvedorLancador } from './modulos/financas/telas/Lancador';
 import { motor as motorPadrao } from './servicos';
@@ -42,6 +43,7 @@ function Rotas() {
           <Route path="/faculdade/*" element={<Faculdade />} />
           <Route path="/trabalho/*" element={<Trabalho />} />
           <Route path="/academica/*" element={<Academica />} />
+          <Route path="/estudos/*" element={<Estudos />} />
           {AREAS.filter((a) => !a.pronta).map((a) => (
             <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
           ))}

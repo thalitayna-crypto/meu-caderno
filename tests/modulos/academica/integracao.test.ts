@@ -15,9 +15,9 @@ const base = {
   status: 'escrita' as const, sozinha: true, autores: [], ano: 2026,
 };
 
-test('a Vida acadêmica sincroniza e o arquivo sobe para a versão 6', () => {
+test('a Vida acadêmica sincroniza', () => {
   expect(TABELAS_SINCRONIZAVEIS).toContain('academico');
-  expect(VERSAO_ESQUEMA).toBe(6);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(6);
   expect(areaPorId('academica').pronta).toBe(true);
 });
 

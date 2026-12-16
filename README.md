@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Vida acadêmica.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho e Vida acadêmica. As áreas Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Estudos.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica e Estudos. As áreas Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -154,6 +154,22 @@ Abas: **Resumo** (prazos dos próximos 14 dias, andamento, valores, o ano e meta
 Não há busca automática de eventos: o app não tem servidor próprio e não existe um catálogo público gratuito de eventos de Pedagogia. Em vez disso, **Onde achar eventos** tem buscas prontas que abrem o Google já filtrado (sempre atualizadas), fontes recomendadas e os sites que você salvar.
 
 A Vida acadêmica mudou o formato dos dados para a versão 6: atualize o app em todos os aparelhos antes de sincronizar.
+
+## Estudos
+
+Os estudos livres, separados da Faculdade e da Vida acadêmica. O robô fica no centro: num balão de pensamento ele diz o que importa agora (o hiperfoco da semana, as horas, a sequência de dias, o próximo tópico). Tocar no robô passa para a próxima mensagem; tocar no balão abre atalhos.
+
+- **Painel**: hiperfoco da semana (com uma lista do que pretende estudar) e do mês, anel da meta semanal, horas do mês, tópicos concluídos e sequência de dias, e os cursos e mini-projetos em andamento.
+- **Registrar estudo** (botão +): tempo, em quê (área, curso ou mini-projeto), o que estudou, o que aprendeu, dúvidas e energia. É o diário e a contagem de horas ao mesmo tempo. Num mini-projeto dá para marcar o tópico como concluído; num curso, atualizar o progresso.
+- **Cursos**: plataforma, certificado (sem, gratuito ou pago), valor, carga horária, progresso e situação. O valor pode virar uma despesa nas Finanças (categoria Educação). Com mais de 2 cursos ao mesmo tempo, aparece um aviso.
+- **Faculdade particular**: mini-projetos a partir de uma ementa colada (um tópico por linha). No modo sequencial, os tópicos seguintes ficam travados até concluir o atual; no livre, não.
+- **Interesses**: seis prateleiras (Hiperfoco, Aprendendo agora, Interesse médio, Quero um dia, Já dominei o básico, Baixo). No computador, arraste as áreas; no celular, toque nelas. Escolher o hiperfoco da semana sobe a área para a prateleira Hiperfoco.
+- **Biblioteca**: vídeos, leituras, livros, autores, podcasts e links do Google Drive. Ao colar um link, o tipo é reconhecido (pasta, documento ou planilha do Drive, vídeo ou playlist do YouTube, PDF). O nome do arquivo do Drive não vem pelo link: ele é digitado.
+- **Diário e histórico**: os registros por dia, com insights e dúvidas; as últimas 8 semanas em barras com a linha da meta; o tempo por área no mês; e o histórico de hiperfocos (as trocas aparecem riscadas).
+
+O formato do arquivo de sincronização sobe para a versão 7. Um aparelho com o app antigo recusa o arquivo novo até atualizar.
+
+No celular, a barra de baixo mostra as 4 primeiras áreas; as outras ficam em "Mais".
 
 ## Como o código está organizado
 

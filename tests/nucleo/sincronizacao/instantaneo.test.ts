@@ -44,18 +44,19 @@ test('nome do arquivo de backup', () => {
   expect(nomeDoArquivoDeBackup(new Date('2026-12-12T17:30:00Z'))).toBe('meu-caderno-2026-12-12-1430.json');
 });
 
-test('o arquivo gerado já sai na versão 6 do esquema, com as tabelas de Finanças, Calendário, Faculdade, Trabalho e Vida acadêmica', async () => {
+test('o arquivo gerado já sai na versão 7 do esquema, com as tabelas de todas as áreas', async () => {
   const inst = await gerarInstantaneo(await bancoPronto());
-  expect(inst.versaoEsquema).toBe(6);
-  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes', 'compromissos', 'disciplinas', 'avaliacoes', 'trabalhoItens', 'academico']));
+  expect(inst.versaoEsquema).toBe(7);
+  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes', 'compromissos', 'disciplinas', 'avaliacoes', 'trabalhoItens', 'academico', 'estudos']));
 });
 
-test('um app na versão 6 aceita arquivos das versões 2 a 6 e recusa o da versão 7', () => {
+test('um app na versão 7 aceita arquivos das versões 2 a 7 e recusa o da versão 8', () => {
   const com = (v: number) => JSON.stringify({ formato: 'meu-caderno', versaoEsquema: v, geradoEm: 'x', tabelas: {} });
   expect(() => lerArquivo(com(2))).not.toThrow();
   expect(() => lerArquivo(com(3))).not.toThrow();
   expect(() => lerArquivo(com(4))).not.toThrow();
   expect(() => lerArquivo(com(5))).not.toThrow();
   expect(() => lerArquivo(com(6))).not.toThrow();
-  expect(() => lerArquivo(com(7))).toThrow('versão mais nova');
+  expect(() => lerArquivo(com(7))).not.toThrow();
+  expect(() => lerArquivo(com(8))).toThrow('versão mais nova');
 });
