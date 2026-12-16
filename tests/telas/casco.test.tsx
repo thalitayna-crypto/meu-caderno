@@ -16,11 +16,11 @@ test('áreas ocultas somem do menu', async () => {
 });
 
 test('área futura mostra o aviso e nenhum botão falso', async () => {
-  window.location.hash = '#/saude';
+  window.location.hash = '#/relatorios';
   render(<App db={await novoBanco()} motor={null} />);
   const principal = await screen.findByRole('main');
   expect(await within(principal).findByText('Esta área chega numa próxima etapa.')).toBeInTheDocument();
-  expect(within(principal).getByRole('heading', { name: 'Saúde' })).toBeInTheDocument();
+  expect(within(principal).getByRole('heading', { name: 'Relatórios' })).toBeInTheDocument();
   expect(within(principal).queryAllByRole('button')).toHaveLength(0);
 });
 

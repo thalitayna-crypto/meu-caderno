@@ -44,13 +44,13 @@ test('nome do arquivo de backup', () => {
   expect(nomeDoArquivoDeBackup(new Date('2026-12-12T17:30:00Z'))).toBe('meu-caderno-2026-12-12-1430.json');
 });
 
-test('o arquivo gerado já sai na versão 7 do esquema, com as tabelas de todas as áreas', async () => {
+test('o arquivo gerado já sai na versão 8 do esquema, com as tabelas de todas as áreas', async () => {
   const inst = await gerarInstantaneo(await bancoPronto());
-  expect(inst.versaoEsquema).toBe(7);
-  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes', 'compromissos', 'disciplinas', 'avaliacoes', 'trabalhoItens', 'academico', 'estudos']));
+  expect(inst.versaoEsquema).toBe(8);
+  expect(Object.keys(inst.tabelas)).toEqual(expect.arrayContaining(['contas', 'movimentacoes', 'compromissos', 'disciplinas', 'avaliacoes', 'trabalhoItens', 'academico', 'estudos', 'saude']));
 });
 
-test('um app na versão 7 aceita arquivos das versões 2 a 7 e recusa o da versão 8', () => {
+test('um app na versão 8 aceita arquivos das versões 2 a 8 e recusa o da versão 9', () => {
   const com = (v: number) => JSON.stringify({ formato: 'meu-caderno', versaoEsquema: v, geradoEm: 'x', tabelas: {} });
   expect(() => lerArquivo(com(2))).not.toThrow();
   expect(() => lerArquivo(com(3))).not.toThrow();
@@ -58,5 +58,6 @@ test('um app na versão 7 aceita arquivos das versões 2 a 7 e recusa o da vers�
   expect(() => lerArquivo(com(5))).not.toThrow();
   expect(() => lerArquivo(com(6))).not.toThrow();
   expect(() => lerArquivo(com(7))).not.toThrow();
-  expect(() => lerArquivo(com(8))).toThrow('versão mais nova');
+  expect(() => lerArquivo(com(8))).not.toThrow();
+  expect(() => lerArquivo(com(9))).toThrow('versão mais nova');
 });

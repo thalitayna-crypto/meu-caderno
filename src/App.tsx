@@ -4,6 +4,7 @@ import './modulos/calendario';
 import './modulos/faculdade';
 import './modulos/trabalho';
 import './modulos/academica';
+import './modulos/saude';
 import { Casco } from './casco/Casco';
 import { ProvedorApp, useApp, useConsulta } from './estado';
 import { banco as bancoPadrao, lerMeta, type Banco } from './nucleo/banco/banco';
@@ -13,6 +14,7 @@ import { Faculdade } from './modulos/faculdade/telas/Faculdade';
 import { Trabalho } from './modulos/trabalho/telas/Trabalho';
 import { Academica } from './modulos/academica/telas/Academica';
 import { Estudos } from './modulos/estudos/telas/Estudos';
+import { Saude } from './modulos/saude/telas/Saude';
 import { Financas } from './modulos/financas/telas/Financas';
 import { ProvedorLancador } from './modulos/financas/telas/Lancador';
 import { motor as motorPadrao } from './servicos';
@@ -44,6 +46,7 @@ function Rotas() {
           <Route path="/trabalho/*" element={<Trabalho />} />
           <Route path="/academica/*" element={<Academica />} />
           <Route path="/estudos/*" element={<Estudos />} />
+          <Route path="/saude/*" element={<Saude />} />
           {AREAS.filter((a) => !a.pronta).map((a) => (
             <Route key={a.id} path={a.rota} element={<AreaEmBreve area={a} />} />
           ))}

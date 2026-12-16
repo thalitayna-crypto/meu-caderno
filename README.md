@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Estudos.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica e Estudos. As áreas Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Saúde.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos e Saúde. A área Relatórios chega na próxima etapa.
 
 ---
 
@@ -170,6 +170,20 @@ Os estudos livres, separados da Faculdade e da Vida acadêmica. O robô fica no 
 O formato do arquivo de sincronização sobe para a versão 7. Um aparelho com o app antigo recusa o arquivo novo até atualizar.
 
 No celular, a barra de baixo mostra as 4 primeiras áreas; as outras ficam em "Mais".
+
+## Saúde
+
+Médicos de confiança, consultas e exames, rotinas e o histórico, com o robô no papel de cuidador: calmo e objetivo. No topo aparece o plano (com a logo do Hapvida quando o nome do plano tem "Hapvida").
+
+- **Painel**: o robô fala do que importa (consulta de hoje com hora, médico e unidade; preparo de exame amanhã; rotina atrasada; consulta passada sem resposta). Cartões "Hoje" e "Próxima", médicos de confiança e rotinas que pedem atenção.
+- **Meus médicos**: nome, especialidade, unidade, endereço (abre no mapa), telefone, WhatsApp, plano ou particular, "de confiança" e referências (quem indicou). A média de estrelas e o número de consultas vêm das consultas avaliadas. Busca e filtros por especialidade, unidade, confiança e melhor avaliados.
+- **Consultas e exames**: mini calendário do mês e a lista. Tudo o que está agendado aparece também no Calendário e na tela Hoje. Consultas que já passaram aparecem em "Como foi?" até serem marcadas.
+- **Na consulta**: cada consulta tem um checklist (começa com o padrão do plano, e dá para acrescentar perguntas antes). O botão "Estou na consulta" abre uma tela cheia e calma para marcar os itens e anotar. Ao finalizar: estrelas de 1 a 5 e notas finais, que vão para o histórico.
+- **Rotinas**: frequência, última vez, próxima data e situação (em dia, próximo, atrasado). "Já realizei" atualiza a data; um exame de rotina finalizado também atualiza.
+- **Histórico**: linha do tempo das consultas e exames realizados, com estrelas, notas e checklist, e filtros por médico, especialidade, tipo e ano.
+- **Meu plano**: nome, carteirinha (escondida por padrão), unidades, observações e o checklist padrão.
+
+O formato do arquivo de sincronização sobe para a versão 8. Um aparelho com o app antigo recusa o arquivo novo até atualizar.
 
 ## Como o código está organizado
 

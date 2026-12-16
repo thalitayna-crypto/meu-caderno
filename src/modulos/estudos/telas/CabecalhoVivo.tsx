@@ -46,7 +46,7 @@ export function CabecalhoVivo({ dados }: { dados: DadosEstudos }) {
     proximoTopico: projetoAtivo && { projeto: projetoAtivo.titulo, topico: proximoTopico(projetoAtivo)!.texto },
   });
   const fala = mostrarReacao && reacao ? reacao : lista[indice % lista.length];
-  const proxima = () => { setMostrarReacao(false); setIndice((i) => i + 1); setToque((t) => t + 1); };
+  const proxima = () => { if (mostrarReacao) setMostrarReacao(false); else setIndice((i) => i + 1); setToque((t) => t + 1); };
 
   const alternarItem = (f: Foco, id: string) =>
     void repositorioEstudos(db).atualizar(f.id, { checklist: f.checklist.map((t) => (t.id === id ? { ...t, feito: !t.feito } : t)) });

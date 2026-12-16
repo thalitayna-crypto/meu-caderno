@@ -8,9 +8,9 @@ import { VERSAO_ESQUEMA } from '../../../src/nucleo/banco/tipos';
 import { areaPorId } from '../../../src/visual/areas';
 import { bancoPronto } from '../../ajudantes';
 
-test('os Estudos sincronizam e o arquivo sobe para a versão 7', () => {
+test('os Estudos sincronizam', () => {
   expect(TABELAS_SINCRONIZAVEIS).toContain('estudos');
-  expect(VERSAO_ESQUEMA).toBe(7);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(7);
   expect(areaPorId('estudos').pronta).toBe(true);
 });
 

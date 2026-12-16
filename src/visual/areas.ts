@@ -24,7 +24,7 @@ export const AREAS: readonly Area[] = [
   { id: 'trabalho', nome: 'Trabalho', rota: '/trabalho', cor: '#A87A12', tom: '#FFF3CC', pronta: true },
   { id: 'academica', nome: 'Vida acadêmica', rota: '/academica', cor: '#7D6BB0', tom: '#E7E3F3', pronta: true },
   { id: 'estudos', nome: 'Estudos', rota: '/estudos', cor: '#4E8A76', tom: '#DDEFE8', pronta: true },
-  { id: 'saude', nome: 'Saúde', rota: '/saude', cor: '#C06640', tom: '#F8E2D7', pronta: false },
+  { id: 'saude', nome: 'Saúde', rota: '/saude', cor: '#2A9D8F', tom: '#DDF1EE', pronta: true },
   { id: 'relatorios', nome: 'Relatórios', rota: '/relatorios', cor: '#8C7B74', tom: '#ECE6E3', pronta: false },
 ];
 
