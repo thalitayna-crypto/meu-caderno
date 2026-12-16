@@ -34,23 +34,25 @@ export async function lancarCusto(db: Banco, p: Producao, custoId: string, conta
   await trocarCusto(db, p, custoId, (c) => ({ ...c, movimentacaoId: mov.id }));
 }
 
-/** Marca como pago e, se houver lançamento nas Finanças, efetiva ele. */
+/** Marca como pago; antes, efetiva o lançamento vinculado nas Finanças (se houver). */
 export async function registrarPagamento(db: Banco, p: Producao, custoId: string, hoje: DiaISO): Promise<void> {
   const custo = p.custos.find((c) => c.id === custoId);
   if (!custo) return;
+  if (custo.movimentacaoId) {
+    const movs = repositoriosFinancas(db).movimentacoes;
+    const mov = await movs.obter(custo.movimentacaoId);
+    if (mov) await movs.atualizar(mov.id, { situacao: 'efetivada', data: mov.data > hoje ? hoje : mov.data });
+  }
   await trocarCusto(db, p, custoId, (c) => ({ ...c, situacao: 'pago' }));
-  if (!custo.movimentacaoId) return;
-  const movs = repositoriosFinancas(db).movimentacoes;
-  const mov = await movs.obter(custo.movimentacaoId);
-  if (mov) await movs.atualizar(mov.id, { situacao: 'efetivada', data: mov.data > hoje ? hoje : mov.data });
 }
 
-/** Volta para pendente; o lançamento vinculado volta a ser previsto. */
+/** Volta para pendente; antes, o lançamento vinculado volta a ser previsto. */
 export async function desfazerPagamento(db: Banco, p: Producao, custoId: string): Promise<void> {
   const custo = p.custos.find((c) => c.id === custoId);
   if (!custo) return;
+  if (custo.movimentacaoId) {
+    const movs = repositoriosFinancas(db).movimentacoes;
+    if (await movs.obter(custo.movimentacaoId)) await movs.atualizar(custo.movimentacaoId, { situacao: 'prevista' });
+  }
   await trocarCusto(db, p, custoId, (c) => ({ ...c, situacao: 'pendente' }));
-  if (!custo.movimentacaoId) return;
-  const movs = repositoriosFinancas(db).movimentacoes;
-  if (await movs.obter(custo.movimentacaoId)) await movs.atualizar(custo.movimentacaoId, { situacao: 'prevista' });
 }
