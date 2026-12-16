@@ -8,7 +8,7 @@ import { bancoPronto } from '../../ajudantes';
 
 test('disciplinas e avaliações sincronizam; o arquivo sobe para a versão 4', () => {
   expect(TABELAS_SINCRONIZAVEIS).toEqual(expect.arrayContaining(['disciplinas', 'avaliacoes']));
-  expect(VERSAO_ESQUEMA).toBe(4);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(4);
   expect(areaPorId('faculdade').pronta).toBe(true);
 });
 

@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Faculdade.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário e Faculdade. As áreas Trabalho, Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Trabalho.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade e Trabalho. As áreas Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -124,6 +124,19 @@ Abas: **Resumo · Horário · Disciplinas · Tarefas · Provas · Ideias**.
 - **AVA:** disciplinas híbridas têm 2 questionários de 1 ponto que somam direto na média; as online (DOL) têm 4 questionários e a AV2. A página da disciplina mostra cada um com o botão para definir o prazo, e os prazos entram no Calendário e na tela Hoje.
 - **Média:** ponderada pelos pesos, só com as notas lançadas, de 0 a 10 (um 18 de 20 conta como 9), mais os pontos extras, até 10.
 - **Semestre:** com as datas do semestre, disciplinas sem período próprio usam essas datas para as aulas no Calendário.
+
+## Trabalho
+
+Na primeira vez, a área pergunta como é o trabalho: escola (opcional), setor (Educação Infantil ou Ensino Fundamental), cargo (auxiliar de apoio ou de sala), turno, horário e dias. O cargo escolhe as abas; dá para mudar em **Editar perfil de trabalho** sem perder nada.
+
+- **Início**: o dia (trabalho ou folga), avisos (lembrete para os pais hoje, demanda atrasada, prazo de relatório, evento da escola chegando), lembretes para os pais (apoio), demandas e próximos eventos. O botão **Final do expediente** junta o que comunicar, o que vence e o registro do dia.
+- **Calendário**: o mês só com o que é do trabalho (azul: evento da escola; mostarda: demanda; lilás: lembrete para os pais). **Salvar e adicionar outro** serve para passar o calendário mensal da escola de uma vez. Tudo isso também aparece no Calendário geral.
+- **Demandas**: com prazo, prioridade, situação e marca de relatório; filtros Abertas, Esta semana, Atrasadas, Relatórios e Feitas.
+- **Apoio**: **Pais** (lembretes a comunicar, já comunicados e os contatos dos responsáveis) e **Criança** (perfil, estratégias que funcionam e ideias de atividades). Use só o primeiro nome ou um apelido.
+- **Sala**: **Projetos** com etapas e barra de progresso, **Brincadeiras e atividades** (ou **Atividades e dinâmicas** no Fundamental) e **Materiais** para separar ou repor.
+- **Diário** (registro do dia com marcas Positivo, Atenção e Comunicar aos pais), **Anotações** (reuniões e formações, recados, observações) e **Contatos** (ligar e WhatsApp).
+
+O Trabalho mudou o formato dos dados para a versão 5: atualize o app em todos os aparelhos antes de sincronizar.
 
 ## Como o código está organizado
 
