@@ -153,3 +153,16 @@ test('sala: projeto com etapas e materiais para repor', async () => {
   await user.click(await screen.findByRole('button', { name: 'Separei Cola branca' }));
   expect(await screen.findByRole('button', { name: 'Desmarcar Cola branca' })).toHaveAttribute('aria-pressed', 'true');
 }, 15000);
+
+test('a logo da escola aparece no cabeçalho só quando a escola é o CESF', async () => {
+  const db = await comPerfil();
+  const user = await abrir(db);
+  expect(screen.queryByRole('img', { name: 'Logo do Centro Educacional São Francisco' })).not.toBeInTheDocument();
+  await user.click(await screen.findByRole('button', { name: 'Editar perfil de trabalho' }));
+  const folha = await screen.findByRole('dialog', { name: 'Perfil de trabalho' });
+  const escola = within(folha).getByLabelText('Escola (opcional)');
+  await user.clear(escola);
+  await user.type(escola, 'CESF');
+  await salvarFolha(user, folha);
+  expect(await screen.findByRole('img', { name: 'Logo do Centro Educacional São Francisco' })).toBeInTheDocument();
+});

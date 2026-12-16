@@ -16,7 +16,12 @@ import { AbaPais } from './AbaPais';
 import { AbaProjetos } from './AbaProjetos';
 import { FormPerfil } from './FormPerfil';
 import { type DadosTrabalho, useDadosTrabalho } from './usoTrabalho';
+import logoEscola from './logo-escola.webp';
 import './trabalho.css';
+
+const NOME_DA_ESCOLA = 'Centro Educacional São Francisco';
+/** A logo aparece quando a escola do perfil é o CESF. */
+const temLogo = (p: PerfilTrabalho) => /cesf|s[aã]o francisco/i.test(p.escola ?? '');
 
 /** Área Trabalho: perfil na primeira vez; depois, abas que mudam com o cargo (apoio ou sala). */
 export function Trabalho() {
@@ -78,12 +83,13 @@ function CascoTrabalho({ perfil }: { perfil: PerfilTrabalho }) {
   const [editando, setEditando] = useState(false);
   return (
     <div className="pagina trabalho">
-      <header className="pagina-cabecalho trab-cabecalho">
-        <h1 className="titulo titulo-pagina titulo-solto">Trabalho</h1>
-        <p className="trab-perfil-linha">
-          {linhaDoPerfil(perfil)}
+      <header className={`trab-faixa-escola${temLogo(perfil) ? ' trab-faixa-com-logo' : ''}`}>
+        <div className="trab-faixa-texto">
+          <h1 className="titulo titulo-pagina titulo-solto">Trabalho</h1>
+          <p className="trab-perfil-linha">{linhaDoPerfil(perfil)}</p>
           <button type="button" className="trab-link" onClick={() => setEditando(true)}>Editar perfil de trabalho</button>
-        </p>
+        </div>
+        {temLogo(perfil) && <img className="trab-logo" src={logoEscola} alt={`Logo do ${NOME_DA_ESCOLA}`} width={500} height={265} />}
       </header>
       <nav aria-label="Seções do Trabalho" className="trab-abas">
         {secoesDoCargo(perfil.cargo, perfil.setor).map((s) => (

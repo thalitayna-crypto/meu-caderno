@@ -14,8 +14,36 @@
 .trab-botao-pequeno { align-self: flex-start; padding: 8px 14px; font-size: 14px; }
 
 /* Cabeçalho com o perfil */
-.trab-cabecalho { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.trab-perfil-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14.5px; font-weight: 600; color: var(--chocolate-2); }
+/* Faixa da escola: degradê nas cores da logo (sol, laranja, um toque de verde), suave para combinar com o caderno. */
+.trab-faixa-escola {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 16px var(--margem) 18px; padding: 22px 26px; border-radius: 28px;
+  background:
+    radial-gradient(circle at 88% 30%, rgba(255, 255, 255, .75), transparent 42%),
+    radial-gradient(circle at 8% 120%, rgba(146, 196, 92, .30), transparent 45%),
+    linear-gradient(115deg, #FFF8D2 0%, #FFEE9E 42%, #FFD99A 78%, #FFC98A 100%);
+  box-shadow: inset 0 0 0 1px rgba(168, 122, 18, .18), 0 10px 28px -18px rgba(168, 122, 18, .55);
+}
+.trab-faixa-escola::after {
+  content: ''; position: absolute; right: -60px; bottom: -90px; width: 240px; height: 240px; border-radius: 50%;
+  background: rgba(255, 255, 255, .28); pointer-events: none;
+}
+.trab-faixa-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.trab-faixa-texto .titulo-pagina { margin: 0; }
+.trab-perfil-linha { font-size: 14.5px; font-weight: 700; color: #5C430A; }
+.trab-faixa-escola .trab-link { color: #8A1C2B; }
+.trab-logo {
+  position: relative; z-index: 1; flex: none; width: auto; height: 104px; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(92, 67, 10, .18));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trab-logo { animation: trab-logo-entra 600ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes trab-logo-entra { from { opacity: 0; transform: translateY(6px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .trab-faixa-escola.trab-faixa-com-logo { flex-direction: column-reverse; align-items: flex-start; gap: 10px; padding: 18px 20px; }
+  .trab-logo { height: 76px; }
+}
 
 /* Abas */
 .trab-abas { display: flex; gap: 8px; padding: 4px var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
