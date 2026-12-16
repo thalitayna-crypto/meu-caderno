@@ -6,9 +6,9 @@ import { repositorioItens } from '../../../src/modulos/trabalho/repositorios';
 import { areaPorId } from '../../../src/visual/areas';
 import { bancoPronto } from '../../ajudantes';
 
-test('o Trabalho sincroniza e o arquivo sobe para a versão 5', () => {
+test('o Trabalho sincroniza', () => {
   expect(TABELAS_SINCRONIZAVEIS).toEqual(expect.arrayContaining(['trabalhoFichas', 'trabalhoItens']));
-  expect(VERSAO_ESQUEMA).toBe(5);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(5);
   expect(areaPorId('trabalho').pronta).toBe(true);
 });
 

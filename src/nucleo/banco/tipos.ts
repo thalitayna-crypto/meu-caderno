@@ -29,8 +29,8 @@ export interface Instantaneo {
 
 /**
  * 3: Calendário (compromissos). 4: Faculdade (disciplinas, avaliações, semestre, ideias).
- * 5: Trabalho (perfil, criança e itens).
- * (O banco local tem a própria numeração do Dexie: hoje, versão 6.)
+ * 5: Trabalho (perfil, criança e itens). 6: Vida acadêmica (produções, ideias, metas e fontes).
+ * (O banco local tem a própria numeração do Dexie: hoje, versão 7.)
  * Um app mais antigo pede para atualizar em vez de sincronizar pela metade.
  */
-export const VERSAO_ESQUEMA = 5;
+export const VERSAO_ESQUEMA = 6;

@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Trabalho.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade e Trabalho. As áreas Vida acadêmica, Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
+> **Etapa atual: Vida acadêmica.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho e Vida acadêmica. As áreas Estudos, Saúde e Relatórios chegam nas próximas etapas, nessa ordem.
 
 ---
 
@@ -137,6 +137,23 @@ Na primeira vez, a área pergunta como é o trabalho: escola (opcional), setor (
 - **Diário** (registro do dia com marcas Positivo, Atenção e Comunicar aos pais), **Anotações** (reuniões e formações, recados, observações) e **Contatos** (ligar e WhatsApp).
 
 O Trabalho mudou o formato dos dados para a versão 5: atualize o app em todos os aparelhos antes de sincronizar.
+
+## Vida acadêmica
+
+Cada **produção** (resumo simples ou expandido, artigo de anais ou de periódico, capítulo, e-book, pôster, relato) guarda:
+
+- evento ou periódico, onde vai sair, modalidade, ano e link do edital;
+- autoria: sozinha ou em coautoria, com a ordem dos autores, o correspondente e quem ainda não confirmou;
+- prazos (inscrição, resumo, trabalho completo, versão final, apresentação, data do evento, publicação), que vão para o Calendário geral;
+- a etapa: Ideia → Em escrita → Revisando → Submetido → Em avaliação → Aceito → Publicado (ou Rejeitado, Desisti);
+- valores (inscrição, passagem, hospedagem…). **Lançar nas Finanças** cria a despesa na categoria Educação, prevista para o vencimento; **Registrar pagamento** efetiva o lançamento;
+- link da publicação ou certificado, parecer dos avaliadores, anotações e uma referência simples para copiar.
+
+Abas: **Resumo** (prazos dos próximos 14 dias, andamento, valores, o ano e metas que contam sozinhas), **Produções** (filtros por etapa, tipo, ano e prazo aberto; duplicar para outro formato no mesmo evento), **Calendário** (só o que é acadêmico), **Portfólio** (aceitos e publicados por ano, com as referências), **Ideias de pesquisa** (viram produção com um toque) e **Onde achar eventos**.
+
+Não há busca automática de eventos: o app não tem servidor próprio e não existe um catálogo público gratuito de eventos de Pedagogia. Em vez disso, **Onde achar eventos** tem buscas prontas que abrem o Google já filtrado (sempre atualizadas), fontes recomendadas e os sites que você salvar.
+
+A Vida acadêmica mudou o formato dos dados para a versão 6: atualize o app em todos os aparelhos antes de sincronizar.
 
 ## Como o código está organizado
 
