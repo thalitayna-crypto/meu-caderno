@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { useApp, useEstadoSync, usePreferencias } from '../estado';
 import { AREAS, type Area } from '../visual/areas';
 import { Droide } from '../visual/componentes/Droide';
+import { COPIA_DE_TESTE, ENDERECO_DO_APP } from '../servicos';
 import { textoDoEstado } from './textoDoEstado';
 
 /** Áreas que ainda não existem: um texto recolhido, nunca um link para um beco sem saída. */
@@ -26,6 +27,14 @@ function EmBreve({ areas }: { areas: Area[] }) {
 function RodapeSync() {
   const { motor } = useApp();
   const estado = useEstadoSync();
+  if (!motor && COPIA_DE_TESTE) {
+    return (
+      <p className="rodape-sync rodape-teste" role="status">
+        <span className="sinal sinal-desconectado" aria-hidden="true" />
+        Cópia de teste, sem Dropbox · <a href={ENDERECO_DO_APP}>abrir o app de verdade</a>
+      </p>
+    );
+  }
   // Sem Dropbox configurado não há o que conectar: o rodapé não convida a nada.
   if (!motor) return null;
   const texto = textoDoEstado(estado);

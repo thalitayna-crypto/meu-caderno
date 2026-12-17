@@ -8,7 +8,7 @@ import {
   type ModoImportacao,
 } from '../nucleo/sincronizacao/instantaneo';
 import type { Instantaneo } from '../nucleo/banco/tipos';
-import { APP_KEY } from '../servicos';
+import { APP_KEY, COPIA_DE_TESTE, ENDERECO_DO_APP } from '../servicos';
 import { AREAS, type AreaId } from '../visual/areas';
 import { Botao } from '../visual/componentes/Botao';
 
@@ -80,7 +80,11 @@ function SecaoSincronizacao() {
   if (!motor) {
     return (
       <Secao titulo="Sincronização">
-        <p className="nota">O Dropbox não está ligado nesta versão do app. Seus dados ficam salvos neste aparelho; para levá-los a outro, use o backup abaixo.</p>
+        {COPIA_DE_TESTE ? (
+          <p className="aviso">Esta é a cópia de teste que o Claude abre no computador para conferir as mudanças. Ela não tem Dropbox e os dados daqui ficam separados dos seus. O seu app de verdade, sincronizado, está em <a href={ENDERECO_DO_APP}>{ENDERECO_DO_APP.replace('https://', '')}</a>.</p>
+        ) : (
+          <p className="nota">O Dropbox não está ligado nesta versão do app. Seus dados ficam salvos neste aparelho; para levá-los a outro, use o backup abaixo.</p>
+        )}
       </Secao>
     );
   }

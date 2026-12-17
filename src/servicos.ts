@@ -13,4 +13,9 @@ const portaReal: PortaDropbox = {
   revogar: (token) => revogar(token),
 };
 
+/** O app de verdade, publicado. */
+export const ENDERECO_DO_APP = 'https://thalitayna-crypto.github.io/meu-caderno/';
+/** Cópia de teste rodando no computador (npm run dev): sem Dropbox e com dados separados do app de verdade. */
+export const COPIA_DE_TESTE = import.meta.env.DEV && import.meta.env.MODE !== 'test';
+
 export const motor = APP_KEY ? criarMotor(banco, portaReal, APP_KEY) : null;
