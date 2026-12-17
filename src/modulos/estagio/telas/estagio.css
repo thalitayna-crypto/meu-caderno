@@ -373,3 +373,17 @@ a.etg-resumo-cartao:hover, button.etg-resumo-cartao:hover { box-shadow: inset 0 
 @keyframes etg-surgir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .etg-etapa-corpo { animation: none; } }
 @media (max-width: 560px) { .etg-etapa-corpo { margin-left: 0; } .etg-portal-dados dl div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Topo do chamado: título, progresso e campos com ritmo de 8px */
+.etg-portal-topo { gap: 0; padding: 20px 22px; }
+.etg-portal-progresso { display: flex; flex-direction: column; gap: 6px; }
+.etg-portal-progresso .etg-h2 { margin-bottom: 6px; }
+.etg-portal-progresso .etg-barra { margin: 0; }
+.etg-portal-progresso .etg-sub { margin: 2px 0 0; }
+.etg-portal-campos { margin-top: 20px; padding-top: 20px; border-top: 1px solid #E3EEF0; gap: 16px; align-items: end; }
+.etg-portal-campos .campo { display: flex; flex-direction: column; gap: 8px; }
+.etg-portal-campos label { font-weight: 700; font-size: 14px; color: #134A53; }
+.etg-portal-campos input { box-sizing: border-box; width: 100%; height: 48px; border: 1.5px solid var(--borda); border-radius: 14px; padding: 0 14px; background: var(--branco); font: inherit; color: var(--chocolate); }
+.etg-portal-campos input:focus-visible { outline: 2.5px solid #2A9D8F; outline-offset: 1px; }
+.etg-portal-datas { margin-top: 16px; }
+.etg-portal-topo > .nota { margin: 10px 0 0; }

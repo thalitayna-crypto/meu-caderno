@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
 import type { DiaISO } from '../../../nucleo/datas';
 import { Droide } from '../../../visual/componentes/Droide';
+import { useApp } from '../../../estado';
 import { ESTAGIOS } from '../modelo';
+import { prepararEstagio } from '../repositorios';
 import { AbaAgenda } from './AbaAgenda';
 import { AbaDiario } from './AbaDiario';
 import { AbaDocumentos } from './AbaDocumentos';
@@ -35,6 +37,14 @@ export function Estagio() {
   const [reacao, setReacao] = useState<Reacao | null>(null);
   const reagir = useCallback((r: Omit<Reacao, 'chave'>) => setReacao({ ...r, chave: Date.now() }), []);
   const acoes = useMemo(() => ({ abrirDia: setDiaAberto, reagir, reacao }), [reagir, reacao]);
+  const { db } = useApp();
+  const estagio = dados?.cfg?.estagio;
+  useEffect(() => {
+    if (!estagio) return;
+    void prepararEstagio(db, estagio).then((volta) => {
+      if (volta.length) reagir({ texto: `${volta.join(', ')} ${volta.length === 1 ? 'voltou' : 'voltaram'} para a Documentação. ✓`, humor: 'feliz' });
+    });
+  }, [db, estagio, reagir]);
   if (!dados) return null;
   if (!dados.cfg) return <Boasvindas />;
   return (

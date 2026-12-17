@@ -18,17 +18,33 @@ export type DadosConfig = Omit<ConfigEstagio, 'tipo' | 'disciplinaId'>;
 let contador = 0;
 const novoId = () => `c${Date.now().toString(36)}${(contador++).toString(36)}`;
 
-/** Os documentos padrão e o relatório do estágio, se ainda não existem. */
-async function prepararEstagio(db: Banco, e: QualEstagio): Promise<void> {
+/**
+ * Os documentos padrão e o relatório do estágio, se ainda não existem.
+ * Um documento padrão que sumiu (apagado sem querer) volta, no lugar dele na lista.
+ */
+export function prepararEstagio(db: Banco, e: QualEstagio): Promise<string[]> {
+  // Duas chamadas ao mesmo tempo (abrir a tela duas vezes) esperam a mesma: nada duplica.
+  const chave = `${db.name}:${e}`;
+  const andamento = emPreparo.get(chave);
+  if (andamento) return andamento;
+  const p = preparar(db, e).finally(() => emPreparo.delete(chave));
+  emPreparo.set(chave, p);
+  return p;
+}
+const emPreparo = new Map<string, Promise<string[]>>();
+
+async function preparar(db: Banco, e: QualEstagio): Promise<string[]> {
   const repo = repositorioEstagio(db);
-  const itens = await repo.listar();
-  if (!itens.some((i) => i.tipo === 'documento' && i.estagio === e)) {
-    let ordem = 0;
-    for (const d of DOCUMENTOS_PADRAO) {
-      await repo.criar({ tipo: 'documento', estagio: e, nome: d.nome, status: 'pendente', ordem: ordem++, checklist: d.checklist.map((texto) => ({ id: novoId(), texto, feito: false })) });
-    }
+  const docs = (await repo.listar()).filter((i): i is Documento & ItemEstagio => i.tipo === 'documento' && i.estagio === e);
+  const devolvidos: string[] = [];
+  for (const [ordem, d] of DOCUMENTOS_PADRAO.entries()) {
+    const base = d.nome.split(' (')[0];
+    if (docs.some((x) => x.nome === d.nome || x.nome.startsWith(base))) continue;
+    await repo.criar({ tipo: 'documento', estagio: e, nome: d.nome, status: 'pendente', ordem, checklist: d.checklist.map((texto) => ({ id: novoId(), texto, feito: false })) });
+    devolvidos.push(d.nome);
   }
   if (!(await repo.obter(idRelatorio(e)))) await repo.criar({ tipo: 'relatorio', estagio: e, secoes: {}, formatacao: [] }, idRelatorio(e));
+  return docs.length ? devolvidos : [];
 }
 
 /**

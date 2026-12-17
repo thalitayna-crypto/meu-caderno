@@ -25,7 +25,6 @@ export function FolhaDocumento({ doc, estagio, ordem, onFechar, onConcluido }: {
   const [link, setLink] = useState(doc?.link ?? '');
   const [prazo, setPrazo] = useState(doc?.prazo ?? '');
   const [erro, setErro] = useState<string | null>(null);
-  const [confirmando, setConfirmando] = useState(false);
   const completo = checklist.every((c) => c.feito);
   const feitos = checklist.filter((c) => c.feito).length;
 
@@ -52,10 +51,6 @@ export function FolhaDocumento({ doc, estagio, ordem, onFechar, onConcluido }: {
     if (!novo.trim()) return;
     setChecklist((l) => [...l, novoItemDeChecklist(novo.trim())]);
     setNovo('');
-  };
-  const excluir = async () => {
-    if (doc) await repositorioEstagio(db).excluir(doc.id);
-    onFechar();
   };
 
   return (
@@ -131,18 +126,10 @@ export function FolhaDocumento({ doc, estagio, ordem, onFechar, onConcluido }: {
         {doc && <p className="nota">Última atualização: {formatarDiaLongo(hojeISO(new Date(doc.atualizadoEm)))}.</p>}
         {erro && <p className="aviso" role="alert">{erro}</p>}
 
-        {confirmando ? (
-          <div className="confirmacao" role="alert">
-            <p>Excluir “{doc?.nome}”?</p>
-            <div className="acoes"><Botao variante="perigo" onClick={() => void excluir()}>Excluir</Botao><Botao variante="secundario" onClick={() => setConfirmando(false)}>Cancelar</Botao></div>
-          </div>
-        ) : (
-          <div className="folha-acoes">
-            {doc && <Botao variante="secundario" onClick={() => setConfirmando(true)}>Excluir</Botao>}
-            {status !== 'concluido' && <Botao variante="secundario" disabled={!completo || !checklist.length} onClick={() => void gravar('concluido')}>Marcar como concluído</Botao>}
-            <Botao type="submit">Salvar</Botao>
-          </div>
-        )}
+        <div className="folha-acoes">
+          {status !== 'concluido' && <Botao variante="secundario" disabled={!completo || !checklist.length} onClick={() => void gravar('concluido')}>Marcar como concluído</Botao>}
+          <Botao type="submit">Salvar</Botao>
+        </div>
       </form>
     </Folha>
   );

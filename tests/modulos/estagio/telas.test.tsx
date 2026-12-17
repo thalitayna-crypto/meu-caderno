@@ -128,3 +128,20 @@ test('chamado do portal: marcar a etapa avança para a próxima, e o relatório 
   expect(anexos[2]).toContain('TCE (devidamente assinado e carimbado)');
   expect(anexos[7]).toContain('Projeto de intervenção');
 }, 20000);
+
+test('um documento padrão apagado volta ao abrir o Estágio, e a ficha não tem botão de excluir', async () => {
+  const db = await configurado();
+  const repo = repositorioEstagio(db);
+  const aval = (await repo.listar()).find((i) => i.tipo === 'documento' && i.nome === 'Avaliação de Desempenho')!;
+  const ordem = (aval as Documento).ordem;
+  await repo.excluir(aval.id);
+  const user = await abrir(db, '#/estagio/documentos');
+  await waitFor(async () => {
+    const docs = (await repo.listar()).filter((i) => i.tipo === 'documento') as Documento[];
+    expect(docs).toHaveLength(9);
+    expect(docs.find((d) => d.nome === 'Avaliação de Desempenho')?.ordem).toBe(ordem);
+  });
+  await user.click(await screen.findByText('Avaliação de Desempenho'));
+  const folha = await screen.findByRole('dialog');
+  expect(within(folha).queryByRole('button', { name: 'Excluir' })).not.toBeInTheDocument();
+}, 20000);
