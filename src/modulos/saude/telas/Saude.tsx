@@ -66,7 +66,7 @@ function CascoSaude({ dados }: { dados: DadosSaude }) {
   const hapvida = /hapvida/i.test(dados.plano.nome);
   return (
     <div className="pagina saude">
-      <header className="sau-faixa">
+      <header className={`sau-faixa${hapvida ? ' sau-faixa-hapvida' : ''}`}>
         <div className="sau-faixa-texto">
           <h1 className="titulo titulo-pagina titulo-solto">Saúde</h1>
           <p className="sau-faixa-sub">{dados.plano.nome}</p>
