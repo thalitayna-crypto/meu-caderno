@@ -89,7 +89,7 @@ test('diário de campo: anotar, enviar para o relatório e puxar na hora de escr
 
   await user.click(screen.getByRole('link', { name: 'Relatório final' }));
   await user.click(await screen.findByRole('button', { name: /Seção 2 – Relatório sobre a Gestão Escolar/ }));
-  expect(screen.getByText(/papel do pedagogo gestor/)).toBeInTheDocument();
+  expect(screen.getByText(/bases legais da gestão escolar/)).toBeInTheDocument();
   await user.click(screen.getByText('Puxar do diário de campo (1)'));
   await user.click(screen.getByRole('button', { name: 'Inserir no texto' }));
   expect((screen.getByLabelText(/Texto da seção/) as HTMLTextAreaElement).value).toContain('conselho escolar');
@@ -99,4 +99,32 @@ test('diário de campo: anotar, enviar para o relatório e puxar na hora de escr
     expect(rel.secoes.s2).toMatchObject({ concluida: true, texto: expect.stringContaining('conselho escolar') });
   });
   expect((await repositorioEstagio(db).obter('config')) as ConfigEstagio).toBeTruthy();
+}, 20000);
+
+test('anotações gerais ficam fora do diário de campo', async () => {
+  const db = await configurado();
+  const user = await abrir(db, '#/estagio/anotacoes');
+  await user.type(screen.getByLabelText('Anotação'), 'A professora pediu o relatório com 3 planos de aula.');
+  await user.click(screen.getByRole('button', { name: 'Orientação da professora' }));
+  await user.click(screen.getByRole('button', { name: 'Guardar anotação' }));
+  expect(await screen.findByText('A professora pediu o relatório com 3 planos de aula.')).toBeInTheDocument();
+  await user.click(screen.getByRole('link', { name: 'Diário de campo' }));
+  expect(await screen.findByText(/Registre o que aconteceu hoje/)).toBeInTheDocument();
+  expect(screen.queryByText('A professora pediu o relatório com 3 planos de aula.')).not.toBeInTheDocument();
+}, 20000);
+
+test('chamado do portal: marcar a etapa avança para a próxima, e o relatório mostra a ordem dos anexos', async () => {
+  const db = await configurado();
+  const user = await abrir(db, '#/estagio/portal');
+  expect(screen.getByText('Abrir o chamado e gerar o TCE', { selector: 'strong' })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /Receber o TCE por e-mail/ }));
+  await user.click(screen.getByRole('checkbox', { name: 'TCE recebido por e-mail (com o link)' }));
+  await user.click(screen.getByRole('checkbox', { name: 'Anotar a data limite de envio' }));
+  expect(await screen.findByText(/Receber o TCE por e-mail: feito!/)).toBeInTheDocument();
+
+  await user.click(screen.getByRole('link', { name: 'Relatório final' }));
+  const anexos = within(await screen.findByRole('region', { name: /Ordem dos anexos/ })).getAllByRole('listitem').slice(0, 8).map((li) => li.textContent);
+  expect(anexos[0]).toContain('Ficha de frequência individual');
+  expect(anexos[2]).toContain('TCE (devidamente assinado e carimbado)');
+  expect(anexos[7]).toContain('Projeto de intervenção');
 }, 20000);

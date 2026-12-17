@@ -4,7 +4,7 @@ import type { RegistroBase } from '../../../nucleo/banco/tipos';
 import { formatarDiaLongo, hojeISO } from '../../../nucleo/datas';
 import { Botao } from '../../../visual/componentes/Botao';
 import { Folha } from '../../../visual/componentes/Folha';
-import { type Documento, type ItemChecklist, ORDEM_STATUS, type QualEstagio, STATUS, type StatusDocumento } from '../modelo';
+import { type Documento, type ItemChecklist, ORDEM_STATUS, modeloDoDocumento, type QualEstagio, STATUS, type StatusDocumento } from '../modelo';
 import { reacaoAoStatus } from '../regras';
 import { novoItemDeChecklist, repositorioEstagio } from '../repositorios';
 import { useAcoesEstagio } from './contexto';
@@ -16,6 +16,7 @@ export function FolhaDocumento({ doc, estagio, ordem, onFechar, onConcluido }: {
   const { db } = useApp();
   const { reagir } = useAcoesEstagio();
   const b = useId();
+  const modelo = doc ? modeloDoDocumento(doc.nome) : undefined;
   const [nome, setNome] = useState(doc?.nome ?? '');
   const [status, setStatus] = useState<StatusDocumento>(doc?.status ?? 'pendente');
   const [checklist, setChecklist] = useState<ItemChecklist[]>(doc?.checklist ?? []);
@@ -64,6 +65,20 @@ export function FolhaDocumento({ doc, estagio, ordem, onFechar, onConcluido }: {
           <div className="campo">
             <label htmlFor={`${b}-n`}>Nome do documento</label>
             <input id={`${b}-n`} type="text" maxLength={120} autoComplete="off" autoFocus value={nome} onChange={(e) => setNome(e.target.value)} />
+          </div>
+        )}
+        {modelo && (
+          <div className="etg-guia-doc" aria-label="Pelo guia">
+            <div className="etg-guia-selos">
+              <span className="etg-selo">{modelo.aMao ? '✍️ Feito à mão' : '⌨️ Pode ser digitado'}</span>
+              <span className="etg-selo">Carimbo: {modelo.carimbo}</span>
+            </div>
+            {modelo.dicas.length > 0 && (
+              <details>
+                <summary>Como preencher (pelo guia)</summary>
+                <ul className="etg-dicas">{modelo.dicas.map((d) => <li key={d}>{d}</li>)}</ul>
+              </details>
+            )}
           </div>
         )}
         <fieldset className="campo">

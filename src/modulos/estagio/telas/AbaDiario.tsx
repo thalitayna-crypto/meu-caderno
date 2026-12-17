@@ -3,7 +3,7 @@ import { useApp } from '../../../estado';
 import type { RegistroBase } from '../../../nucleo/banco/tipos';
 import { formatarDiaLongo, hojeISO } from '../../../nucleo/datas';
 import { Botao } from '../../../visual/componentes/Botao';
-import { type Anotacao, TAGS } from '../modelo';
+import { type Anotacao, TAGS, TAGS_GERAIS } from '../modelo';
 import { repositorioEstagio } from '../repositorios';
 import { useAcoesEstagio } from './contexto';
 import { Vazio } from './pecas';
@@ -11,9 +11,12 @@ import type { DadosDoEstagio } from './usoEstagio';
 
 const sem = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
 
-/** Diário de campo: anotar rápido o que aconteceu, com tags, e separar o que vai para o relatório. */
-export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
+/** Diário de campo (o dia a dia no estágio) ou Anotações (orientações, lembretes, dúvidas): anotar rápido, com tags, e separar o que vai para o relatório. */
+export function AbaDiario({ dados, geral = false }: { dados: DadosDoEstagio; geral?: boolean }) {
   const cfg = dados.cfg!;
+  const TAGS_DA_ABA = geral ? TAGS_GERAIS : TAGS;
+  const notas = dados.notas.filter((n) => !!n.geral === geral);
+  const nome = geral ? 'anotações' : 'diário';
   const { db } = useApp();
   const { reagir } = useAcoesEstagio();
   const [editando, setEditando] = useState<(Anotacao & RegistroBase) | null>(null);
@@ -30,10 +33,10 @@ export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
   const salvar = async (e: FormEvent) => {
     e.preventDefault();
     if (!texto.trim()) { campo.current?.focus(); return; }
-    const d = { tipo: 'nota' as const, estagio: cfg.estagio, dia, texto: texto.trim(), tags, usarNoRelatorio: usar };
+    const d = { tipo: 'nota' as const, estagio: cfg.estagio, dia, texto: texto.trim(), tags, usarNoRelatorio: usar, ...(geral ? { geral: true } : {}) };
     const repo = repositorioEstagio(db);
     if (editando) await repo.atualizar(editando.id, d); else await repo.criar(d);
-    reagir(usar ? { texto: 'Guardado e separado para o relatório. Na hora de escrever, está tudo lá.', humor: 'orgulhoso' } : { texto: 'Guardado no diário de campo. ✍️', humor: 'feliz' });
+    reagir(usar ? { texto: 'Guardado e separado para o relatório. Na hora de escrever, está tudo lá.', humor: 'orgulhoso' } : { texto: geral ? 'Anotado. ✍️ Fica tudo aqui, fácil de achar.' : 'Guardado no diário de campo. ✍️', humor: 'feliz' });
     limpar();
   };
   const editar = (n: Anotacao & RegistroBase) => {
@@ -46,7 +49,7 @@ export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
     if (!n.usarNoRelatorio) reagir({ texto: 'Enviado para o relatório. Você encontra na hora de escrever cada seção.', humor: 'feliz' });
   };
   const termo = sem(busca.trim());
-  const lista = dados.notas.filter((n) => (filtro === 'todas' || (filtro === 'relatorio' ? n.usarNoRelatorio : n.tags.includes(filtro)))
+  const lista = notas.filter((n) => (filtro === 'todas' || (filtro === 'relatorio' ? n.usarNoRelatorio : n.tags.includes(filtro)))
     && (!termo || sem(`${n.texto} ${n.tags.join(' ')}`).includes(termo)));
 
   return (
@@ -56,10 +59,10 @@ export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
           <label htmlFor="etg-n-dia" className="etg-rotulo">{editando ? 'Editando anotação de' : 'Anotação de'}</label>
           <input id="etg-n-dia" type="date" value={dia} onChange={(e) => setDia(e.target.value || hojeISO())} />
         </div>
-        <label htmlFor="etg-n-texto" className="etg-oculto">O que aconteceu?</label>
-        <textarea id="etg-n-texto" ref={campo} rows={5} maxLength={5000} placeholder="O que aconteceu hoje? Uma conversa, uma situação, algo que você aprendeu…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+        <label htmlFor="etg-n-texto" className="etg-oculto">{geral ? 'Anotação' : 'O que aconteceu?'}</label>
+        <textarea id="etg-n-texto" ref={campo} rows={5} maxLength={5000} placeholder={geral ? 'Uma orientação da professora, um lembrete, uma dúvida, um contato…' : 'O que aconteceu hoje? Uma conversa, uma situação, algo que você aprendeu…'} value={texto} onChange={(e) => setTexto(e.target.value)} />
         <div className="etg-tags" role="group" aria-label="Tags">
-          {TAGS.map((t) => (
+          {TAGS_DA_ABA.map((t) => (
             <button key={t} type="button" className="etg-tag" aria-pressed={tags.includes(t)} onClick={() => setTags((l) => (l.includes(t) ? l.filter((x) => x !== t) : [...l, t]))}>{t}</button>
           ))}
         </div>
@@ -73,11 +76,11 @@ export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
       </form>
 
       <div className="etg-filtros">
-        <input type="search" className="etg-busca" aria-label="Buscar no diário" placeholder="Buscar por palavra…" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <input type="search" className="etg-busca" aria-label={`Buscar nas ${nome === 'diário' ? 'anotações do diário' : 'anotações'}`} placeholder="Buscar por palavra…" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <select aria-label="Filtrar anotações" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
           <option value="todas">Todas</option>
           <option value="relatorio">Para o relatório</option>
-          {TAGS.map((t) => <option key={t} value={t}>{t}</option>)}
+          {TAGS_DA_ABA.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
       </div>
 
@@ -112,7 +115,7 @@ export function AbaDiario({ dados }: { dados: DadosDoEstagio }) {
           ))}
         </ul>
       ) : (
-        <Vazio texto={dados.notas.length ? 'Nenhuma anotação com esse filtro.' : 'Registre o que aconteceu hoje. Depois fica muito mais fácil escrever o relatório.'} />
+        <Vazio texto={notas.length ? 'Nenhuma anotação com esse filtro.' : geral ? 'Guarde aqui o que não é do dia a dia na escola: orientações da professora, lembretes, dúvidas para levar, contatos.' : 'Registre o que aconteceu hoje. Depois fica muito mais fácil escrever o relatório.'} />
       )}
     </>
   );

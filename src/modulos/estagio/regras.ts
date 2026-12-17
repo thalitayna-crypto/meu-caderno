@@ -1,6 +1,6 @@
 import type { Humor } from '../../visual/componentes/Droide';
 import { type DiaISO, diasEntre, formatarDiaCurto, formatarDiaLongo, somarDias } from '../../nucleo/datas';
-import { type Anotacao, type ConfigEstagio, type DiaDeEstagio, type Documento, ESTAGIOS, type Relatorio, STATUS, type StatusDocumento, secoesDoRelatorio } from './modelo';
+import { type Anotacao, type ConfigEstagio, type DiaDeEstagio, type Documento, ESTAGIOS, ETAPAS_PORTAL, type Portal, type Relatorio, STATUS, type StatusDocumento, etapaAtual, secoesDoRelatorio } from './modelo';
 
 export interface Fala { texto: string; humor: Humor }
 
@@ -73,6 +73,51 @@ export function diasDeEstagio(cfg: ConfigEstagio, de: DiaISO, ate: DiaISO, fim?:
   return lista;
 }
 
+/** Soma dias úteis (segunda a sexta; feriados não entram na conta, confira no calendário). */
+export function somarDiasUteis(dia: DiaISO, n: number): DiaISO {
+  let d = dia;
+  for (let i = 0; i < n;) {
+    d = somarDias(d, 1);
+    const s = diaDaSemana(d);
+    if (s !== 0 && s !== 6) i++;
+  }
+  return d;
+}
+
+/** Datas do chamado pelo guia: início mínimo (15 dias úteis depois de gerar) e quando o TCE deve chegar (7 a 10 dias úteis). */
+export function datasDoChamado(geradoEm: DiaISO): { inicioMinimo: DiaISO; chegadaDe: DiaISO; chegadaAte: DiaISO } {
+  return { inicioMinimo: somarDiasUteis(geradoEm, 15), chegadaDe: somarDiasUteis(geradoEm, 7), chegadaAte: somarDiasUteis(geradoEm, 10) };
+}
+
+/** O que o robô fala sobre o chamado do portal. */
+export function falasDoPortal(portal: Portal | undefined, cfg: ConfigEstagio, hoje: DiaISO, completou: boolean): Fala[] {
+  const feitos = portal?.feitos ?? [];
+  const etapa = etapaAtual(feitos);
+  const falas: Fala[] = [];
+  if (!etapa) return [{ texto: 'Chamado do portal concluído: relatório, avaliação e frequência enviados. 🎓', humor: 'orgulhoso' }];
+  const faltam = etapa.passos.filter((p) => !feitos.includes(p.id));
+  if (etapa.id === 'gerar' && !feitos.length) falas.push({ texto: 'Primeiro passo: abrir o chamado no Portal do Aluno e gerar o TCE. De preferência pelo computador.', humor: 'focado' });
+  if (portal?.geradoEm) {
+    const d = datasDoChamado(portal.geradoEm);
+    if (cfg.inicio && cfg.inicio < d.inicioMinimo) falas.push({ texto: `Atenção: o início do estágio (${formatarDiaCurto(cfg.inicio)}) está a menos de 15 dias úteis da geração do TCE. Pelo guia, o mínimo seria ${formatarDiaCurto(d.inicioMinimo)}.`, humor: 'preocupado' });
+    if (etapa.id === 'receber') falas.push(hoje > d.chegadaAte
+      ? { texto: `O TCE já devia ter chegado (até ${formatarDiaCurto(d.chegadaAte)}). Vale olhar o spam e o chamado no portal.`, humor: 'preocupado' }
+      : { texto: `O TCE deve chegar por e-mail entre ${formatarDiaCurto(d.chegadaDe)} e ${formatarDiaCurto(d.chegadaAte)}.`, humor: 'tranquilo' });
+  }
+  if (etapa.id === 'assinar') falas.push({ texto: `TCE em assinaturas: falta${faltam.length === 1 ? '' : 'm'} ${faltam.length} ${faltam.length === 1 ? 'passo' : 'passos'} (${faltam[0].texto.toLocaleLowerCase('pt-BR')}…).`, humor: 'focado' });
+  if (portal?.prazoEnvioTce && ['receber', 'assinar', 'enviar-tce'].includes(etapa.id)) {
+    const n = diasEntre(hoje, portal.prazoEnvioTce);
+    falas.push(n < 0
+      ? { texto: `O prazo para enviar o TCE no portal passou (${formatarDiaCurto(portal.prazoEnvioTce)}). Fale com a professora.`, humor: 'preocupado' }
+      : { texto: `Envie o TCE assinado no portal até ${formatarDiaCurto(portal.prazoEnvioTce)} (${quando(portal.prazoEnvioTce, hoje)}).`, humor: n <= 3 ? 'preocupado' : 'focado' });
+  }
+  if (etapa.id === 'liberar') falas.push({ texto: 'TCE enviado! Agora é aguardar o portal liberar o link do relatório.', humor: 'tranquilo' });
+  if (etapa.id === 'enviar-final' && feitos.includes('l2')) falas.push({ texto: `Portal liberado: falta enviar ${faltam.map((p) => p.texto.toLocaleLowerCase('pt-BR')).filter((t) => t !== 'enviado no portal').join(', ') || 'a confirmação'}.`, humor: completou ? 'focado' : 'tranquilo' });
+  return falas;
+}
+
+export const NOMES_DAS_ETAPAS = ETAPAS_PORTAL.map((e) => e.titulo);
+
 export function checklistCompleto(d: Pick<Documento, 'checklist'>): boolean {
   return d.checklist.every((c) => c.feito);
 }
@@ -107,7 +152,7 @@ function quando(dia: DiaISO, hoje: DiaISO): string {
 
 /** O que o robô fala no painel do estágio, do mais urgente para o menos. */
 export function falasEstagio(p: {
-  hoje: DiaISO; cfg: ConfigEstagio; docs: Documento[]; dias: DiaDeEstagio[]; notas: Anotacao[]; relatorio?: Relatorio;
+  hoje: DiaISO; cfg: ConfigEstagio; docs: Documento[]; dias: DiaDeEstagio[]; notas: Anotacao[]; relatorio?: Relatorio; portal?: Portal;
   /** Aulas da Faculdade hoje (nomes). */
   aulasHoje?: string[];
 }): Fala[] {
@@ -129,6 +174,8 @@ export function falasEstagio(p: {
       : { texto: 'Hoje é dia de estágio. Já registrou as atividades?', humor: 'focado' });
     if (p.aulasHoje?.length) falas.push({ texto: `Atenção: você tem aula (${p.aulasHoje.join(', ')}) e estágio no mesmo dia.`, humor: 'surpreso' });
   }
+
+  falas.push(...falasDoPortal(p.portal, cfg, hoje, completou));
 
   const atrasados = ativos.filter((d) => d.prazo && d.prazo < hoje);
   if (atrasados.length) falas.push({ texto: `${atrasados[0].nome} passou do prazo (${formatarDiaCurto(atrasados[0].prazo!)}).`, humor: 'preocupado' });

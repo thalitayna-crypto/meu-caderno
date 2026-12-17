@@ -2,7 +2,7 @@ import type { Banco } from '../../nucleo/banco/banco';
 import { type Repositorio, criarRepositorio } from '../../nucleo/banco/repositorio';
 import type { DadosDisciplina } from '../faculdade/modelo';
 import { repositoriosFaculdade } from '../faculdade/repositorios';
-import { type ConfigEstagio, type DadosEstagio, DOCUMENTOS_PADRAO, ESTAGIOS, ID_CONFIG, type ItemEstagio, type QualEstagio, idRelatorio } from './modelo';
+import { type ConfigEstagio, type DadosEstagio, type Documento, DOCUMENTOS_PADRAO, ESTAGIOS, ID_CONFIG, type ItemEstagio, type Portal, type QualEstagio, idPortal, idRelatorio } from './modelo';
 
 export interface RepositorioEstagio extends Omit<Repositorio<ItemEstagio>, 'criar' | 'atualizar'> {
   criar(dados: DadosEstagio, id?: string): Promise<ItemEstagio>;
@@ -71,3 +71,37 @@ export async function salvarConfig(db: Banco, dados: DadosConfig): Promise<void>
 }
 
 export const novoItemDeChecklist = (texto: string) => ({ id: novoId(), texto, feito: false });
+
+/** Passos do chamado que também marcam o checklist do TCE na Documentação. */
+const NO_TCE: Record<string, string> = {
+  g3: 'Gerado no portal', a2: 'Assinado pela Unidade Concedente', a3: 'Assinado por mim', a4: 'Assinado pela IES',
+  e1: 'Escaneado em PDF (menos de 5 MB)', e2: 'Enviado no portal',
+};
+const CARIMBOS = ['a5', 'a6', 'a7'];
+
+/** Salva o chamado do portal (cria na primeira vez). */
+export async function salvarPortal(db: Banco, e: QualEstagio, m: Partial<Omit<Portal, 'tipo' | 'estagio'>>): Promise<Portal> {
+  const repo = repositorioEstagio(db);
+  const atual = (await repo.obter(idPortal(e))) as Portal | undefined;
+  if (atual) return (await repo.atualizar(idPortal(e), m)) as Portal;
+  return (await repo.criar({ tipo: 'portal', estagio: e, feitos: [], ...m }, idPortal(e))) as Portal;
+}
+
+/** Marca ou desmarca um passo do chamado e acompanha o checklist do TCE. */
+export async function marcarPasso(db: Banco, e: QualEstagio, passo: string, feito: boolean): Promise<string[]> {
+  const repo = repositorioEstagio(db);
+  const antes = ((await repo.obter(idPortal(e))) as Portal | undefined)?.feitos ?? [];
+  const feitos = feito ? [...new Set([...antes, passo])] : antes.filter((p) => p !== passo);
+  await salvarPortal(db, e, { feitos });
+  const item = NO_TCE[passo] ?? (CARIMBOS.includes(passo) ? 'Três carimbos' : undefined);
+  if (item) {
+    const tce = (await repo.listar()).find((i): i is Documento & RegistroBaseDoc => i.tipo === 'documento' && i.estagio === e && /TCE/.test(i.nome));
+    if (tce) {
+      const marcado = item === 'Três carimbos' ? CARIMBOS.every((c) => feitos.includes(c)) : feito;
+      const checklist = tce.checklist.map((c) => (c.texto === item ? { ...c, feito: marcado } : c));
+      await repo.atualizar(tce.id, { checklist, status: tce.status === 'pendente' && checklist.some((c) => c.feito) ? 'andamento' : tce.status });
+    }
+  }
+  return feitos;
+}
+type RegistroBaseDoc = import('../../nucleo/banco/tipos').RegistroBase;

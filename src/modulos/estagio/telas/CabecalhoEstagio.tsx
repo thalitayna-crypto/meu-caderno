@@ -26,13 +26,14 @@ export function CabecalhoEstagio({ dados }: { dados: DadosDoEstagio }) {
     return () => clearTimeout(t);
   }, [reacao]);
 
-  const lista = falasEstagio({ hoje, cfg, docs: dados.docs, dias: dados.dias, notas: dados.notas, relatorio: dados.relatorio, aulasHoje: dados.aulasDo(hoje) });
+  const lista = falasEstagio({ hoje, cfg, docs: dados.docs, dias: dados.dias, notas: dados.notas, relatorio: dados.relatorio, portal: dados.portal, aulasHoje: dados.aulasDo(hoje) });
   const fala = mostrarReacao && reacao ? reacao : lista[indice % lista.length];
   const docs = progressoDocumentos(dados.docs);
   const feitas = horasCumpridas(dados.dias, cfg);
   const fim = fimPrevisto(cfg, dados.dias, hoje);
   const prazoRel = prazoDoRelatorio(cfg, fim);
   const prazos = dados.docs.filter((d) => d.prazo && d.status !== 'concluido' && d.status !== 'nao-se-aplica').map((d) => ({ nome: d.nome, dia: d.prazo! }));
+  if (dados.portal?.prazoEnvioTce && !dados.portal.feitos.includes('e2')) prazos.push({ nome: 'Enviar o TCE no portal', dia: dados.portal.prazoEnvioTce });
   if (prazoRel && !dados.relatorio?.entregue) prazos.push({ nome: 'Entrega do relatório', dia: prazoRel });
   const proximo = prazos.sort((a, b) => a.dia.localeCompare(b.dia))[0];
   const diaDeEstagio = ehDiaDeEstagio(cfg, hoje);
@@ -59,6 +60,7 @@ export function CabecalhoEstagio({ dados }: { dados: DadosDoEstagio }) {
             <div id="etg-atalhos" className="etg-atalhos">
               <button type="button" className="etg-mini etg-mini-forte" onClick={() => { setAberto(false); abrirDia(hoje); }}>Registrar o dia</button>
               <button type="button" className="etg-mini" onClick={() => navegar('/estagio/diario')}>Anotar no diário</button>
+              <button type="button" className="etg-mini" onClick={() => navegar('/estagio/portal')}>Chamado do portal</button>
               <button type="button" className="etg-mini" onClick={() => navegar('/estagio/documentos?filtro=assinatura')}>Assinaturas pendentes</button>
               <button type="button" className="etg-mini" onClick={() => navegar('/estagio/relatorio')}>Escrever o relatório</button>
             </div>

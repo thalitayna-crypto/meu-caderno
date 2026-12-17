@@ -2,7 +2,7 @@ import type { FonteDeAgenda, ItemDeAgenda } from '../../nucleo/agenda';
 import { hojeISO } from '../../nucleo/datas';
 import { momento } from '../calendario/regras';
 import type { RegistroBase } from '../../nucleo/banco/tipos';
-import { type ConfigEstagio, type DiaDeEstagio, type Documento, ESTAGIOS, ID_CONFIG, type Relatorio } from './modelo';
+import { type ConfigEstagio, type DiaDeEstagio, type Documento, ESTAGIOS, ID_CONFIG, type Portal, type Relatorio } from './modelo';
 import { diasDeEstagio, fimPrevisto, prazoDoRelatorio } from './regras';
 import { repositorioEstagio } from './repositorios';
 
@@ -45,6 +45,10 @@ export const fonteEstagio: FonteDeAgenda = {
     const prazo = prazoDoRelatorio(cfg, termino);
     if (prazo && !rel?.entregue && prazo >= inicio && prazo <= fim) {
       itens.push({ chave: `estagio:relatorio:${cfg.estagio}`, modulo: 'estagio', titulo: `Entrega do relatório do ${ESTAGIOS[cfg.estagio].nome}`, inicio: prazo, diaInteiro: true, origem: { tabela: 'estagio', id: `relatorio-${cfg.estagio}` }, rota: '/estagio/relatorio' });
+    }
+    const portal = todos.find((i) => i.tipo === 'portal' && i.estagio === cfg.estagio) as Portal | undefined;
+    if (portal?.prazoEnvioTce && !portal.feitos.includes('e2') && portal.prazoEnvioTce >= inicio && portal.prazoEnvioTce <= fim) {
+      itens.push({ chave: `estagio:tce:${cfg.estagio}`, modulo: 'estagio', titulo: 'Enviar o TCE assinado no portal', inicio: portal.prazoEnvioTce, diaInteiro: true, origem: { tabela: 'estagio', id: `portal-${cfg.estagio}` }, rota: '/estagio/portal' });
     }
     return itens.sort((a, b) => a.inicio.localeCompare(b.inicio));
   },

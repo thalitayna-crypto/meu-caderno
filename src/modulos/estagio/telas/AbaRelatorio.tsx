@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useApp } from '../../../estado';
 import { formatarDiaCurto, hojeISO } from '../../../nucleo/datas';
-import { type EstadoSecao, FORMATACAO, type Relatorio, type SecaoRelatorio, idRelatorio, secoesDoRelatorio } from '../modelo';
+import { ANEXOS, DICAS_ESCRITA, type EstadoSecao, FORMATACAO, MONTAGEM, type Relatorio, type SecaoRelatorio, idRelatorio, secoesDoRelatorio } from '../modelo';
 import { fimPrevisto, paginas, prazoDoRelatorio, progressoRelatorio, diaNaFrase } from '../regras';
 import { repositorioEstagio } from '../repositorios';
 import { useAcoesEstagio } from './contexto';
@@ -83,6 +84,39 @@ export function AbaRelatorio({ dados }: { dados: DadosDoEstagio }) {
           ))}
         </ul>
         <p className="nota">Confira sempre com o guia e com a orientadora: se algo for diferente, anote em “Informações importantes” da seção.</p>
+      </section>
+
+      <section className="etg-cartao" aria-labelledby="etg-escrita">
+        <h2 id="etg-escrita" className="titulo titulo-secao">Dicas de escrita</h2>
+        <ul className="etg-dicas">{DICAS_ESCRITA.map((d) => <li key={d}>{d}</li>)}</ul>
+      </section>
+
+      <section className="etg-cartao etg-impresso" aria-labelledby="etg-anexos">
+        <h2 id="etg-anexos" className="titulo titulo-secao">Ordem dos anexos no impresso <span className="etg-chip-n">{ANEXOS.filter((a) => rel.formatacao.includes(`anexo:${a}`)).length}/{ANEXOS.length}</span></h2>
+        <p className="etg-sub">Depois das Seções 1 a 6, nesta ordem. Marque cada um quando estiver no lugar.</p>
+        <ol className="etg-anexos">
+          {ANEXOS.map((a, i) => {
+            const k = `anexo:${a}`;
+            return (
+              <li key={a} className={rel.formatacao.includes(k) ? 'etg-check-feito' : ''}>
+                <span className="etg-anexo-n" aria-hidden="true">{i + 1}</span>
+                <label><input type="checkbox" checked={rel.formatacao.includes(k)} onChange={() => marcarFormatacao(k)} /><span>{a}</span></label>
+              </li>
+            );
+          })}
+        </ol>
+        <h3 className="etg-rotulo">Montagem do relatório</h3>
+        <ul className="etg-checklist">
+          {MONTAGEM.map((m) => {
+            const k = `montagem:${m}`;
+            return (
+              <li key={m} className={rel.formatacao.includes(k) ? 'etg-check-feito' : ''}>
+                <label><input type="checkbox" checked={rel.formatacao.includes(k)} onChange={() => marcarFormatacao(k)} /><span>{m}</span></label>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="nota">No portal vão o relatório em PDF, a Avaliação de Desempenho e a Ficha de Frequência. Acompanhe em <Link to="/estagio/portal">Chamado do portal</Link>. Na entrega, todos assinam as atas.</p>
       </section>
     </>
   );

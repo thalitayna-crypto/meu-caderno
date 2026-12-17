@@ -7,6 +7,7 @@ import { AbaAgenda } from './AbaAgenda';
 import { AbaDiario } from './AbaDiario';
 import { AbaDocumentos } from './AbaDocumentos';
 import { AbaInformacoes } from './AbaInformacoes';
+import { AbaPortal } from './AbaPortal';
 import { AbaRelatorio } from './AbaRelatorio';
 import { ContextoEstagio, type Reacao, useAcoesEstagio } from './contexto';
 import { FolhaDia } from './FolhaDia';
@@ -18,9 +19,11 @@ import './estagio.css';
 
 const SECOES = [
   { rota: '', nome: 'Painel' },
+  { rota: 'portal', nome: 'Chamado do portal' },
   { rota: 'documentos', nome: 'Documentação' },
   { rota: 'agenda', nome: 'Agenda' },
   { rota: 'diario', nome: 'Diário de campo' },
+  { rota: 'anotacoes', nome: 'Anotações' },
   { rota: 'relatorio', nome: 'Relatório final' },
   { rota: 'informacoes', nome: 'Informações' },
 ];
@@ -39,9 +42,11 @@ export function Estagio() {
       <Routes>
         <Route element={<CascoEstagio dados={dados} />}>
           <Route index element={<Painel dados={dados} />} />
+          <Route path="portal" element={<AbaPortal dados={dados} />} />
           <Route path="documentos" element={<AbaDocumentos dados={dados} />} />
           <Route path="agenda" element={<AbaAgenda dados={dados} />} />
-          <Route path="diario" element={<AbaDiario dados={dados} />} />
+          <Route path="diario" element={<AbaDiario key="diario" dados={dados} />} />
+          <Route path="anotacoes" element={<AbaDiario key="anotacoes" dados={dados} geral />} />
           <Route path="relatorio" element={<AbaRelatorio dados={dados} />} />
           <Route path="informacoes" element={<AbaInformacoes dados={dados} />} />
         </Route>

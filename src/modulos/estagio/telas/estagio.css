@@ -324,3 +324,52 @@ a.etg-resumo-cartao:hover, button.etg-resumo-cartao:hover { box-shadow: inset 0 
 @keyframes etg-sobe { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes etg-brilho { 0% { box-shadow: inset 6px 0 0 var(--est-cor), 0 0 0 0 rgba(46, 148, 102, .5); } 100% { box-shadow: inset 6px 0 0 var(--est-cor), 0 0 0 18px rgba(46, 148, 102, 0); } }
 @keyframes etg-confete { 0% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(220deg); } }
+
+/* Guia nos documentos */
+.etg-guia-doc { background: #EEF6F7; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.etg-guia-selos { display: flex; flex-wrap: wrap; gap: 6px; }
+.etg-selo { font-size: .8rem; font-weight: 700; color: #134A53; background: #fff; border: 1px solid #CFE3E6; border-radius: 999px; padding: 3px 10px; }
+.etg-guia-doc summary { cursor: pointer; font-weight: 700; color: #1D6672; }
+.etg-dicas { margin: 6px 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px; color: #4B5E63; font-size: .92rem; line-height: 1.45; }
+.etg-dicas li::marker { color: #2A9D8F; }
+
+/* Ordem dos anexos */
+.etg-anexos { list-style: none; margin: 8px 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: none; }
+.etg-anexos li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #F4F9FA; }
+.etg-anexos li label { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; }
+.etg-anexo-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #1D6672; color: #fff; font-weight: 800; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.etg-anexos li.etg-check-feito .etg-anexo-n { background: #2A9D8F; }
+.etg-anexos li.etg-check-feito span:last-child { color: #5F7377; text-decoration: line-through; }
+.etg-impresso h3 { margin: 4px 0 8px; }
+
+/* Chamado do portal */
+.etg-portal-topo { display: flex; flex-direction: column; gap: 14px; }
+.etg-portal-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.etg-portal-campos .campo { margin: 0; }
+.etg-portal-datas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.etg-portal-datas li { background: #EEF6F7; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.etg-portal-datas li span { font-size: .8rem; color: #134A53; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.etg-portal-datas li.etg-atrasado { background: #FDECEC; }
+.etg-portal-datas li.etg-atrasado span, .etg-portal-datas li.etg-atrasado strong { color: #A02424; }
+.etg-etapas { list-style: none; margin: 16px 0; padding: 0 0 0 4px; display: flex; flex-direction: column; gap: 0; position: relative; }
+.etg-etapa { position: relative; padding-left: 0; }
+.etg-etapa:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: -4px; width: 2px; background: #CFE3E6; }
+.etg-etapa[data-estado="feita"]:not(:last-child)::before { background: #2A9D8F; }
+.etg-etapa-cabeca { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 4px; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; border-radius: 14px; min-height: 52px; }
+.etg-etapa-cabeca:hover { background: #F4F9FA; }
+.etg-etapa-cabeca:focus-visible { outline: 3px solid #2A9D8F; outline-offset: 2px; }
+.etg-etapa-n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #fff; border: 2px solid #CFE3E6; color: #6B7F84; position: relative; z-index: 1; }
+.etg-etapa[data-estado="atual"] .etg-etapa-n { background: #1D6672; border-color: #1D6672; color: #fff; box-shadow: 0 0 0 5px #DCEEF0; }
+.etg-etapa[data-estado="feita"] .etg-etapa-n { background: #2A9D8F; border-color: #2A9D8F; color: #fff; }
+.etg-etapa-texto { display: flex; flex-direction: column; gap: 1px; }
+.etg-etapa-texto small { color: #5F7377; font-size: .85rem; }
+.etg-etapa[data-estado="atual"] .etg-etapa-texto small { color: #1D6672; font-weight: 700; }
+.etg-etapa-corpo { position: relative; z-index: 1; margin: 2px 0 12px 52px; background: #fff; border: 1px solid #DCEEF0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; animation: etg-surgir .2s ease-out; }
+.etg-portal-dados { background: #F4F9FA; border-radius: 12px; padding: 10px 12px; }
+.etg-portal-dados dl { margin: 6px 0 0; display: grid; gap: 6px; }
+.etg-portal-dados dl div { display: grid; grid-template-columns: minmax(120px, 40%) 1fr; gap: 8px; }
+.etg-portal-dados dt { color: #134A53; font-weight: 700; font-size: .88rem; }
+.etg-portal-dados dd { margin: 0; overflow-wrap: anywhere; }
+@keyframes etg-surgir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .etg-etapa-corpo { animation: none; } }
+@media (max-width: 560px) { .etg-etapa-corpo { margin-left: 0; } .etg-portal-dados dl div { grid-template-columns: 1fr; gap: 0; } }
