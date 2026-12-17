@@ -68,7 +68,7 @@ function SecaoVoce() {
             </label>
           ))}
         </div>
-        <p className="nota">Em breve: {AREAS.filter((a) => !a.pronta).map((a) => a.nome).join(', ')}.</p>
+        {AREAS.some((a) => !a.pronta) && <p className="nota">Em breve: {AREAS.filter((a) => !a.pronta).map((a) => a.nome).join(', ')}.</p>}
       </fieldset>
     </Secao>
   );

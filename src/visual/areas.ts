@@ -2,7 +2,7 @@
  * As áreas do app, na ordem do menu, com a cor de cada uma (paleta Puff, spec 2026-12-15 seção 4.4).
  * Faculdade, Trabalho, Estudos e Saúde foram escurecidas em relação ao spec para dar 3:1 sobre o fundo gelo.
  */
-export type AreaId = 'hoje' | 'financas' | 'calendario' | 'faculdade' | 'trabalho' | 'academica' | 'estudos' | 'saude' | 'relatorios';
+export type AreaId = 'hoje' | 'financas' | 'calendario' | 'faculdade' | 'trabalho' | 'academica' | 'estudos' | 'saude' | 'estagio';
 
 export interface Area {
   id: AreaId;
@@ -25,7 +25,7 @@ export const AREAS: readonly Area[] = [
   { id: 'academica', nome: 'Vida acadêmica', rota: '/academica', cor: '#7D6BB0', tom: '#E7E3F3', pronta: true },
   { id: 'estudos', nome: 'Estudos', rota: '/estudos', cor: '#4E8A76', tom: '#DDEFE8', pronta: true },
   { id: 'saude', nome: 'Saúde', rota: '/saude', cor: '#2A9D8F', tom: '#DDF1EE', pronta: true },
-  { id: 'relatorios', nome: 'Relatórios', rota: '/relatorios', cor: '#8C7B74', tom: '#ECE6E3', pronta: false },
+  { id: 'estagio', nome: 'Estágio', rota: '/estagio', cor: '#1D6672', tom: '#DCEEF0', pronta: true },
 ];
 
 export function areaPorId(id: AreaId): Area {

@@ -8,7 +8,7 @@ import { bancoPronto } from '../../ajudantes';
 
 test('a Saúde sincroniza e o arquivo sobe para a versão 8', () => {
   expect(TABELAS_SINCRONIZAVEIS).toContain('saude');
-  expect(VERSAO_ESQUEMA).toBe(8);
+  expect(VERSAO_ESQUEMA).toBeGreaterThanOrEqual(8);
   expect(areaPorId('saude').pronta).toBe(true);
 });
 

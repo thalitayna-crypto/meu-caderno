@@ -35,6 +35,6 @@ test('contarPorDia usa o dia de São Paulo', () => {
 });
 
 test('as nove áreas na ordem do menu', () => {
-  expect(AREAS.map((a) => a.nome)).toEqual(['Hoje', 'Finanças', 'Calendário', 'Faculdade', 'Trabalho', 'Vida acadêmica', 'Estudos', 'Saúde', 'Relatórios']);
+  expect(AREAS.map((a) => a.nome)).toEqual(['Hoje', 'Finanças', 'Calendário', 'Faculdade', 'Trabalho', 'Vida acadêmica', 'Estudos', 'Saúde', 'Estágio']);
   expect(AREAS.find((a) => a.id === 'financas')?.cor).toBe('#3F6E9E');
 });

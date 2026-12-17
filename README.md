@@ -6,7 +6,7 @@ Organizador pessoal para finanças, faculdade, trabalho, vida acadêmica, estudo
 - **Seus dados ficam com você:** guardados no próprio aparelho e, se você quiser, sincronizados por um arquivo na **sua** conta do Dropbox.
 - **Custo zero:** não usa servidor próprio, API paga nem inteligência artificial paga. Hospedado de graça no GitHub Pages.
 
-> **Etapa atual: Saúde.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos e Saúde. A área Relatórios chega na próxima etapa.
+> **Etapa atual: Estágio.** Já funcionam a tela Hoje, as Configurações, o backup, a sincronização e as áreas Finanças, Calendário, Faculdade, Trabalho, Vida acadêmica, Estudos, Saúde e Estágio. A área Relatórios saiu do plano: no lugar dela entrou o Estágio.
 
 ---
 
@@ -184,6 +184,21 @@ Médicos de confiança, consultas e exames, rotinas e o histórico, com o robô 
 - **Meu plano**: nome, carteirinha (escondida por padrão), unidades, observações e o checklist padrão.
 
 O formato do arquivo de sincronização sobe para a versão 8. Um aparelho com o app antigo recusa o arquivo novo até atualizar.
+
+## Estágio
+
+O estágio supervisionado de Pedagogia, com o robô no papel de organizador: lembra prazos, assinaturas que faltam e documentos pendentes.
+
+- **Configuração inicial**: qual estágio (III – Gestão Escolar, 7º semestre; IV – Ambiente Não Escolar, 8º semestre), os dias da semana, a carga por dia (4 a 6 horas), o horário de chegada, a data de início, a carga total (60h) e a aula obrigatória. Com isso o app calcula a previsão de término e o prazo do relatório (20 dias corridos depois do fim).
+- **Ligação com a Faculdade**: o estágio vira uma disciplina do semestre, com o horário da aula obrigatória. Trocar de estágio conclui a disciplina antiga e começa a documentação do outro (os dados de cada estágio ficam guardados).
+- **Painel**: o robô fala do mais urgente (dia de estágio sem registro, aula e estágio no mesmo dia, assinaturas pendentes, prazos, horas que faltam). Cartões de documentação (anel), horas cumpridas, próximo prazo e hoje. No dia de estágio aparece o "Modo dia de estágio", com as ações principais.
+- **Documentação**: os 9 documentos do estágio, cada um com status colorido (pendente, em andamento, falta assinatura do aluno, da Unidade Concedente ou da IES, falta carimbo, concluído, não se aplica), checklist, observações, link do arquivo e prazo. "Concluído" só libera com o checklist completo.
+- **Agenda**: o mês só com os dias de estágio, o que foi registrado (entrada, saída, atividades, regência, observações) e o aviso quando há aula no mesmo dia. Os dias de estágio, os prazos dos documentos e a entrega do relatório aparecem no Calendário e na tela Hoje.
+- **Diário de campo**: anotações rápidas com tags, busca e a marca "Usar no relatório".
+- **Relatório final**: as partes do relatório com a orientação de cada uma (ajustável conforme o guia), o texto, as informações importantes, as anotações do diário para inserir no texto, a contagem aproximada de páginas e o checklist de formatação.
+- **Informações**: Unidade Concedente, supervisão, orientadora, seguro, representante da IES e as regras rápidas.
+
+O formato do arquivo de sincronização sobe para a versão 9. Um aparelho com o app antigo recusa o arquivo novo até atualizar.
 
 ## Como o código está organizado
 
