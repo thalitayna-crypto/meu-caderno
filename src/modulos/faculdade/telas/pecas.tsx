@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { formatarDiaCurto } from '../../../nucleo/datas';
+import { diaDaSemanaCurto, formatarDiaCurto, numeroDoDia } from '../../../nucleo/datas';
 import { type Avaliacao, type Disciplina, NOME_DA_PRIORIDADE, NOME_DO_STATUS, NOME_DO_TIPO } from '../modelo';
 import { corDaDisciplina, lembrete, pendente, statusDe } from '../regras';
 import { decimal } from './usoFaculdade';
@@ -52,15 +52,26 @@ const TOM_DO_LEMBRETE = (texto: string) => (texto.startsWith('Atrasada') ? 'verm
 /**
  * Uma prova ou tarefa numa lista: data, título, disciplina, lembrete e etiquetas.
  * Com `onAlternar`, tem o botão redondo de "entregue" à esquerda (tarefas).
+ * Com `comDia`, a data vira um bloquinho na cor da disciplina, como uma folha de calendário (provas no resumo).
  */
-export function ItemAvaliacao({ a, disciplina, hoje, onAbrir, onAlternar, mostrarNota = false }: {
-  a: Avaliacao; disciplina?: Disciplina; hoje: string; onAbrir: () => void; onAlternar?: () => void; mostrarNota?: boolean;
+export function ItemAvaliacao({ a, disciplina, hoje, onAbrir, onAlternar, mostrarNota = false, comDia = false }: {
+  a: Avaliacao; disciplina?: Disciplina; hoje: string; onAbrir: () => void; onAlternar?: () => void; mostrarNota?: boolean; comDia?: boolean;
 }) {
   const aberta = pendente(a);
   const status = statusDe(a);
   const aviso = aberta ? lembrete(a.data, hoje) : null;
   return (
-    <li className={`fac-item${aberta ? '' : ' fac-item-feito'}`}>
+    <li
+      className={`fac-item${aberta ? '' : ' fac-item-feito'}${comDia ? ' fac-item-com-dia' : ''}`}
+      style={comDia ? { ['--cor-disciplina' as string]: disciplina ? corDaDisciplina(disciplina) : 'var(--columbia)' } : undefined}
+    >
+      {comDia && (
+        <span className="fac-item-dia" aria-hidden="true">
+          <small>{diaDaSemanaCurto(a.data)}</small>
+          <b>{numeroDoDia(a.data)}</b>
+          <small>{formatarDiaCurto(a.data).split(' ').pop()}</small>
+        </span>
+      )}
       {onAlternar && (
         <button
           type="button" className="fac-check" aria-pressed={status === 'entregue'}
@@ -71,11 +82,11 @@ export function ItemAvaliacao({ a, disciplina, hoje, onAbrir, onAlternar, mostra
         </button>
       )}
       <button type="button" className="fac-item-corpo" onClick={onAbrir}>
-        <span className="fac-item-quando">{formatarDiaCurto(a.data)}{a.hora ? ` · ${a.hora}` : ''}</span>
+        <span className={`fac-item-quando${comDia ? ' visualmente-oculto' : ''}`}>{formatarDiaCurto(a.data)}{a.hora && !comDia ? ` · ${a.hora}` : ''}</span>
         <span className="fac-item-titulo">{rotulo(a)}</span>
         <span className="fac-item-linha">
           <PontoCor disciplina={disciplina} />
-          <span className="fac-item-disciplina">{disciplina?.nome ?? 'Disciplina excluída'}</span>
+          <span className="fac-item-disciplina">{disciplina?.nome ?? 'Disciplina excluída'}{comDia && a.hora ? ` · às ${a.hora}` : ''}</span>
         </span>
         <span className="fac-item-etiquetas">
           {aviso && <Etiqueta tom={TOM_DO_LEMBRETE(aviso)}>{aviso}</Etiqueta>}

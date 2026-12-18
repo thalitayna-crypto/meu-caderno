@@ -81,12 +81,14 @@
 .fac-abas { display: flex; gap: 8px; padding: 4px var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
 .fac-abas::-webkit-scrollbar { display: none; }
 .fac-aba {
-  flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
+  flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px 8px 13px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
   color: var(--chocolate); background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda);
   transition: background-color var(--transicao), color var(--transicao);
 }
 .fac-aba:hover { background: #F4E3E7; }
 .fac-aba[aria-current="page"] { background: #F4E3E7; color: #7A3446; box-shadow: inset 0 0 0 2px #AD6B7D; }
+.fac-aba svg { flex: none; color: #AD6B7D; }
+.fac-aba[aria-current="page"] svg { color: #7A3446; }
 .fac-aba:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
 
 .fac-cartao-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -98,25 +100,91 @@
 .fac-link:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; border-radius: 4px; }
 .fac-botao-pequeno { margin-top: 10px; padding: 8px 16px; font-size: 14px; }
 
-/* Topo do resumo: semestre e média geral lado a lado */
-.fac-topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
-.fac-grade-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: start; }
-@media (max-width: 899px) { .fac-topo { grid-template-columns: minmax(0, 1fr); } }
+/* Resumo em duas colunas: o dia (aula em destaque, aulas, provas, tarefas) e, ao lado, o semestre (período, médias, faltas). */
+.fac-resumo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 18px; align-items: start; }
+.fac-principal, .fac-lado { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.faculdade-cartao .titulo-secao { color: var(--cereja); font-size: 21px; }
+/* No celular, uma coluna só, com o que é do dia primeiro e os números do semestre depois. */
+@media (max-width: 999px) {
+  .fac-resumo { display: flex; flex-direction: column; align-items: stretch; }
+  .fac-principal, .fac-lado { display: contents; }
+  .fac-destaque { order: 0; }
+  .fac-aulas-hoje { order: 1; }
+  .fac-faltas { order: 2; }
+  .fac-principal > section[aria-label="Próximas provas"] { order: 3; }
+  .fac-principal > section[aria-label="Tarefas pendentes"] { order: 4; }
+  .fac-media-geral { order: 5; }
+  .fac-semestre { order: 6; }
+}
+
+/* Destaque: a aula de agora ou a próxima, em bordô, com a cor da disciplina na hora. */
+.fac-destaque {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 16px 20px 16px 16px; border-radius: var(--raio); background: var(--cereja); color: #FBE0E7;
+  box-shadow: 0 14px 30px -18px var(--cereja);
+}
+.fac-destaque-hora {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 20px;
+  background: var(--columbia); color: var(--cereja); box-shadow: inset 0 -5px 0 var(--cor-disciplina);
+  font-variant-numeric: tabular-nums;
+}
+.fac-destaque-hora b { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.fac-destaque-hora small { font-size: 12.5px; font-weight: 650; opacity: .8; }
+.fac-destaque-texto { min-width: 0; }
+.fac-destaque-rotulo { font-size: 12.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--columbia); }
+.fac-destaque-nome {
+  display: block; font-family: var(--fonte-titulo); font-size: 23px; line-height: 1.2; color: #fff; text-decoration: none; overflow-wrap: anywhere;
+}
+.fac-destaque-nome:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--columbia); }
+.fac-destaque-nome:focus-visible, .fac-destaque-entrar:focus-visible { outline: 2.5px solid var(--columbia); outline-offset: 3px; border-radius: 6px; }
+.fac-destaque-linha { margin-top: 2px; font-size: 14px; font-weight: 600; color: #F3D3DC; }
+.fac-destaque-fim { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.fac-destaque-conta {
+  padding: 5px 12px; border-radius: var(--raio-pilula); background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(244, 201, 212, .45);
+  font-size: 13.5px; font-weight: 750; color: #fff; white-space: nowrap;
+}
+.fac-destaque-entrar { font-size: 13.5px; font-weight: 750; color: var(--columbia); }
+@media (max-width: 560px) {
+  .fac-destaque { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+  .fac-destaque-hora { width: 62px; height: 62px; border-radius: 18px; }
+  .fac-destaque-nome { font-size: 20px; }
+  .fac-destaque-fim { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fac-destaque { animation: fac-destaque-entra 520ms var(--saida) both; }
+  @keyframes fac-destaque-entra { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* Semestre: o número grande do período e as pontas embaixo da barra. */
+.fac-semestre-grande { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--chocolate-2); }
+.fac-semestre-grande strong { font-family: var(--fonte-texto); font-size: 34px; font-weight: 800; line-height: 1; color: var(--cereja); font-variant-numeric: tabular-nums; }
+.fac-semestre-pontas { display: flex; justify-content: space-between; margin-top: -2px; font-size: 12.5px; font-weight: 650; color: var(--chocolate-2); }
 
 .fac-barra { height: 10px; border-radius: var(--raio-pilula); background: var(--columbia-claro); overflow: hidden; margin: 12px 0 8px; }
 .fac-barra > span { display: block; height: 100%; border-radius: inherit; min-width: 4px; }
 .fac-legenda { font-size: 14.5px; }
 .fac-legenda strong { font-variant-numeric: tabular-nums; }
-.fac-carga { margin-top: 14px; padding-top: 4px; border-top: 1.5px dotted var(--columbia); }
+.fac-carga { margin-top: 14px; padding-top: 12px; border-top: 1.5px dotted var(--columbia); }
+.fac-carga .fac-barra { margin-top: 8px; }
 
-.fac-media-corpo { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+.fac-media-corpo { display: flex; align-items: center; gap: 16px; margin: 6px 0 14px; }
+.fac-media-legenda { font-size: 14px; font-weight: 600; color: var(--chocolate-2); }
 .fac-anel { position: relative; flex: none; width: 88px; height: 88px; }
 .fac-anel-meio {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-family: var(--fonte-titulo); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--chocolate);
 }
 .fac-medias { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.fac-medias li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; font-size: 14.5px; }
+.fac-medias { gap: 12px; padding-top: 12px; border-top: 1.5px dotted var(--columbia); }
+.fac-medias li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 5px; align-items: center; font-size: 14.5px; }
+/* Trilho de 0 a 10: a média na cor da disciplina e um risquinho na média mínima. */
+.fac-medias-trilho { grid-column: 2 / 4; position: relative; height: 7px; border-radius: var(--raio-pilula); background: var(--columbia-claro); }
+.fac-medias-cheio { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--cor-disciplina); }
+.fac-medias-minima { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--chocolate); }
+@media (prefers-reduced-motion: no-preference) {
+  .fac-medias-cheio { animation: fac-enche 700ms var(--saida) both; transform-origin: left; }
+  @keyframes fac-enche { from { transform: scaleX(0); } }
+}
 .fac-medias-nome { color: var(--chocolate); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fac-medias-nome:hover { text-decoration: underline; }
 .fac-medias-valor { font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -140,16 +208,42 @@
 .fac-grade-titulo .fac-selo { margin: 0 0 0 8px; vertical-align: 2px; }
 .fac-alerta { color: var(--erro); font-weight: 700; }
 
-/* Aulas de hoje */
-.fac-aulas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.fac-aula { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 10px; border-radius: 16px; }
-.fac-aula-proxima { background: #F8EDF0; box-shadow: inset 0 0 0 1.5px #E7C9D1; }
+/* Aulas de hoje: linha do tempo, um fio pontilhado liga as bolinhas na cor de cada disciplina. */
+.fac-aulas { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; position: relative; }
+.fac-aulas::before { content: ''; position: absolute; left: 70px; top: 20px; bottom: 20px; border-left: 2px dotted var(--columbia); }
+.fac-aula { display: grid; grid-template-columns: 52px 18px minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 10px 0; position: relative; }
 .fac-aula-hora { display: flex; flex-direction: column; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--chocolate); font-size: 15px; }
 .fac-aula-hora span { font-weight: 600; font-size: 12.5px; color: var(--chocolate-2); }
-.fac-aula-texto { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
-.fac-aula-nome { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--chocolate); text-decoration: none; }
-.fac-aula-nome:hover { text-decoration: underline; }
-.fac-aula-marcas { grid-column: 2; display: flex; gap: 6px; margin-top: 4px; }
+.fac-aula-ponto {
+  width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--branco); position: relative;
+  box-shadow: inset 0 0 0 3px var(--cor-disciplina);
+}
+.fac-aula[data-momento="agora"] .fac-aula-ponto,
+.fac-aula[data-momento="proxima"] .fac-aula-ponto { background: var(--cor-disciplina); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-disciplina) 22%, transparent); }
+.fac-aula[data-momento="passou"] .fac-aula-hora, .fac-aula[data-momento="passou"] .fac-aula-nome { opacity: .6; }
+.fac-aula-texto { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 2px; }
+.fac-aula-nome { font-weight: 700; font-size: 15.5px; color: var(--chocolate); text-decoration: none; overflow-wrap: anywhere; }
+.fac-aula[data-momento="agora"] .fac-aula-nome, .fac-aula[data-momento="proxima"] .fac-aula-nome { font-weight: 800; }
+.fac-aula-nome:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fac-aula-marcas { display: flex; gap: 6px; margin-top: 6px; }
+/* A marca "agora" entre a última aula que passou e a próxima. */
+.fac-agora { grid-column: 1 / -1; display: grid; grid-template-columns: 52px 18px 1fr; gap: 12px; margin: -4px 0 8px; }
+.fac-agora span {
+  grid-column: 2 / 4; justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-left: 4px;
+  font-size: 12px; font-weight: 750; color: var(--cereja); background: var(--columbia-claro); padding: 1px 10px 1px 4px; border-radius: var(--raio-pilula);
+}
+.fac-agora span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--cereja); margin-left: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fac-agora span::before { animation: fac-pulsa 2.4s ease-in-out infinite; }
+  @keyframes fac-pulsa { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--cereja) 18%, transparent); } }
+}
+.fac-sem-aula { font-size: 14.5px; color: var(--chocolate-2); margin-top: 4px; }
+.fac-sem-aula strong { color: var(--chocolate); }
+@media (max-width: 480px) {
+  .fac-aula { grid-template-columns: 44px 18px minmax(0, 1fr); gap: 4px 10px; }
+  .fac-aulas::before { left: 61px; }
+  .fac-agora { grid-template-columns: 44px 18px 1fr; gap: 10px; }
+}
 .fac-marca {
   min-height: 34px; padding: 6px 14px; border: 0; border-radius: var(--raio-pilula); cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
   background: var(--branco); color: var(--chocolate); box-shadow: inset 0 0 0 1.5px var(--borda);
@@ -180,6 +274,17 @@
 .fac-item-feedback { font-size: 13.5px; font-style: italic; color: var(--chocolate-2); }
 .fac-item-nota { align-self: center; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fac-item-feito .fac-item-titulo { color: var(--chocolate-2); }
+/* Provas no resumo: a data como folhinha de calendário, na cor da disciplina. */
+.fac-item-com-dia { align-items: center; gap: 14px; }
+.fac-item-dia {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 64px; border-radius: 16px;
+  background: color-mix(in srgb, var(--cor-disciplina) 14%, var(--branco)); color: color-mix(in srgb, var(--cor-disciplina) 70%, #1A0610);
+  box-shadow: inset 0 4px 0 var(--cor-disciplina), inset 0 0 0 1.5px color-mix(in srgb, var(--cor-disciplina) 30%, transparent);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.fac-item-dia b { font-size: 22px; font-weight: 800; }
+.fac-item-dia small { font-size: 11.5px; font-weight: 700; }
+.fac-item-com-dia .fac-item-corpo { margin-left: 0; }
 
 /* Botão redondo de "entregue" */
 .fac-check {
@@ -196,6 +301,17 @@
   .fac-anel-valor { transition: stroke-dashoffset 600ms cubic-bezier(.2, .8, .2, 1); }
 }
 @keyframes fac-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+
+/* De olho nas faltas: uma marquinha por falta permitida. */
+.fac-faltas { background: #FFF6F2; box-shadow: inset 0 0 0 1.5px #F6D3C4, var(--sombra-cartao); }
+.fac-faltas .titulo-secao { color: #A3360A; }
+.fac-faltas ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.fac-faltas li { display: flex; flex-direction: column; gap: 6px; }
+.fac-faltas .fac-medias-nome { display: inline-flex; align-items: center; gap: 7px; }
+.fac-faltas-texto { font-size: 13px; font-weight: 650; color: #A3360A; }
+.fac-pips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fac-pips span { width: 16px; height: 8px; border-radius: var(--raio-pilula); background: var(--branco); box-shadow: inset 0 0 0 1.5px #EBB9A3; }
+.fac-pips span[data-usada] { background: var(--erro); box-shadow: none; }
 
 .fac-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--chocolate-2); font-size: 14.5px; }
 .fac-dica { margin-top: 8px; }
