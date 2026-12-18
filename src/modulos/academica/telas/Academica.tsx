@@ -1,4 +1,6 @@
+import { Award, CalendarDays, FileText, Lightbulb, Search, Sparkles, type LucideIcon } from 'lucide-react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 import { AbaCalendario } from './AbaCalendario';
 import { AbaFontes } from './AbaFontes';
 import { AbaIdeias } from './AbaIdeias';
@@ -9,13 +11,13 @@ import { PaginaProducao } from './PaginaProducao';
 import { useDadosAcademica } from './usoAcademica';
 import './academica.css';
 
-const SECOES = [
-  { rota: '', nome: 'Resumo' },
-  { rota: 'producoes', nome: 'Produções' },
-  { rota: 'calendario', nome: 'Calendário' },
-  { rota: 'portfolio', nome: 'Portfólio' },
-  { rota: 'ideias', nome: 'Ideias de pesquisa' },
-  { rota: 'eventos', nome: 'Onde achar eventos' },
+const SECOES: { rota: string; nome: string; icone: LucideIcon }[] = [
+  { rota: '', nome: 'Resumo', icone: Sparkles },
+  { rota: 'producoes', nome: 'Produções', icone: FileText },
+  { rota: 'calendario', nome: 'Calendário', icone: CalendarDays },
+  { rota: 'portfolio', nome: 'Portfólio', icone: Award },
+  { rota: 'ideias', nome: 'Ideias de pesquisa', icone: Lightbulb },
+  { rota: 'eventos', nome: 'Onde achar eventos', icone: Search },
 ];
 
 /** Vida acadêmica: congressos, submissões, prazos, valores e o que já foi publicado. */
@@ -43,11 +45,7 @@ function CascoAcademica() {
   const naProducao = pathname.startsWith('/academica/producao/');
   return (
     <div className="pagina academica">
-      <header className="aca-faixa">
-        <div>
-          <h1 className="titulo titulo-pagina titulo-solto">Vida acadêmica</h1>
-          <p className="aca-faixa-sub">Congressos, submissões, prazos e publicações</p>
-        </div>
+      <FaixaArea area="academica" titulo="Vida acadêmica" sub="Congressos, submissões, prazos e publicações">
         <svg className="aca-faixa-enfeite" viewBox="0 0 120 90" aria-hidden="true">
           <rect x="18" y="14" width="62" height="72" rx="8" fill="#fff" opacity=".9" transform="rotate(-8 49 50)" />
           <rect x="36" y="8" width="62" height="72" rx="8" fill="#fff" stroke="#7D6BB0" strokeWidth="2" />
@@ -55,11 +53,13 @@ function CascoAcademica() {
           <circle cx="88" cy="68" r="14" fill="#7D6BB0" />
           <path d="M81 68l5 5 9-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </header>
+      </FaixaArea>
       <nav aria-label="Seções da Vida acadêmica" className="aca-abas">
-        {SECOES.map((s) => (
-          <NavLink key={s.rota} to={s.rota ? `/academica/${s.rota}` : '/academica'} end={!s.rota}
-            className={naProducao && s.rota === 'producoes' ? 'aca-aba aca-aba-ativa' : 'aca-aba'}>{s.nome}</NavLink>
+        {SECOES.map(({ rota, nome, icone: Icone }) => (
+          <NavLink key={rota} to={rota ? `/academica/${rota}` : '/academica'} end={!rota}
+            className={naProducao && rota === 'producoes' ? 'aca-aba aca-aba-ativa' : 'aca-aba'}>
+            <Icone size={16} strokeWidth={1.75} aria-hidden="true" />{nome}
+          </NavLink>
         ))}
       </nav>
       <Outlet />

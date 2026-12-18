@@ -16,31 +16,105 @@
 .aca-voltar { align-self: flex-start; font-weight: 700; font-size: 14.5px; color: var(--cereja); text-decoration: none; }
 .aca-voltar:hover { text-decoration: underline; }
 
-/* Faixa do topo */
-.aca-faixa {
-  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin: 16px var(--margem) 18px; padding: 22px 26px; border-radius: 28px;
-  background:
-    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, .7), transparent 40%),
-    radial-gradient(circle at 5% 130%, rgba(63, 110, 158, .16), transparent 45%),
-    linear-gradient(115deg, #F4F1FB 0%, #E7E3F3 45%, #D9D0EE 100%);
-  box-shadow: inset 0 0 0 1px rgba(125, 107, 176, .2), 0 10px 28px -18px rgba(125, 107, 176, .6);
-}
-.aca-faixa .titulo-pagina { margin: 0; color: #4A3A7A; }
-.aca-faixa-sub { font-size: 14.5px; font-weight: 700; color: #5B4A8F; }
-.aca-faixa-enfeite { flex: none; width: 104px; height: auto; }
-@media (max-width: 480px) { .aca-faixa-enfeite { width: 72px; } .aca-faixa { padding: 18px 20px; } }
+/* Cabeçalho (FaixaArea): a folhinha com o selo de aceito fica à direita. */
+.aca-faixa-enfeite { flex: none; width: 92px; height: auto; }
+@media (max-width: 480px) { .aca-faixa-enfeite { display: none; } }
 
 /* Abas */
 .aca-abas { display: flex; gap: 8px; padding: 0 var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
 .aca-abas::-webkit-scrollbar { display: none; }
 .aca-aba {
-  flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
+  flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px 8px 13px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
   color: var(--chocolate); background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); transition: background-color var(--transicao);
 }
 .aca-aba:hover { background: #F4F1FB; }
 .aca-aba[aria-current="page"], .aca-aba-ativa { background: #E7E3F3; color: #4A3A7A; box-shadow: inset 0 0 0 2px #7D6BB0; }
 .aca-aba:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.aca-aba svg { flex: none; color: #7D6BB0; }
+.aca-aba[aria-current="page"] svg, .aca-aba-ativa svg { color: #4A3A7A; }
+
+/* Resumo em duas colunas: prazos e produções; ao lado, o ano, as metas e os valores. */
+.aca-resumo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 18px; align-items: start; }
+.aca-principal, .aca-lado { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.aca-corpo .titulo-secao { color: var(--cereja); font-size: 21px; }
+@media (max-width: 999px) {
+  .aca-resumo { display: flex; flex-direction: column; align-items: stretch; }
+  .aca-principal, .aca-lado { display: contents; }
+  .aca-destaque { order: 0; }
+  .aca-prazos { order: 1; }
+  .aca-andamento { order: 2; }
+  .aca-seu-ano { order: 3; }
+  .aca-dinheiro { order: 4; }
+}
+
+/* Destaque: o próximo prazo em bordô, com a folhinha do dia na cor do tipo de prazo. */
+.aca-destaque {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 16px 20px 16px 16px; border-radius: var(--raio); background: var(--cereja); color: #FBE0E7;
+  box-shadow: 0 14px 30px -18px var(--cereja);
+}
+.aca-destaque-dia {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 66px; height: 76px; border-radius: 20px;
+  background: var(--branco); color: var(--chocolate); box-shadow: inset 0 6px 0 var(--cor-prazo); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.aca-destaque-dia b { font-size: 26px; font-weight: 800; }
+.aca-destaque-dia small { font-size: 12px; font-weight: 700; color: var(--chocolate-2); }
+.aca-destaque-texto { min-width: 0; }
+.aca-destaque-rotulo { font-size: 12.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--columbia); }
+.aca-destaque-nome { display: block; font-family: var(--fonte-titulo); font-size: 23px; line-height: 1.2; color: #fff; text-decoration: none; overflow-wrap: anywhere; }
+.aca-destaque-nome:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--columbia); }
+.aca-destaque-nome:focus-visible { outline: 2.5px solid var(--columbia); outline-offset: 3px; border-radius: 6px; }
+.aca-destaque-linha { margin-top: 2px; font-size: 14px; font-weight: 600; color: #F3D3DC; overflow-wrap: anywhere; }
+.aca-destaque-fim { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.aca-destaque-conta {
+  padding: 5px 12px; border-radius: var(--raio-pilula); background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(244, 201, 212, .45);
+  font-size: 13.5px; font-weight: 750; color: #fff; white-space: nowrap;
+}
+.aca-destaque-conta[data-urgente] { background: var(--manteiga); color: #4A3405; box-shadow: none; }
+.aca-destaque-data { font-size: 12.5px; font-weight: 600; color: #F3D3DC; white-space: nowrap; }
+@media (max-width: 560px) {
+  .aca-destaque { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+  .aca-destaque-dia { width: 58px; height: 68px; border-radius: 18px; }
+  .aca-destaque-nome { font-size: 20px; }
+  .aca-destaque-fim { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aca-destaque { animation: aca-destaque-entra 520ms var(--saida) both; }
+  @keyframes aca-destaque-entra { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* Esteira Ideia → Publicado: um degrau por etapa com quantas produções estão nele. */
+.aca-esteira { list-style: none; margin: 10px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative; }
+.aca-esteira::before { content: ''; position: absolute; left: 7%; right: 7%; top: 19px; border-top: 2px dotted #CFC6E8; }
+.aca-esteira li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.aca-esteira-n {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums;
+  background: var(--branco); color: #B4A9CF; box-shadow: inset 0 0 0 2px #E2DCF0;
+}
+.aca-esteira li[data-tem] .aca-esteira-n { color: #fff; box-shadow: none; background: var(--c); }
+.aca-esteira li[data-grupo="andamento"] { --c: #3F6E9E; }
+.aca-esteira li[data-grupo="aguardando"] { --c: #D9A521; }
+.aca-esteira li[data-grupo="aceitos"] { --c: #4E8A76; }
+.aca-esteira li:first-child { --c: #A99C97; }
+.aca-esteira-nome { font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--chocolate-2); overflow-wrap: anywhere; }
+.aca-esteira li[data-tem] .aca-esteira-nome { color: var(--chocolate); }
+@media (max-width: 560px) {
+  .aca-esteira-n { width: 32px; height: 32px; font-size: 14px; }
+  .aca-esteira::before { top: 15px; }
+  .aca-esteira-nome { font-size: 10.5px; }
+}
+
+/* Prazos com folhinha do dia na cor do tipo (submissão, pagamento, evento). */
+.aca-item-prazo { align-items: center; }
+.aca-item-prazo .aca-check { margin-top: 0; }
+.aca-prazo-dia {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 50px; border-radius: 14px;
+  background: color-mix(in srgb, var(--cor-prazo) 13%, var(--branco)); color: color-mix(in srgb, var(--cor-prazo) 70%, #1A0610);
+  box-shadow: inset 0 4px 0 var(--cor-prazo); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.aca-prazo-dia b { font-size: 19px; font-weight: 800; }
+.aca-prazo-dia small { font-size: 11px; font-weight: 700; }
+.aca-item-prazo .aca-item-botao { margin-left: 0; }
 
 /* Etiquetas e tons */
 .aca-etiqueta { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: var(--raio-pilula); font-size: 12px; font-weight: 800; white-space: nowrap; }
@@ -88,25 +162,30 @@
 }
 @keyframes aca-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
 
-/* Números do resumo */
-.aca-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Números do resumo: grupos de status, cada um com a sua cor. */
+.aca-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 14px; border-top: 1.5px dotted var(--columbia); }
 .aca-numero {
-  display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 20px; background: var(--branco); text-decoration: none; color: var(--chocolate);
-  box-shadow: inset 0 0 0 1.5px var(--c), var(--sombra-cartao); transition: transform var(--transicao);
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; text-decoration: none; color: var(--chocolate);
+  background: color-mix(in srgb, var(--c) 10%, var(--branco)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 35%, transparent);
+  transition: transform var(--transicao);
 }
 .aca-numero:hover { transform: translateY(-2px); }
 .aca-numero:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
-.aca-numero strong { font-family: var(--fonte-titulo); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.aca-numero span { font-size: 13px; font-weight: 700; color: var(--chocolate-2); }
+.aca-numero strong { font-family: var(--fonte-texto); font-size: 24px; font-weight: 800; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+.aca-numero span { font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--chocolate-2); }
 .aca-borda-azul { --c: #3F6E9E; }
-.aca-borda-amarelo { --c: #D9A521; }
-.aca-borda-verde { --c: #4E8A76; }
-@media (max-width: 520px) { .aca-numeros { grid-template-columns: minmax(0, 1fr); } .aca-numero { flex-direction: row; align-items: baseline; gap: 10px; } }
+.aca-borda-amarelo { --c: #A87A12; }
+.aca-borda-verde { --c: #2E6B55; }
+@media (max-width: 520px) { .aca-numeros { grid-template-columns: minmax(0, 1fr); } }
 
-.aca-valores, .aca-ano { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 8px 0; }
+.aca-valores, .aca-ano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
 .aca-valores > div, .aca-ano > div { padding: 10px 12px; border-radius: 16px; background: #F7F5FC; }
 .aca-valores dt, .aca-ano dt { font-size: 12.5px; font-weight: 800; color: var(--chocolate-2); }
-.aca-valores dd, .aca-ano dd { margin: 0; font-family: var(--fonte-titulo); font-size: 22px; font-weight: 600; color: var(--chocolate); font-variant-numeric: tabular-nums; }
+/* Números e dinheiro em Figtree (dinheiro nunca em serifa). */
+.aca-valores dd, .aca-ano dd { margin: 0; font-family: var(--fonte-texto); font-size: 24px; font-weight: 800; color: var(--chocolate); font-variant-numeric: tabular-nums; }
+.aca-ano dd { color: #4A3A7A; }
+.aca-valores > .aca-valor-a-pagar { background: #FBEDE6; }
+.aca-meta-feita { font-size: 12.5px; font-weight: 750; color: #2E6B55; }
 .aca-valor-alerta { color: #A3360A !important; }
 .aca-dinheiro { background: linear-gradient(160deg, #FFF8F2, var(--branco) 55%); }
 .aca-metas-cabeca { margin-top: 10px; }
