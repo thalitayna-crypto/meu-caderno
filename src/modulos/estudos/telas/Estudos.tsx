@@ -1,3 +1,4 @@
+import { BookMarked, Layers, Library, MonitorPlay, NotebookPen, Sparkles, type LucideIcon } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
 import type { Foco, Sessao } from '../modelo';
@@ -16,13 +17,13 @@ import { type DadosEstudos, useDadosEstudos } from './usoEstudos';
 import './estudos.css';
 import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
-const SECOES = [
-  { rota: '', nome: 'Painel' },
-  { rota: 'cursos', nome: 'Cursos' },
-  { rota: 'faculdade', nome: 'Faculdade particular' },
-  { rota: 'interesses', nome: 'Interesses' },
-  { rota: 'biblioteca', nome: 'Biblioteca' },
-  { rota: 'diario', nome: 'Diário e histórico' },
+const SECOES: { rota: string; nome: string; icone: LucideIcon }[] = [
+  { rota: '', nome: 'Painel', icone: Sparkles },
+  { rota: 'cursos', nome: 'Cursos', icone: MonitorPlay },
+  { rota: 'faculdade', nome: 'Faculdade particular', icone: BookMarked },
+  { rota: 'interesses', nome: 'Interesses', icone: Layers },
+  { rota: 'biblioteca', nome: 'Biblioteca', icone: Library },
+  { rota: 'diario', nome: 'Diário e histórico', icone: NotebookPen },
 ];
 
 /** Estudos: o robô no centro, hiperfocos, cursos, faculdade particular, interesses, biblioteca e diário. */
@@ -78,9 +79,11 @@ function CascoEstudos() {
     <div className="pagina estudos">
       <FaixaArea area="estudos" titulo="Estudos" sub="Hiperfocos, cursos e o que você aprende" />
       <nav aria-label="Seções de Estudos" className="est-abas">
-        {SECOES.map((s) => (
-          <NavLink key={s.rota} to={s.rota ? `/estudos/${s.rota}` : '/estudos'} end={!s.rota}
-            className={noProjeto && s.rota === 'faculdade' ? 'est-aba est-aba-ativa' : 'est-aba'}>{s.nome}</NavLink>
+        {SECOES.map(({ rota, nome, icone: Icone }) => (
+          <NavLink key={rota} to={rota ? `/estudos/${rota}` : '/estudos'} end={!rota}
+            className={noProjeto && rota === 'faculdade' ? 'est-aba est-aba-ativa' : 'est-aba'}>
+            <Icone size={16} strokeWidth={1.75} aria-hidden="true" />{nome}
+          </NavLink>
         ))}
       </nav>
       <div className="est-corpo"><Outlet /></div>
