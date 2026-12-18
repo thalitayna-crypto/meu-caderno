@@ -1,3 +1,4 @@
+import { CalendarClock, RefreshCcw, History, LayoutGrid, Stethoscope, Wallet2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Droide } from '../../../visual/componentes/Droide';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
@@ -9,7 +10,7 @@ import { AbaPlano } from './AbaPlano';
 import { AbaRotinas } from './AbaRotinas';
 import { ContextoSaude, type Reacao, useAcoesSaude } from './contexto';
 import { FolhaEvento } from './FolhaEvento';
-import logoHapvida from './logo-hapvida.webp';
+import logoHapvida from './logo-hapvida.png';
 import { PaginaEvento } from './PaginaEvento';
 import { PaginaMedico } from './PaginaMedico';
 import { Painel } from './Painel';
@@ -17,13 +18,13 @@ import { type DadosSaude, useDadosSaude } from './usoSaude';
 import './saude.css';
 import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
-const SECOES = [
-  { rota: '', nome: 'Painel' },
-  { rota: 'medicos', nome: 'Meus médicos' },
-  { rota: 'agenda', nome: 'Consultas e exames' },
-  { rota: 'rotinas', nome: 'Rotinas' },
-  { rota: 'historico', nome: 'Histórico' },
-  { rota: 'plano', nome: 'Meu plano' },
+const SECOES: { rota: string; nome: string; icone: LucideIcon }[] = [
+  { rota: '', nome: 'Painel', icone: LayoutGrid },
+  { rota: 'medicos', nome: 'Meus médicos', icone: Stethoscope },
+  { rota: 'agenda', nome: 'Consultas e exames', icone: CalendarClock },
+  { rota: 'rotinas', nome: 'Rotinas', icone: RefreshCcw },
+  { rota: 'historico', nome: 'Histórico', icone: History },
+  { rota: 'plano', nome: 'Meu plano', icone: Wallet2 },
 ];
 
 /** Saúde: médicos de confiança, consultas e exames, rotinas, histórico e o plano. */
@@ -71,9 +72,11 @@ function CascoSaude({ dados }: { dados: DadosSaude }) {
         {hapvida && <span className="sau-faixa-logo"><img src={logoHapvida} alt="Hapvida" width={640} height={142} /></span>}
       </FaixaArea>
       <nav aria-label="Seções de Saúde" className="sau-abas">
-        {SECOES.map((s) => (
-          <NavLink key={s.rota} to={s.rota ? `/saude/${s.rota}` : '/saude'} end={!s.rota}
-            className={ativa === s.rota ? 'sau-aba sau-aba-ativa' : 'sau-aba'}>{s.nome}</NavLink>
+        {SECOES.map(({ rota, nome, icone: Icone }) => (
+          <NavLink key={rota} to={rota ? `/saude/${rota}` : '/saude'} end={!rota}
+            className={ativa === rota ? 'sau-aba sau-aba-ativa' : 'sau-aba'}>
+            <Icone size={16} strokeWidth={1.75} aria-hidden="true" />{nome}
+          </NavLink>
         ))}
       </nav>
       <div className="sau-corpo"><Outlet /></div>

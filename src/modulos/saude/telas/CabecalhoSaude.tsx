@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Droide } from '../../../visual/componentes/Droide';
-import { formatarDiaLongo } from '../../../nucleo/datas';
+import { diaDaSemanaCurto, formatarDiaCurto, formatarDiaLongo, numeroDoDia } from '../../../nucleo/datas';
 import { NOME_DA_CATEGORIA } from '../modelo';
 import { eventosDoDia, falasSaude, nomeDoEvento, proximoEvento, textoQuando } from '../regras';
 import { useAcoesSaude } from './contexto';
-import { IconeEvento } from './pecas';
 import { type DadosSaude, medicoDe } from './usoSaude';
 import { hojeISO } from '../../../nucleo/datas';
 
-/** Robô cuidador + balão, e os cartões "Hoje" e "Próxima". */
+/** Robô cuidador + balão, e o destaque: a consulta de hoje ou a próxima. */
 export function CabecalhoSaude({ dados }: { dados: DadosSaude }) {
   const navegar = useNavigate();
   const { agendar, reacao } = useAcoesSaude();
@@ -31,6 +30,9 @@ export function CabecalhoSaude({ dados }: { dados: DadosSaude }) {
   const fala = mostrarReacao && reacao ? reacao : lista[indice % lista.length];
   const doDia = eventosDoDia(dados.eventos, hoje);
   const prox = proximoEvento(dados.eventos, hoje);
+  // Em destaque: o primeiro de hoje ou, sem nada hoje, o próximo agendado.
+  const hojeTem = doDia.length > 0;
+  const destaque = doDia[0] ?? prox;
 
   return (
     <section className="sau-vivo" aria-label="Seu robô da saúde">
@@ -59,44 +61,39 @@ export function CabecalhoSaude({ dados }: { dados: DadosSaude }) {
         </div>
       </div>
 
-      <div className="sau-destaques">
-        {doDia.length > 0 ? (
-          <div className="sau-destaque sau-destaque-hoje">
-            <span className="sau-destaque-rotulo">Hoje</span>
-            {doDia.map((e) => {
-              const m = medicoDe(dados, e.medicoId);
-              return (
-                <Link key={e.id} to={`/saude/consulta/${e.id}`} className="sau-destaque-evento">
-                  <IconeEvento categoria={e.categoria} />
-                  <span className="sau-destaque-corpo">
-                    <strong>{e.hora ?? 'Sem hora'} · {nomeDoEvento(e, dados.medicos)}</strong>
-                    <span>{[m?.especialidade, e.local || m?.unidade].filter(Boolean).join(' · ')}</span>
-                    {e.preparo && <span className="sau-preparo">Preparo: {e.preparo}</span>}
-                  </span>
-                  <span className="sau-destaque-acao">Abrir</span>
-                </Link>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="sau-destaque sau-destaque-livre">
-            <span className="sau-destaque-rotulo">Hoje</span>
-            <p className="sau-destaque-nada">Nenhuma consulta ou exame hoje.</p>
-          </div>
-        )}
-        {prox ? (
-          <Link to={`/saude/consulta/${prox.id}`} className="sau-destaque sau-destaque-proxima">
-            <strong className="sau-destaque-titulo">Próxima: {nomeDoEvento(prox, dados.medicos)}</strong>
-            <span>{textoQuando(prox.dia, hoje)} · {formatarDiaLongo(prox.dia)}{prox.hora ? `, ${prox.hora}` : ''}</span>
-            <span className="sau-sub">{NOME_DA_CATEGORIA[prox.categoria]}{(prox.local || medicoDe(dados, prox.medicoId)?.unidade) ? ` · ${prox.local || medicoDe(dados, prox.medicoId)?.unidade}` : ''}</span>
-          </Link>
-        ) : (
-          <button type="button" className="sau-destaque sau-destaque-vazio" onClick={() => agendar()}>
-            <strong className="sau-destaque-titulo">Próxima: nenhuma consulta agendada.</strong>
-            <span className="sau-link">Registrar a próxima</span>
-          </button>
-        )}
-      </div>
+      {destaque ? (
+        <Link to={`/saude/consulta/${destaque.id}`} className="sau-proxima" aria-label={`${hojeTem ? 'Hoje' : 'Próxima'}: ${nomeDoEvento(destaque, dados.medicos)}`}>
+          {hojeTem ? (
+            <span className="sau-proxima-dia sau-proxima-hora" aria-hidden="true">
+              <small>hoje</small>
+              <b>{destaque.hora ?? '—'}</b>
+            </span>
+          ) : (
+            <span className="sau-proxima-dia" aria-hidden="true">
+              <small>{diaDaSemanaCurto(destaque.dia)}</small>
+              <b>{numeroDoDia(destaque.dia)}</b>
+              <small>{formatarDiaCurto(destaque.dia).split(' ').pop()}</small>
+            </span>
+          )}
+          <span className="sau-proxima-texto">
+            <span className="sau-proxima-rotulo">{hojeTem ? 'Hoje' : 'Próxima'} · {NOME_DA_CATEGORIA[destaque.categoria]}</span>
+            <strong className="sau-proxima-nome">{nomeDoEvento(destaque, dados.medicos)}</strong>
+            <span className="sau-proxima-linha">
+              {[destaque.hora ? `às ${destaque.hora}` : 'sem hora marcada', destaque.local || medicoDe(dados, destaque.medicoId)?.unidade].filter(Boolean).join(' · ')}
+            </span>
+            {destaque.preparo && <span className="sau-proxima-preparo">Preparo: {destaque.preparo}</span>}
+          </span>
+          <span className="sau-proxima-fim">
+            <span className="sau-proxima-conta">{hojeTem ? 'é hoje' : textoQuando(destaque.dia, hoje)}</span>
+            <span className="sau-proxima-data">{formatarDiaLongo(destaque.dia)}</span>
+          </span>
+        </Link>
+      ) : (
+        <button type="button" className="sau-proxima sau-proxima-vazia" onClick={() => agendar()}>
+          <strong className="sau-destaque-titulo">Próxima: nenhuma consulta agendada.</strong>
+          <span className="sau-link">Registrar a próxima</span>
+        </button>
+      )}
     </section>
   );
 }

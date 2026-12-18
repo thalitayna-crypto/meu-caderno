@@ -3,7 +3,7 @@ import { useApp } from '../../../estado';
 import { Botao } from '../../../visual/componentes/Botao';
 import { CHECKLIST_PADRAO } from '../modelo';
 import { salvarPlano } from '../repositorios';
-import logoHapvida from './logo-hapvida.webp';
+import logoHapvida from './logo-hapvida.png';
 import type { DadosSaude } from './usoSaude';
 
 /** Meu plano: nome, carteirinha (escondida por padrão), unidades, observações e o checklist padrão das consultas. */

@@ -61,7 +61,8 @@ test('agendar pelo médico: vai para a página da consulta com o checklist padr�
   expect(await screen.findByText(/Agendado e já está no seu calendário/)).toBeInTheDocument();
 
   await user.click(screen.getByRole('navigation', { name: 'Seções de Saúde' }).querySelector('a')!);
-  expect(await screen.findByText('15:00 · Consulta com Dra. Mariana')).toBeInTheDocument();
+  const destaque = await screen.findByRole('link', { name: 'Hoje: Consulta com Dra. Mariana' });
+  expect(within(destaque).getByText('às 15:00 · Boa Viagem')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Robô: tocar para outra mensagem' }));
   expect(await screen.findByText('Você tem consulta hoje às 15:00 com Dra. Mariana (Dermatologia) em Boa Viagem.')).toBeInTheDocument();
 }, 15000);
