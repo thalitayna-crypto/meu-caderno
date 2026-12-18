@@ -1,4 +1,4 @@
-import { type DiaISO, diaDaSemanaCurto, numeroDoDia } from '../../nucleo/datas';
+import { type DiaISO, diaDaSemanaCurto, formatarDiaLongo, numeroDoDia } from '../../nucleo/datas';
 import { type AreaId, areaPorId } from '../areas';
 import { Droide } from './Droide';
 
@@ -6,9 +6,17 @@ interface Props {
   dias: DiaISO[];
   hoje: DiaISO;
   marcas: Record<DiaISO, AreaId[]>;
+  /** Dia aberto na agenda; com `onEscolher`, cada dia vira um botão. */
+  selecionado?: DiaISO;
+  onEscolher?: (dia: DiaISO) => void;
 }
 
 const MAX_MARCAS = 4;
+
+function total(m?: AreaId[]): string {
+  const n = m?.length ?? 0;
+  return n === 0 ? '' : n === 1 ? ', 1 item' : `, ${n} itens`;
+}
 
 /** Onda de x0 até x1 (múltiplos de 50) no espaço 0..700 do desenho. */
 function onda(x0: number, x1: number, sobe: boolean): string {
@@ -18,7 +26,7 @@ function onda(x0: number, x1: number, sobe: boolean): string {
 }
 
 /** A semana como rastro do droide: linha contínua até hoje, pontilhada depois. */
-export function SemanaRastro({ dias, hoje, marcas }: Props) {
+export function SemanaRastro({ dias, hoje, marcas, selecionado, onEscolher }: Props) {
   const indiceHoje = dias.indexOf(hoje);
   const xHoje = indiceHoje >= 0 ? indiceHoje * 100 + 50 : dias[0] > hoje ? 0 : 700;
   return (
@@ -27,8 +35,8 @@ export function SemanaRastro({ dias, hoje, marcas }: Props) {
         {dias.map((dia) => {
           const estado = dia === hoje ? 'hoje' : dia < hoje ? 'passado' : 'futuro';
           const doDia = (marcas[dia] ?? []).slice(0, MAX_MARCAS);
-          return (
-            <li key={dia} className="semana-dia" data-dia={dia} data-estado={estado} aria-current={estado === 'hoje' ? 'date' : undefined}>
+          const conteudo = (
+            <>
               <small>{diaDaSemanaCurto(dia)}</small>
               <b>{numeroDoDia(dia)}</b>
               <span className="semana-marcas" aria-label={doDia.length ? `${(marcas[dia] ?? []).length} itens` : undefined}>
@@ -36,6 +44,15 @@ export function SemanaRastro({ dias, hoje, marcas }: Props) {
                   <i key={i} className="semana-marca" style={{ background: areaPorId(area).cor }} />
                 ))}
               </span>
+            </>
+          );
+          return (
+            <li key={dia} className="semana-dia" data-dia={dia} data-estado={estado} data-aberto={dia === selecionado || undefined}
+              aria-current={estado === 'hoje' ? 'date' : undefined}>
+              {onEscolher
+                ? <button type="button" className="semana-dia-botao" aria-pressed={dia === selecionado} onClick={() => onEscolher(dia)}
+                  aria-label={`${formatarDiaLongo(dia)}${total(marcas[dia])}`}>{conteudo}</button>
+                : conteudo}
             </li>
           );
         })}

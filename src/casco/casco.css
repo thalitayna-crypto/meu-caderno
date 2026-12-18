@@ -93,8 +93,6 @@ body { background: var(--gelo); }
 .pagina-cabecalho { padding: 34px var(--margem) 10px; }
 .pagina-corpo { padding: 0 var(--margem); display: flex; flex-direction: column; gap: 22px; }
 
-.hoje-corpo { padding: 0 var(--margem); }
-
 .barra-celular { display: none; }
 .folha { border: 0; border-radius: var(--raio) var(--raio) 0 0; margin: auto auto 0; width: 100%; max-width: 520px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: var(--branco); color: var(--chocolate); }
 .folha::backdrop { background: rgba(58, 20, 32, .35); }

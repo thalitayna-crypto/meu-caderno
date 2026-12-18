@@ -104,3 +104,14 @@ describe('cartão de Finanças', () => {
     expect(screen.queryByRole('region', { name: 'Disponível até o fim do mês' })).not.toBeInTheDocument();
   });
 });
+
+test('tocar num dia da semana abre a agenda daquele dia', async () => {
+  const user = userEvent.setup();
+  render(<App db={await novoBanco()} motor={null} />);
+  await screen.findByRole('region', { name: 'Agenda de hoje' });
+  const dias = screen.getAllByRole('button', { pressed: false }).filter((b) => b.closest('.semana-dias'));
+  await user.click(dias[0]);
+  expect(dias[0]).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.queryByRole('region', { name: 'Agenda de hoje' })).not.toBeInTheDocument();
+  expect(screen.getByRole('region', { name: /^Agenda de / })).toBeInTheDocument();
+});

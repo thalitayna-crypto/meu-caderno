@@ -36,14 +36,28 @@ label.botao { display: inline-block; }
 .boas-vindas-passos .titulo-secao { margin-bottom: 2px; }
 .boas-vindas-cartao .acoes { margin-top: 16px; justify-content: center; }
 
-/* Hoje: cartão de Finanças ao lado da agenda; empilhados no celular. Sem o cartão (área oculta
-   ou dados carregando), a agenda ocupa a largura de sempre. */
-.hoje-corpo { max-width: 640px; }
-.hoje-corpo:has(> .cartao-disponivel) {
-  max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start;
+/* Hoje: à esquerda o dia (saudação, semana, agenda do dia aberto); à direita o que vem (droide, "E depois", dinheiro).
+   No celular tudo empilha: saudação, semana, agenda, dinheiro, droide e "E depois". */
+.pagina-hoje { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hoje-lado { display: flex; flex-direction: column; gap: 18px; padding: 0 var(--margem); }
+.hoje-principal .moldura { margin: 0 var(--margem); }
+@media (min-width: 1000px) {
+  .pagina-hoje { grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 8px; align-items: start; }
+  .hoje-lado { padding: 38px var(--margem) 0 0; position: sticky; top: 110px; }
+  .hoje-principal .semana { margin-right: 20px; }
+  .hoje-principal .moldura { margin-right: 20px; }
+  .hoje-principal .saudacao { padding-right: 20px; }
 }
-.hoje-corpo > .cartao-disponivel { grid-column: 2; grid-row: 1; }
-.hoje-corpo > :not(.cartao-disponivel) { grid-column: 1; grid-row: 1; }
+@media (max-width: 999px) {
+  .pagina-hoje { display: flex; flex-direction: column; }
+  .hoje-principal, .hoje-lado { display: contents; }
+  .pagina-hoje .saudacao { order: 0; }
+  .pagina-hoje .semana { order: 1; }
+  .pagina-hoje .moldura { order: 2; }
+  .hoje-lado > .cartao-disponivel { order: 3; margin: 18px var(--margem) 0; }
+  .hoje-lado > .narrador-hoje { order: 4; margin: 18px var(--margem) 0; }
+  .hoje-lado > .e-depois { order: 5; margin: 18px var(--margem) 0; }
+}
 .cartao-disponivel {
   display: flex; flex-direction: column; gap: 10px; min-width: 0;
   background: var(--columbia-claro); border-radius: var(--raio); padding: 20px 22px;
@@ -52,28 +66,56 @@ label.botao { display: inline-block; }
 }
 .cartao-disponivel-titulo { font-family: var(--fonte-titulo); font-size: 21px; font-weight: 400; color: var(--cereja); }
 .cartao-disponivel .a-confirmar-item { background: var(--branco); }
-@media (max-width: 899px) {
-  .hoje-corpo:has(> .cartao-disponivel) { grid-template-columns: minmax(0, 1fr); }
-  .hoje-corpo > .cartao-disponivel, .hoje-corpo > :not(.cartao-disponivel) { grid-column: 1; grid-row: auto; }
+
+/* Agenda do dia como linha do tempo: um fio rosa liga os pontos com o ícone da área. */
+.linha-do-tempo { position: relative; }
+.linha-do-tempo::before {
+  content: ''; position: absolute; left: 75px; top: 18px; bottom: 18px; border-left: 2px dotted var(--columbia);
+}
+.linha-do-tempo .compromisso { grid-template-columns: 52px 28px minmax(0, 1fr) auto; border-top: 0; padding: 9px 0; position: relative; }
+.compromisso-ponto {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--branco); color: var(--area); box-shadow: inset 0 0 0 1.5px var(--area);
+}
+.compromisso-titulo { font-weight: 600; color: var(--chocolate); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+a.compromisso-titulo:hover { color: var(--cereja); text-decoration: underline; text-underline-offset: 3px; }
+.compromisso[data-momento="passou"] { opacity: .55; }
+.compromisso[data-momento="passou"] .compromisso-titulo { text-decoration: line-through; text-decoration-color: var(--columbia); }
+.compromisso[data-momento="proximo"] .compromisso-ponto { background: var(--area); color: var(--branco); box-shadow: 0 0 0 4px color-mix(in srgb, var(--area) 18%, transparent); }
+.compromisso[data-momento="proximo"] .compromisso-titulo { font-weight: 750; }
+.agora { display: grid; grid-template-columns: 52px 28px 1fr; gap: 12px; align-items: center; height: 18px; }
+.agora span {
+  grid-column: 2 / 4; justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 750; color: var(--cereja); background: var(--columbia-claro); padding: 1px 10px 1px 4px; border-radius: var(--raio-pilula);
+}
+.agora span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--cereja); margin-left: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .agora span::before { animation: agora-pulsa 2.4s ease-in-out infinite; }
+  @keyframes agora-pulsa { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--cereja) 18%, transparent); } }
+}
+@media (max-width: 480px) {
+  .linha-do-tempo .compromisso { grid-template-columns: 44px 28px minmax(0, 1fr); }
+  .linha-do-tempo .compromisso .etiqueta { display: none; }
+  .linha-do-tempo::before { left: 67px; }
+  .agora { grid-template-columns: 44px 28px 1fr; }
 }
 
-/* Topo de Hoje: saudação à esquerda e o recado do droide à direita (empilhados no celular). */
-.hoje-topo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-right: var(--margem); }
-.hoje-topo .saudacao { padding-right: 0; }
-@media (min-width: 900px) {
-  .hoje-topo { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
-  .hoje-topo .narrador-hoje { margin-top: 30px; }
+/* "E depois": os próximos itens depois do recado do droide. */
+.e-depois { background: var(--branco); border-radius: var(--raio); padding: 18px 20px 10px; box-shadow: inset 0 0 0 1.5px var(--borda), var(--sombra-cartao); }
+.e-depois .titulo-secao { color: var(--cereja); font-size: 21px; margin-bottom: 6px; }
+.e-depois li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1.5px dotted var(--columbia); }
+.e-depois li:first-child { border-top: 0; }
+.e-depois-dia {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 48px; border-radius: 14px;
+  background: color-mix(in srgb, var(--area) 12%, var(--branco)); color: color-mix(in srgb, var(--area) 75%, #1A0610);
 }
-/* Celular: saudação, semana, agenda e só depois o recado do droide, para a agenda caber na primeira tela. */
-@media (max-width: 899px) {
-  .pagina-hoje { display: flex; flex-direction: column; }
-  .hoje-topo { display: contents; }
-  .pagina-hoje .saudacao { order: 0; }
-  .pagina-hoje .semana { order: 1; }
-  .pagina-hoje .hoje-corpo { order: 2; }
-  .hoje-topo .narrador-hoje { order: 3; margin: 18px var(--margem) 0; }
-  .hoje-corpo > .cartao-disponivel { order: 1; }
-}
+.e-depois-dia b { font-size: 18px; line-height: 1; }
+.e-depois-dia small { font-size: 11.5px; font-weight: 650; }
+.e-depois-texto { display: flex; flex-direction: column; gap: 2px; font-weight: 650; min-width: 0; }
+.e-depois-texto a { color: var(--chocolate); text-decoration: none; }
+.e-depois-texto a:hover { color: var(--cereja); text-decoration: underline; text-underline-offset: 3px; }
+.e-depois-texto small { font-size: 13px; font-weight: 500; color: var(--chocolate-2); }
+
 .narrador-hoje {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center;
   background: var(--columbia-claro); border: 2px dashed var(--lilas); border-radius: var(--raio); padding: 16px 18px;
