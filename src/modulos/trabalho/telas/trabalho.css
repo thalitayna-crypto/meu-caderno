@@ -4,7 +4,6 @@
 .trab-cartao { background: var(--branco); border-radius: var(--raio); padding: 18px 20px; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); }
 .trab-cartao-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .trab-rotulo { display: block; font-size: 13px; font-weight: 700; color: var(--chocolate-2); margin-bottom: 6px; }
-.trab-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: start; }
 .trab-link {
   border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--cereja);
   text-decoration: none; cursor: pointer; white-space: nowrap;
@@ -13,49 +12,47 @@
 .trab-link:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; border-radius: 4px; }
 .trab-botao-pequeno { align-self: flex-start; padding: 8px 14px; font-size: 14px; }
 
-/* Cabeçalho com o perfil */
-/* Faixa da escola: degradê nas cores da logo (sol, laranja, um toque de verde), suave para combinar com o caderno. */
-.trab-faixa-escola {
-  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin: 16px var(--margem) 18px; padding: 22px 26px; border-radius: 28px;
+/* Cabeçalho (FaixaArea). Na escola CESF, o tom vira o degradê da logo (sol e laranja, um toque de verde). */
+.faixa-area.trab-faixa-escola {
+  --fa-cor: #A87A12 !important; position: relative; overflow: hidden;
   background:
     radial-gradient(circle at 88% 30%, rgba(255, 255, 255, .75), transparent 42%),
     radial-gradient(circle at 8% 120%, rgba(146, 196, 92, .30), transparent 45%),
     linear-gradient(115deg, #FFF8D2 0%, #FFEE9E 42%, #FFD99A 78%, #FFC98A 100%);
-  box-shadow: inset 0 0 0 1px rgba(168, 122, 18, .18), 0 10px 28px -18px rgba(168, 122, 18, .55);
 }
-.trab-faixa-escola::after {
-  content: ''; position: absolute; right: -60px; bottom: -90px; width: 240px; height: 240px; border-radius: 50%;
-  background: rgba(255, 255, 255, .28); pointer-events: none;
-}
-.trab-faixa-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-.trab-faixa-texto .titulo-pagina { margin: 0; }
-.trab-perfil-linha { font-size: 14.5px; font-weight: 700; color: #5C430A; }
-.trab-faixa-escola .trab-link { color: #8A1C2B; }
-.trab-logo {
-  position: relative; z-index: 1; flex: none; width: auto; height: 104px; object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(92, 67, 10, .18));
-}
+.trab-cabeca .faixa-area-sub { color: #5C430A; }
+.trab-cabeca .faixa-area-extra { gap: 12px; }
+.trab-logo { flex: none; width: auto; height: 84px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(92, 67, 10, .18)); }
 @media (prefers-reduced-motion: no-preference) {
   .trab-logo { animation: trab-logo-entra 600ms cubic-bezier(.2, .8, .2, 1) both; }
 }
 @keyframes trab-logo-entra { from { opacity: 0; transform: translateY(6px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+.trab-editar-perfil {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .7); color: #6A4B05; box-shadow: inset 0 0 0 1.5px rgba(168, 122, 18, .4);
+  transition: background-color var(--transicao);
+}
+.trab-editar-perfil:hover { background: #fff; }
+.trab-editar-perfil:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
 @media (max-width: 600px) {
-  .trab-faixa-escola.trab-faixa-com-logo { flex-direction: column-reverse; align-items: flex-start; gap: 10px; padding: 18px 20px; }
-  .trab-logo { height: 76px; }
+  .trab-cabeca .faixa-area-dentro { flex-wrap: wrap; }
+  .trab-cabeca .faixa-area-extra { width: 100%; justify-content: space-between; }
+  .trab-logo { height: 60px; }
 }
 
 /* Abas */
 .trab-abas { display: flex; gap: 8px; padding: 4px var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
 .trab-abas::-webkit-scrollbar { display: none; }
 .trab-aba {
-  flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
+  flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px 8px 13px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
   color: var(--chocolate); background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda);
   transition: background-color var(--transicao), color var(--transicao);
 }
 .trab-aba:hover { background: #FFF3CC; }
 .trab-aba[aria-current="page"] { background: #FFF3CC; color: #6A4B05; box-shadow: inset 0 0 0 2px #A87A12; }
 .trab-aba:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.trab-aba svg { flex: none; color: #A87A12; }
+.trab-aba[aria-current="page"] svg { color: #6A4B05; }
 
 /* Primeira vez */
 .trab-boas-vindas { max-width: 640px; }
@@ -63,22 +60,94 @@
 .trab-opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .trab-caixa { align-self: flex-start; }
 
-/* Hoje e avisos */
-.trab-hoje { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: linear-gradient(120deg, #FFF8E0, var(--branco) 70%); }
-.trab-avisos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.trab-aviso a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; font-weight: 700; font-size: 14.5px; color: var(--chocolate); text-decoration: none; }
+/* Início em duas colunas: o turno por cima; embaixo, o que fazer e, ao lado, a criança, os eventos e o registro. */
+.trab-inicio { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 18px; align-items: start; }
+.trab-turno { grid-column: 1 / -1; }
+.trab-principal, .trab-lado { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.trab-corpo .titulo-secao { color: var(--cereja); font-size: 21px; }
+@media (max-width: 999px) {
+  .trab-inicio { display: flex; flex-direction: column; align-items: stretch; }
+  .trab-principal, .trab-lado { display: contents; }
+  .trab-avisos-cartao { order: 1; }
+  .trab-destaque-pais { order: 2; }
+  .trab-demandas { order: 3; }
+  .trab-crianca-cartao { order: 4; }
+  .trab-lado > section[aria-label="Eventos da escola"] { order: 5; }
+  .trab-registro-hoje { order: 6; }
+}
+
+/* O turno de hoje: cartão bordô com a folhinha do dia em manteiga e a barra do expediente andando. */
+.trab-turno {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  padding: 18px 22px 18px 18px; border-radius: var(--raio); background: var(--cereja); color: #FBE0E7;
+  box-shadow: 0 14px 30px -18px var(--cereja);
+}
+.trab-turno-dia {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 76px; border-radius: 20px;
+  background: var(--manteiga); color: #5C430A; box-shadow: inset 0 -5px 0 #E0B94A; line-height: 1.05;
+}
+.trab-turno-dia small { font-size: 13px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+.trab-turno-dia b { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.trab-turno-titulo { margin: 0; font-size: 23px; color: #fff; }
+.trab-turno-linha { margin-top: 2px; font-size: 14.5px; font-weight: 600; color: #F3D3DC; }
+.trab-turno-progresso { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.trab-turno-barra { flex: 1 1 160px; max-width: 320px; height: 8px; border-radius: var(--raio-pilula); background: rgba(255, 255, 255, .18); overflow: hidden; }
+.trab-turno-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--manteiga); min-width: 4px; }
+.trab-turno-conta { font-size: 13.5px; font-weight: 750; color: #fff; }
+.trab-turno[data-fase="folga"] .trab-turno-dia { background: var(--columbia); color: var(--cereja); box-shadow: none; }
+.trab-turno-botao { background: var(--manteiga); color: #4A3405; box-shadow: none; white-space: nowrap; }
+.trab-turno-botao:hover { background: #FFEBB5; }
+.trab-turno-botao:focus-visible { outline: 2.5px solid var(--manteiga); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .trab-turno { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px; }
+  .trab-turno-dia { width: 62px; height: 66px; border-radius: 18px; }
+  .trab-turno-dia b { font-size: 26px; }
+  .trab-turno-titulo { font-size: 20px; }
+  .trab-turno-botao { grid-column: 1 / -1; justify-self: stretch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trab-turno { animation: trab-turno-entra 520ms var(--saida) both; }
+  @keyframes trab-turno-entra { from { opacity: 0; transform: translateY(8px); } }
+  .trab-turno-barra > span { transition: width 600ms var(--saida); }
+}
+
+/* Avisos: faixas coloridas, uma por assunto. */
+.trab-avisos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trab-aviso a {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-weight: 700; font-size: 14.5px; text-decoration: none;
+  color: var(--aviso-tinta); background: var(--aviso-fundo); box-shadow: inset 4px 0 0 var(--tom);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
 .trab-aviso a::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tom); }
-.trab-aviso a:hover { background: var(--gelo); }
-.trab-aviso-vermelho { --tom: var(--erro); }
-.trab-aviso-amarelo { --tom: #A87A12; }
-.trab-aviso-azul { --tom: #3F6E9E; }
-.trab-aviso-lilas { --tom: #7559A0; }
+.trab-aviso a::after { content: '›'; margin-left: auto; font-size: 20px; line-height: 1; opacity: .6; }
+.trab-aviso a:hover { transform: translateX(2px); }
+.trab-aviso a:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.trab-aviso-vermelho { --tom: var(--erro); --aviso-fundo: #FBE9E2; --aviso-tinta: #7E2A08; }
+.trab-aviso-amarelo { --tom: #A87A12; --aviso-fundo: #FFF3CC; --aviso-tinta: #5C430A; }
+.trab-aviso-azul { --tom: #3F6E9E; --aviso-fundo: #E6EEF7; --aviso-tinta: #234A70; }
+.trab-aviso-lilas { --tom: #7559A0; --aviso-fundo: #EFE9F7; --aviso-tinta: #4A3470; }
 .trab-destaque-pais { position: relative; overflow: hidden; padding-top: 22px; }
 .trab-destaque-pais::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: #7559A0; }
+.trab-contagem { margin-top: 2px; font-size: 13.5px; font-weight: 650; color: var(--chocolate-2); }
+.trab-contagem-atraso { color: var(--erro); font-weight: 750; }
+
+/* A criança acompanhada, sempre à vista no Início. */
+.trab-crianca-cartao { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: #FBF8FE; box-shadow: inset 0 0 0 1.5px #E2D8F0, var(--sombra-cartao); }
+.trab-crianca-topo { display: flex; align-items: center; gap: 12px; }
+.trab-crianca-topo .titulo-secao { margin: 0; }
+.trab-crianca-inicial {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: #7559A0; color: #fff; font-family: var(--fonte-titulo); font-size: 22px;
+}
+.trab-crianca-turma { font-size: 13.5px; font-weight: 650; color: var(--chocolate-2); }
+.trab-ficha.trab-ficha-curta { grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 10px 0 6px; }
+.trab-ficha.trab-ficha-curta dt { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+.trab-ficha.trab-ficha-curta dd { margin-bottom: 8px; }
+
+/* Registro de hoje */
+.trab-registro-trecho { font-size: 14.5px; color: var(--chocolate); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 4px 0 8px; }
 
 /* Criança */
-.trab-crianca-resumo summary { cursor: pointer; list-style-position: outside; }
-.trab-crianca-resumo summary .titulo { display: inline; }
 .trab-ficha { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 12px 0 8px; font-size: 14.5px; }
 .trab-ficha dt { font-weight: 800; color: var(--chocolate-2); }
 .trab-ficha dd { margin: 0; white-space: pre-line; }
@@ -124,14 +193,24 @@ button.trab-item-corpo:hover { background: var(--gelo); }
 }
 @keyframes trab-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
 
-/* Eventos no início */
-.trab-eventos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+/* Eventos no início: folhinha do dia em azul, título e hora. */
+.trab-eventos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.trab-eventos li + li { border-top: 1.5px dotted var(--columbia); }
 .trab-evento {
-  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1.5px solid #3F6E9E;
-  border-radius: 12px; background: #EEF4FA; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  width: 100%; display: flex; align-items: center; gap: 14px; margin: 0 -8px; padding: 10px 8px; border: 0; border-radius: 14px;
+  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; box-sizing: content-box;
+  transition: background-color var(--transicao);
 }
-.trab-evento:hover { background: #E1ECF7; }
-.trab-evento:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
+.trab-evento:hover { background: var(--gelo); }
+.trab-evento:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 0; }
+.trab-evento-dia {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 50px; height: 54px; border-radius: 14px;
+  background: #E6EEF7; color: #234A70; box-shadow: inset 0 4px 0 #3F6E9E; line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.trab-evento-dia b { font-size: 20px; font-weight: 800; }
+.trab-evento-dia small { font-size: 11.5px; font-weight: 700; }
+.trab-evento-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.trab-evento-hora { font-size: 13px; font-weight: 650; color: var(--chocolate-2); font-variant-numeric: tabular-nums; }
 
 /* Calendário do trabalho (reaproveita a grade do Calendário) */
 .trab-calendario { padding: 0; }

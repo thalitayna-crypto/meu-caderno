@@ -1,6 +1,11 @@
+import {
+  BookHeart, CalendarDays, ClipboardList, Contact, Home, Lightbulb, MessageCircleHeart, NotebookPen, Package, Pencil, Smile, Sparkles,
+  type LucideIcon,
+} from 'lucide-react';
 import { type ReactElement, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
 import { Droide } from '../../../visual/componentes/Droide';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 import { Folha } from '../../../visual/componentes/Folha';
 import { NOME_DO_CARGO, NOME_DO_SETOR, NOME_DO_TURNO, type PerfilTrabalho } from '../modelo';
 import { secoesDoCargo } from '../regras';
@@ -54,9 +59,7 @@ export function Trabalho() {
 function PrimeiraVez() {
   return (
     <div className="pagina trabalho">
-      <header className="pagina-cabecalho">
-        <h1 className="titulo titulo-pagina titulo-solto">Trabalho</h1>
-      </header>
+      <FaixaArea area="trabalho" titulo="Trabalho" sub="Rotina da escola, demandas e o que combinar com as famílias" />
       <div className="trab-corpo">
         <section className="trab-cartao trab-boas-vindas" aria-label="Perfil de trabalho">
           <div className="trab-boas-vindas-topo">
@@ -79,22 +82,34 @@ export function linhaDoPerfil(p: PerfilTrabalho): string {
   return [p.escola, NOME_DO_CARGO[p.cargo], NOME_DO_SETOR[p.setor], `${NOME_DO_TURNO[p.turno]}${horario}`].filter(Boolean).join(' · ');
 }
 
+/** Um ícone por seção, do mesmo traço das abas do topo. */
+const ICONE_DA_SECAO: Record<string, LucideIcon> = {
+  '': Home, calendario: CalendarDays, demandas: ClipboardList, pais: MessageCircleHeart, crianca: Smile, projetos: Sparkles,
+  ideias: Lightbulb, materiais: Package, diario: BookHeart, anotacoes: NotebookPen, contatos: Contact,
+};
+
 function CascoTrabalho({ perfil }: { perfil: PerfilTrabalho }) {
   const [editando, setEditando] = useState(false);
   return (
     <div className="pagina trabalho">
-      <header className={`trab-faixa-escola${temLogo(perfil) ? ' trab-faixa-com-logo' : ''}`}>
-        <div className="trab-faixa-texto">
-          <h1 className="titulo titulo-pagina titulo-solto">Trabalho</h1>
-          <p className="trab-perfil-linha">{linhaDoPerfil(perfil)}</p>
-          <button type="button" className="trab-link" onClick={() => setEditando(true)}>Editar perfil de trabalho</button>
-        </div>
+      <FaixaArea
+        area="trabalho" titulo="Trabalho" className={`trab-cabeca${temLogo(perfil) ? ' trab-faixa-escola' : ''}`}
+        sub={linhaDoPerfil(perfil)}
+      >
         {temLogo(perfil) && <img className="trab-logo" src={logoEscola} alt={`Logo do ${NOME_DA_ESCOLA}`} width={500} height={265} />}
-      </header>
+        <button type="button" className="trab-editar-perfil" aria-label="Editar perfil de trabalho" title="Editar perfil de trabalho" onClick={() => setEditando(true)}>
+          <Pencil size={17} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+      </FaixaArea>
       <nav aria-label="Seções do Trabalho" className="trab-abas">
-        {secoesDoCargo(perfil.cargo, perfil.setor).map((s) => (
-          <NavLink key={s.rota} to={s.rota ? `/trabalho/${s.rota}` : '/trabalho'} end={!s.rota} className="trab-aba">{s.nome}</NavLink>
-        ))}
+        {secoesDoCargo(perfil.cargo, perfil.setor).map((s) => {
+          const Icone = ICONE_DA_SECAO[s.rota] ?? Home;
+          return (
+            <NavLink key={s.rota} to={s.rota ? `/trabalho/${s.rota}` : '/trabalho'} end={!s.rota} className="trab-aba">
+              <Icone size={16} strokeWidth={1.75} aria-hidden="true" />{s.nome}
+            </NavLink>
+          );
+        })}
       </nav>
       <Outlet />
       {editando && (
