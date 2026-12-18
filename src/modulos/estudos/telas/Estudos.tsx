@@ -14,6 +14,7 @@ import { PaginaProjeto } from './PaginaProjeto';
 import { Painel } from './Painel';
 import { type DadosEstudos, useDadosEstudos } from './usoEstudos';
 import './estudos.css';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
 const SECOES = [
   { rota: '', nome: 'Painel' },
@@ -75,10 +76,7 @@ function CascoEstudos() {
   const noProjeto = pathname.startsWith('/estudos/projeto/');
   return (
     <div className="pagina estudos">
-      <header className="est-faixa">
-        <h1 className="titulo titulo-pagina titulo-solto">Estudos</h1>
-        <p className="est-faixa-sub">Hiperfocos, cursos e o que você aprende</p>
-      </header>
+      <FaixaArea area="estudos" titulo="Estudos" sub="Hiperfocos, cursos e o que você aprende" />
       <nav aria-label="Seções de Estudos" className="est-abas">
         {SECOES.map((s) => (
           <NavLink key={s.rota} to={s.rota ? `/estudos/${s.rota}` : '/estudos'} end={!s.rota}

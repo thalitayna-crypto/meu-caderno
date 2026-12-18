@@ -12,11 +12,11 @@ export const DICA_DO_NIVEL: Record<Nivel, string> = {
   dominado: 'Tenho base, posso revisar', baixo: 'Pouco interesse no momento',
 };
 export const COR_DO_NIVEL: Record<Nivel, string> = {
-  hiperfoco: '#E0603A', aprendendo: '#3F7BD9', medio: '#D9A521', 'um-dia': '#6FB58A', dominado: '#4E8A76', baixo: '#A99C97',
+  hiperfoco: '#E0603A', aprendendo: '#3F7BD9', medio: '#D9A521', 'um-dia': '#9B7BD4', dominado: '#5E1428', baixo: '#A99C97',
 };
 
 /** Cores para as áreas de interesse. */
-export const CORES_DE_AREA = ['#E0603A', '#3F7BD9', '#7D6BB0', '#2BA39A', '#D9A521', '#C0517A', '#4E8A76', '#8C7B74'];
+export const CORES_DE_AREA = ['#E0603A', '#3F7BD9', '#7D6BB0', '#D0566C', '#D9A521', '#C0517A', '#5E1428', '#8C7B74'];
 
 export interface Area extends RegistroBase {
   tipo: 'area';

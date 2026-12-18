@@ -6,7 +6,7 @@
 .aca-cartao { background: var(--branco); border-radius: var(--raio); padding: 18px 20px; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); }
 .aca-cartao-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .aca-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
-.aca-rotulo { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--chocolate-2); margin: 12px 0 4px; }
+.aca-rotulo { font-size: 13px; font-weight: 700; color: var(--chocolate-2); margin: 12px 0 4px; }
 .aca-texto { font-size: 14.5px; white-space: pre-line; overflow-wrap: anywhere; }
 .aca-link { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--cereja); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .aca-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -59,7 +59,7 @@
 
 /* Lista de itens (prazos, custos) */
 .aca-lista { list-style: none; margin: 0; padding: 0; }
-.aca-lista > li + li { border-top: 1px dashed var(--columbia); }
+.aca-lista > li + li { border-top: 1.5px dotted var(--columbia); }
 .aca-item { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; }
 .aca-item-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 9px 0; }
 .aca-item-botao {
@@ -92,7 +92,7 @@
 .aca-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .aca-numero {
   display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 20px; background: var(--branco); text-decoration: none; color: var(--chocolate);
-  box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); border-left: 5px solid var(--c); transition: transform var(--transicao);
+  box-shadow: inset 0 0 0 1.5px var(--c), var(--sombra-cartao); transition: transform var(--transicao);
 }
 .aca-numero:hover { transform: translateY(-2px); }
 .aca-numero:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
@@ -231,12 +231,12 @@
 .aca-legenda { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--chocolate-2); }
 .aca-legenda li { display: flex; align-items: center; gap: 6px; }
 .aca-legenda span { width: 8px; height: 8px; border-radius: 50%; }
-.aca-dica { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--columbia); font-size: 13px; }
+.aca-dica { margin-top: 10px; padding-top: 8px; border-top: 1.5px dotted var(--columbia); font-size: 13px; }
 
 /* Portfólio e ideias */
 .aca-portfolio { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .aca-portfolio li { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; }
-.aca-portfolio li + li { border-top: 1px dashed var(--columbia); }
+.aca-portfolio li + li { border-top: 1.5px dotted var(--columbia); }
 .aca-ref { color: var(--chocolate-2); font-size: 13.5px; }
 .aca-ideias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .aca-ideia { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -260,5 +260,5 @@
 .aca-fontes { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .aca-fontes li { display: flex; flex-direction: column; gap: 1px; }
 .aca-fonte-minha { flex-direction: row !important; align-items: center; justify-content: space-between; }
-.aca-nova-fonte { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--columbia); }
+.aca-nova-fonte { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1.5px dotted var(--columbia); }
 .aca-nova-fonte .botao { align-self: flex-start; }

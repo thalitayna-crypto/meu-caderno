@@ -11,7 +11,7 @@ export class ErroDeArquivo extends Error {
   }
 }
 
-const NAO_E_BACKUP = 'Este arquivo não é um backup do Meu Caderno.';
+const NAO_E_BACKUP = "Este arquivo não é um backup do Thali's Life.";
 const VERSAO_NOVA = 'Este backup foi feito numa versão mais nova do app. Atualize o app e tente de novo.';
 
 /** Retrato de todas as tabelas sincronizáveis, lápides incluídas. */

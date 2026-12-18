@@ -23,7 +23,7 @@ test('a faixa mostra o plano com a logo; vazio, o robô convida a montar a rede 
   expect(screen.getByText('Hapvida Nosso Plano Amplo')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Hapvida' })).toBeInTheDocument();
   expect(screen.getByText('Vamos montar sua rede de confiança? Comece pelo primeiro médico.')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /Nenhuma consulta agendada/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Próxima: nenhuma consulta agendada/ })).toBeInTheDocument();
 });
 
 test('cadastrar um médico e vê-lo no cartão com as etiquetas', async () => {

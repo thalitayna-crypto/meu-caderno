@@ -9,7 +9,7 @@ import { useAcoesEstudos } from './contexto';
 import { Barra } from './pecas';
 import { type DadosEstudos, usePeriodos } from './usoEstudos';
 
-const CORES_FESTA = ['#E0603A', '#3F7BD9', '#2BA39A', '#D9A521', '#7D6BB0', '#C0517A'];
+const CORES_FESTA = ['#E0603A', '#3F7BD9', '#9B7BD4', '#D9A521', '#7D6BB0', '#C0517A'];
 
 /** O robô com o balão de pensamento e os dois cartões de hiperfoco. */
 export function CabecalhoVivo({ dados }: { dados: DadosEstudos }) {

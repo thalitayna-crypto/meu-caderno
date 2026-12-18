@@ -1,42 +1,94 @@
-/* Casco: menu lateral (900px ou mais) e barra inferior (celular). Base: painel-h-referencia.html */
+/* Casco: barra bordô no topo com abas de ícone e um babado rosa (900px ou mais); barra de ícones embaixo no celular. */
 body { background: var(--gelo); }
 
-.casco { min-height: 100dvh; display: grid; grid-template-columns: 232px 1fr; }
+.casco { min-height: 100dvh; display: flex; flex-direction: column; }
 
-.lateral {
-  border-right: 1px solid var(--borda);
-  position: sticky; top: 0; height: 100dvh; overflow-y: auto;
-  background: var(--columbia-claro); padding: 24px 14px 20px; font-size: 14.5px; display: flex; flex-direction: column;
+/* Topo: faixa bordô, fita rosa e o babado pendurado sobre o fundo gelo. Fica presa ao rolar. */
+.topo { position: sticky; top: 0; z-index: 10; }
+.topo-faixa {
+  display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 0 28px;
+  background: var(--cereja); border-bottom: 9px solid var(--columbia);
 }
-.marca-app { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 26px; font-weight: 800; font-size: 16px; color: var(--cereja); text-decoration: none; }
-.menu { display: flex; flex-direction: column; gap: 2px; }
-.menu-item { transition: background-color var(--transicao), color var(--transicao); display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: var(--raio-pilula); color: var(--chocolate); text-decoration: none; font-weight: 500; }
-.menu-item:hover:not(.active) { background: var(--branco); }
-.menu-item.active { background: var(--cereja); color: #fff; font-weight: 700; }
-.menu-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
-.menu-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.em-breve { margin-top: 14px; padding: 0 12px; font-size: 13px; color: var(--chocolate-2); }
+.babado {
+  height: 16px; pointer-events: none;
+  background: radial-gradient(circle at 16px 0, var(--columbia) 15px, transparent 15.5px) 0 0 / 32px 16px repeat-x;
+}
+.marca-app { display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: #FBE0E7; }
+.marca-nome { font-family: var(--fonte-titulo); font-size: 23px; line-height: 1; white-space: nowrap; }
+.marca-nome em { font-style: normal; color: var(--columbia); }
+.coracao-tl { flex: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25)); }
+@media (prefers-reduced-motion: no-preference) {
+  .marca-app:hover .coracao-tl { animation: bate 700ms var(--saida); }
+  @keyframes bate { 30% { transform: scale(1.14); } 55% { transform: scale(.96); } }
+}
+
+/* Abas: ícone + nome. A pílula vinho mora atrás da aba aberta e desliza até a próxima. */
+.abas-topo {
+  position: relative; display: flex; align-items: center; align-self: center; gap: 2px; margin: 0 auto; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; padding: 4px 0;
+}
+.abas-topo::-webkit-scrollbar { display: none; }
+.topo-pilula {
+  position: absolute; left: 0; top: 0; border-radius: var(--raio-pilula); background: var(--columbia);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35);
+}
+.abas-topo .menu-item {
+  position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 5px; padding: 8px 10px;
+  border-radius: var(--raio-pilula); font-size: 13.5px; font-weight: 650; color: #F3D3DC; text-decoration: none; white-space: nowrap;
+  transition: color var(--transicao), background-color var(--transicao);
+}
+.abas-topo .menu-item:hover:not(.active) { background: rgba(255, 255, 255, .12); color: #FFF; }
+.abas-topo .menu-item.active { color: var(--cereja); }
+@media (prefers-reduced-motion: no-preference) {
+  .topo-pilula { transition: transform 420ms var(--saida), width 420ms var(--saida), height 420ms var(--saida); }
+  .abas-topo .menu-item .icone-area { transition: transform 260ms var(--saida); }
+  .abas-topo .menu-item:hover .icone-area { transform: translateY(-2px) rotate(-6deg); }
+}
+
+.topo-direita { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 0 1 auto; min-width: 0; }
+.topo-config {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #F3D3DC;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+.topo-config:hover { background: rgba(255, 255, 255, .12); color: #FFF; }
+.topo-config.active { background: var(--columbia); color: var(--cereja); }
+/* No topo o estado da sincronização é só o sinal; o texto vira dica, e só um convite para agir aparece escrito. */
+.topo .rodape-sync { font-size: 0; padding: 0; gap: 6px; min-width: 0; }
+.topo .rodape-sync a { color: #FBE0E7; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topo-config { flex: none; }
+.topo .sinal { width: 9px; height: 9px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+
+.em-breve { position: relative; font-size: 13px; color: var(--lilas-escuro); }
 .em-breve summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .em-breve ul { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 4px 2px; }
-.em-breve li { display: flex; align-items: center; gap: 11px; }
-.folha .em-breve { margin-top: 8px; }
-.lateral-pe { margin-top: auto; display: flex; flex-direction: column; gap: 14px; padding-top: 20px; }
-.menu-config { padding-left: 31px; }
+.em-breve li { display: flex; align-items: center; gap: 9px; }
+.topo .em-breve ul { position: absolute; right: 0; top: 100%; background: var(--branco); padding: 12px 14px; border-radius: 16px; box-shadow: var(--sombra); white-space: nowrap; }
+.topo .em-breve > summary { color: #F3D3DC; }
+.folha .em-breve { margin-top: 8px; padding: 0 12px; }
 
 .rodape-sync { display: flex; align-items: center; gap: 7px; padding: 0 12px; font-size: 12.5px; color: var(--chocolate-2); line-height: 1.35; }
 .rodape-sync a { color: var(--cereja); font-weight: 700; }
-.sinal { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--columbia); }
-.sinal-sincronizado { background: #4E8A76; }
-.sinal-sincronizando { background: var(--manteiga); }
+.sinal { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--lilas); }
+.sinal-sincronizado { background: #2E8A6A; }
+.sinal-sincronizando { background: #E0A100; }
 .sinal-erro, .sinal-reconectar { background: var(--erro); }
 
-.conteudo { min-width: 0; background: var(--gelo); }
-/* Listras cereja e azul da Puff: uma faixa fina, só no topo de Hoje, o único uso delas. */
-.pagina-hoje::before {
-  content: ""; display: block; height: 12px; margin: 18px var(--margem) 0; border-radius: 8px;
-  background: repeating-linear-gradient(90deg, var(--cereja) 0 14px, var(--columbia) 14px 28px);
+/* Folha do "Mais" (celular): lista vertical com ícones. */
+.menu { display: flex; flex-direction: column; gap: 2px; }
+.menu .menu-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--raio-pilula); color: var(--chocolate); text-decoration: none; font-weight: 600; }
+.menu .menu-item .icone-area { color: var(--cereja); }
+.menu .menu-item.active { background: var(--cereja); color: #FFF4F6; }
+.menu .menu-item.active .icone-area { color: inherit; }
+.menu-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+.conteudo { flex: 1; min-width: 0; width: 100%; max-width: 1160px; margin: 0 auto; }
+/* A página sobe uma vez ao trocar de área. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sobe com "top", não com transform: um transform prenderia o botão flutuante (fixo) dentro da página. */
+  .conteudo { position: relative; animation: conteudo-sobe 480ms var(--saida) both; }
+  @keyframes conteudo-sobe { from { opacity: .35; top: 10px; } to { top: 0; } }
 }
-.pagina { max-width: 1040px; padding-bottom: 48px; }
+.pagina { padding-bottom: 56px; }
 .pagina-vazia { display: grid; place-items: center; min-height: 70dvh; }
 .pagina-cabecalho { padding: 34px var(--margem) 10px; }
 .pagina-corpo { padding: 0 var(--margem); display: flex; flex-direction: column; gap: 22px; }
@@ -44,37 +96,43 @@ body { background: var(--gelo); }
 .hoje-corpo { padding: 0 var(--margem); }
 
 .barra-celular { display: none; }
-.folha { border: 0; border-radius: var(--raio) var(--raio) 0 0; margin: auto auto 0; width: 100%; max-width: 520px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: var(--columbia-claro); color: var(--chocolate); }
-.folha::backdrop { background: rgba(61, 39, 34, .35); }
+.folha { border: 0; border-radius: var(--raio) var(--raio) 0 0; margin: auto auto 0; width: 100%; max-width: 520px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: var(--branco); color: var(--chocolate); }
+.folha::backdrop { background: rgba(58, 20, 32, .35); }
 .folha-fechar { margin-top: 14px; width: 100%; }
-/* Na folha (fundo columbia-claro), o botão secundário fica branco com borda para não sumir. */
-.folha .botao-secundario { background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); }
+
+/* Abaixo de 1300px só a aba aberta mostra o nome; as outras ficam no ícone (o nome segue para leitores e na dica). */
+@media (max-width: 1299px) {
+  .abas-topo .menu-item:not(.active) .menu-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .abas-topo .menu-item:not(.active) { padding: 8px 10px; }
+}
 
 @media (max-width: 899px) {
   :root { --margem: 20px; }
-  .casco { grid-template-columns: 1fr; }
-  .lateral { display: none; }
-  .conteudo { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .topo-faixa { min-height: 56px; padding: 0 12px 0 16px; border-bottom-width: 7px; }
+  .babado { height: 12px; background-size: 24px 12px; background-image: radial-gradient(circle at 12px 0, var(--columbia) 11px, transparent 11.5px); }
+  .marca-nome { font-size: 19px; }
+  .abas-topo { display: none; }
+  .topo-direita { margin-left: auto; }
+  .marca-app { min-width: 0; }
+  .conteudo { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .semana-dias { gap: 3px; }
-  .semana-dia { border-radius: 14px; }
   .semana-dia b { font-size: 17px; }
   .barra-celular {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: rgba(238, 243, 249, .96); backdrop-filter: blur(8px);
-    border-top: 1px solid var(--borda); padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px);
+    border-top: 1.5px solid var(--columbia); padding-bottom: env(safe-area-inset-bottom);
   }
-  .barra-sync .rodape-sync { justify-content: center; padding: 6px 12px 0; font-size: 12px; }
   /* Uma coluna por área pronta, mais o "Mais": nunca quebra de linha. */
-  .barra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px 6px 6px; }
+  .barra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 6px 6px 6px; }
   .barra-item {
-    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px; border: 0; background: none; cursor: pointer;
-    border-radius: 16px; font-size: 12px; font-weight: 600; color: var(--chocolate); text-decoration: none;
-    width: min(100%, 104px); justify-self: center;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 7px; border: 0; background: none; cursor: pointer;
+    border-radius: 18px; font-size: 11.5px; font-weight: 650; color: var(--chocolate-2); text-decoration: none;
+    width: min(100%, 92px); justify-self: center; transition: background-color var(--transicao), color var(--transicao);
   }
-  .barra-item.active { background: var(--cereja); color: #fff; }
-  .barra-item.active .menu-ponto { box-shadow: 0 0 0 2px #fff; }
-  .barra-item-fora { box-shadow: inset 0 0 0 2px var(--cereja); }
-  .mais-pontos { font-size: 10px; letter-spacing: 1px; line-height: 8px; height: 8px; color: var(--cereja); }
+  .barra-item .icone-area { color: var(--cereja); }
+  .barra-item.active { background: var(--cereja); color: #FFF4F6; }
+  .barra-item.active .icone-area { color: inherit; }
+  .barra-item-fora { box-shadow: inset 0 0 0 2px var(--cereja); color: var(--cereja); }
 }
 
 .aviso-atualizacao {
@@ -83,3 +141,4 @@ body { background: var(--gelo); }
   background: #fff; box-shadow: var(--sombra); font-weight: 700; font-size: 14.5px; white-space: nowrap;
 }
 @media (max-width: 899px) { .aviso-atualizacao { bottom: calc(108px + env(safe-area-inset-bottom)); } }
+.topo :focus-visible { outline-color: var(--columbia); }

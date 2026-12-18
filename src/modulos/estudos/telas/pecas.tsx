@@ -3,14 +3,14 @@ import { formatarMinutos } from '../regras';
 import type { Area } from '../modelo';
 
 /** Anel de progresso (SVG) com o número no meio. */
-export function Anel({ pct, tamanho = 112, cor = '#2BA39A', rotulo, children }: { pct: number; tamanho?: number; cor?: string; rotulo: string; children?: ReactNode }) {
+export function Anel({ pct, tamanho = 112, cor = '#7B4BB5', rotulo, children }: { pct: number; tamanho?: number; cor?: string; rotulo: string; children?: ReactNode }) {
   const r = 42;
   const c = 2 * Math.PI * r;
   const p = Math.max(0, Math.min(100, pct));
   return (
     <div className="est-anel" style={{ width: tamanho, height: tamanho }} role="progressbar" aria-label={rotulo} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p)}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#E3EEEC" strokeWidth="10" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#E8E3EE" strokeWidth="10" />
         <circle cx="50" cy="50" r={r} fill="none" stroke={cor} strokeWidth="10" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - p / 100)} transform="rotate(-90 50 50)" className="est-anel-arco" />
       </svg>

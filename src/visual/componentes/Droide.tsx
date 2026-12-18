@@ -1,11 +1,11 @@
-/** O droide, mascote do app: desenho próprio (mockup droide-v2, "Cúpula"), nas cores da paleta Puff. */
+/** O droide, mascote do app: desenho próprio (mockup droide-v2, "Cúpula"), nas cores da paleta vinho com babado. */
 export type Humor = 'feliz' | 'tranquilo' | 'preocupado' | 'focado' | 'surpreso' | 'orgulhoso' | 'cansado';
 
 const CORPO = '#FFFFFF';
-const CUPULA = '#C8D9EC';
-const CEREJA = '#8E1825';
-const CHOCOLATE = '#3D2722';
-const MANTEIGA = '#FFEDAD';
+const CUPULA = '#C7B3EC';
+const CEREJA = '#5E1428';
+const CHOCOLATE = '#3A1420';
+const MANTEIGA = '#FFE29A';
 const BOCHECHA = '#F2C9CD';
 
 const LUZ_DA_ANTENA: Record<Humor, string> = {

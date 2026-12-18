@@ -18,6 +18,7 @@ import { Painel } from './Painel';
 import { Prancheta } from './pecas';
 import { type DadosDoEstagio, useDadosEstagio } from './usoEstagio';
 import './estagio.css';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
 const SECOES = [
   { rota: '', nome: 'Painel' },
@@ -71,9 +72,7 @@ export function Estagio() {
 function Boasvindas() {
   return (
     <div className="pagina estagio">
-      <header className="etg-faixa">
-        <div><h1 className="titulo titulo-pagina titulo-solto">Estágio</h1><p className="etg-faixa-sub">Configuração inicial</p></div>
-      </header>
+      <FaixaArea area="estagio" titulo="Estágio" sub="Configuração inicial" />
       <div className="etg-corpo">
         <div className="etg-boasvindas">
           <span className="etg-robo-corpo"><Droide tamanho={84} humor="feliz" /><span className="etg-robo-marca"><Prancheta tamanho={16} /></span></span>
@@ -92,13 +91,9 @@ function CascoEstagio({ dados }: { dados: DadosDoEstagio }) {
   const info = ESTAGIOS[dados.cfg!.estagio];
   return (
     <div className="pagina estagio">
-      <header className="etg-faixa">
-        <div>
-          <h1 className="titulo titulo-pagina titulo-solto">Estágio</h1>
-          <p className="etg-faixa-sub">{info.titulo} · {info.semestre}º semestre</p>
-        </div>
+      <FaixaArea area="estagio" titulo="Estágio" sub={`${info.titulo} · ${info.semestre}º semestre`}>
         <span className="etg-faixa-selo" aria-hidden="true">{dados.cfg!.estagio}</span>
-      </header>
+      </FaixaArea>
       <nav aria-label="Seções do Estágio" className="etg-abas">
         {SECOES.map((s) => (
           <NavLink key={s.rota} to={s.rota ? `/estagio/${s.rota}` : '/estagio'} end={!s.rota} className="etg-aba">{s.nome}</NavLink>

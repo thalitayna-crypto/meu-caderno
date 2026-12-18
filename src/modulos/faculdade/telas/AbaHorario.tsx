@@ -44,7 +44,7 @@ export function AbaHorario({ dados }: { dados: DadosFaculdade }) {
                     {aulas.map(({ d, h }) => {
                       const eProxima = semanaDaProxima === dia && proxima!.disciplina.id === d.id && proxima!.horario.inicio === h.inicio;
                       return (
-                        <li key={d.id + h.inicio} className={`fac-bloco${eProxima ? ' fac-bloco-proximo' : ''}`} style={{ borderLeftColor: corDaDisciplina(d) }}>
+                        <li key={d.id + h.inicio} className={`fac-bloco${eProxima ? ' fac-bloco-proximo' : ''}`} style={{ borderColor: corDaDisciplina(d) }}>
                           {eProxima && <span className="fac-selo">Próxima aula</span>}
                           <span className="fac-bloco-hora">{h.inicio}–{h.fim}</span>
                           <Link to={`/faculdade/${d.id}`} className="fac-bloco-nome">{d.nome}</Link>

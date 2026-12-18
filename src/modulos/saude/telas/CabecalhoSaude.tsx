@@ -86,15 +86,13 @@ export function CabecalhoSaude({ dados }: { dados: DadosSaude }) {
         )}
         {prox ? (
           <Link to={`/saude/consulta/${prox.id}`} className="sau-destaque sau-destaque-proxima">
-            <span className="sau-destaque-rotulo">Próxima · {textoQuando(prox.dia, hoje)}</span>
-            <strong className="sau-destaque-titulo">{nomeDoEvento(prox, dados.medicos)}</strong>
-            <span>{formatarDiaLongo(prox.dia)}{prox.hora ? `, ${prox.hora}` : ''}</span>
+            <strong className="sau-destaque-titulo">Próxima: {nomeDoEvento(prox, dados.medicos)}</strong>
+            <span>{textoQuando(prox.dia, hoje)} · {formatarDiaLongo(prox.dia)}{prox.hora ? `, ${prox.hora}` : ''}</span>
             <span className="sau-sub">{NOME_DA_CATEGORIA[prox.categoria]}{(prox.local || medicoDe(dados, prox.medicoId)?.unidade) ? ` · ${prox.local || medicoDe(dados, prox.medicoId)?.unidade}` : ''}</span>
           </Link>
         ) : (
           <button type="button" className="sau-destaque sau-destaque-vazio" onClick={() => agendar()}>
-            <span className="sau-destaque-rotulo">Próxima</span>
-            <strong className="sau-destaque-titulo">Nenhuma consulta agendada.</strong>
+            <strong className="sau-destaque-titulo">Próxima: nenhuma consulta agendada.</strong>
             <span className="sau-link">Registrar a próxima</span>
           </button>
         )}

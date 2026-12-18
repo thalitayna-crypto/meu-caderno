@@ -84,7 +84,7 @@ test('arquivo inválido mostra o erro e não abre confirmação', async () => {
   const usuario = userEvent.setup();
   render(<App db={await bancoPronto()} motor={null} />);
   await usuario.upload(await screen.findByLabelText('Importar backup'), new File(['{quebrado'], 'x.json', { type: 'application/json' }));
-  expect(await screen.findByText('Este arquivo não é um backup do Meu Caderno.')).toBeInTheDocument();
+  expect(await screen.findByText("Este arquivo não é um backup do Thali's Life.")).toBeInTheDocument();
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 

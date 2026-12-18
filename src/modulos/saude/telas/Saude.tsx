@@ -15,6 +15,7 @@ import { PaginaMedico } from './PaginaMedico';
 import { Painel } from './Painel';
 import { type DadosSaude, useDadosSaude } from './usoSaude';
 import './saude.css';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
 const SECOES = [
   { rota: '', nome: 'Painel' },
@@ -66,13 +67,9 @@ function CascoSaude({ dados }: { dados: DadosSaude }) {
   const hapvida = /hapvida/i.test(dados.plano.nome);
   return (
     <div className="pagina saude">
-      <header className={`sau-faixa${hapvida ? ' sau-faixa-hapvida' : ''}`}>
-        <div className="sau-faixa-texto">
-          <h1 className="titulo titulo-pagina titulo-solto">Saúde</h1>
-          <p className="sau-faixa-sub">{dados.plano.nome}</p>
-        </div>
+      <FaixaArea area="saude" titulo="Saúde" sub={dados.plano.nome} className={hapvida ? 'sau-faixa-hapvida' : undefined}>
         {hapvida && <span className="sau-faixa-logo"><img src={logoHapvida} alt="Hapvida" width={640} height={142} /></span>}
-      </header>
+      </FaixaArea>
       <nav aria-label="Seções de Saúde" className="sau-abas">
         {SECOES.map((s) => (
           <NavLink key={s.rota} to={s.rota ? `/saude/${s.rota}` : '/saude'} end={!s.rota}

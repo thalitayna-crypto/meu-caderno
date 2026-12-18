@@ -37,18 +37,18 @@ test('nenhum token antigo sobrou', () => {
   expect(achados).toEqual([]);
 });
 
-test('tokens Puff definidos', () => {
+test('tokens "bordô de vestido" definidos', () => {
   const tokens = ler('src/visual/tokens.css');
-  for (const t of ['--gelo: #EEF3F9', '--cereja: #8E1825', '--columbia: #C8D9EC', '--chocolate: #3D2722', '--manteiga: #FFEDAD']) {
+  for (const t of ['--gelo: #FAF6F7', '--cereja: #5E1428', '--columbia: #F4C9D4', '--chocolate: #2E0F19', '--manteiga: #FFE29A', '--lilas: #9B7BD4']) {
     expect(tokens).toContain(t);
   }
 });
 
-test('theme-color cereja e fundo gelo', () => {
-  expect(ler('index.html')).toContain('content="#8E1825"');
+test('theme-color bordô (a faixa do topo) e fundo gelo rosado', () => {
+  expect(ler('index.html')).toContain('content="#5E1428"');
   const vite = ler('vite.config.ts');
-  expect(vite).toContain("background_color: '#EEF3F9'");
-  expect(vite).toContain("theme_color: '#8E1825'");
+  expect(vite).toContain("background_color: '#FAF6F7'");
+  expect(vite).toContain("theme_color: '#5E1428'");
 });
 
 test('o caracol saiu do app', () => {
@@ -64,11 +64,13 @@ test('ícones apontam para o droide', () => {
 });
 
 test('botão secundário dentro da folha "Mais" se destaca do fundo da folha', () => {
-  expect(ler('src/casco/casco.css')).toMatch(/\.folha \.botao-secundario \{[^}]*background: var\(--branco\)/);
+  // A folha é branca e o botão secundário é lilás-claro: nunca a mesma cor.
+  expect(ler('src/casco/casco.css')).toMatch(/\.folha \{[^}]*background: var\(--branco\)/);
+  expect(ler('src/visual/componentes.css')).toMatch(/\.botao-secundario \{[^}]*background: var\(--lilas-claro\)/);
 });
 
-test('cartões de destaque azul-claro têm contorno e sombra para não sumirem no fundo gelo', () => {
-  const contorno = /box-shadow: inset 0 0 0 1px var\(--columbia\), var\(--sombra-cartao\)/;
+test('cartões de destaque rosa-claro têm contorno e sombra para não sumirem no fundo gelo', () => {
+  const contorno = /box-shadow: inset 0 0 0 1(\.5)?px var\(--columbia\), var\(--sombra-cartao\)/;
   expect(ler('src/modulos/financas/telas/financas.css')).toMatch(new RegExp(`\\.resumo-saldo \\{[^}]*${contorno.source}`));
   expect(ler('src/telas/telas.css')).toMatch(new RegExp(`\\.cartao-disponivel \\{[^}]*${contorno.source}`));
 });
@@ -77,4 +79,10 @@ test('a barra do celular cabe numa linha com qualquer número de áreas prontas'
   const css = ler('src/casco/casco.css');
   expect(css).toMatch(/\.barra \{[^}]*grid-auto-flow: column; grid-auto-columns: minmax\(0, 1fr\)/);
   expect(css).not.toMatch(/\.barra \{[^}]*repeat\(3, 1fr\)/);
+});
+
+test('Estudos, Saúde e Estágio sem verde', () => {
+  const verdes = /#(4E8A76|2A9D8F|1D6672|134A53|165B53|24594A|2BA39A|DDF1EE|DCEEF0|DDEFE8)\b/i;
+  const achados = arquivos.filter((a) => /modulos[\\/](estudos|saude|estagio)/.test(a.nome) && verdes.test(a.texto)).map((a) => a.nome);
+  expect(achados).toEqual([]);
 });

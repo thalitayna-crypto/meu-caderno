@@ -1,22 +1,23 @@
 /* Medidas copiadas dos mockups aprovados (docs/design/mockups). */
 
-/* Saudação: data em sobretítulo, saudação grande e o resumo do dia. Sem moldura. */
-.saudacao { padding: 28px var(--margem) 0; }
-.saudacao-data { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--chocolate-2); }
-.saudacao-titulo { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; color: var(--cereja); margin-top: 6px; }
-.saudacao-resumo { margin-top: 10px; font-size: 15.5px; color: var(--chocolate); max-width: 62ch; }
+/* Saudação: título grande em Young Serif vinho, o dia da semana em lilás, e o resumo começando pela data em negrito. */
+.saudacao { padding: 30px var(--margem) 0; }
+.saudacao-titulo { font-size: clamp(40px, 6vw, 60px); line-height: 1.02; letter-spacing: -.01em; color: var(--cereja); text-wrap: balance; }
+.saudacao-titulo em { font-style: normal; color: #8E6CC8; }
+.saudacao-resumo { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--chocolate-2); max-width: 60ch; }
+.saudacao-resumo b { color: var(--chocolate); font-weight: 750; }
 
 /* Semana como rastro do droide */
 .semana { position: relative; margin: 22px var(--margem) 30px; }
 .semana-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; z-index: 1; }
-.semana-dia { text-align: center; padding: 9px 0 10px; border-radius: 18px; }
+.semana-dia { text-align: center; padding: 9px 0 10px; border-radius: var(--raio-pilula); box-shadow: inset 0 0 0 1.5px var(--borda); background: var(--branco); }
 .semana-dia small { display: block; font-size: 12.5px; color: var(--chocolate-2); }
 .semana-dia b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .semana-dia .semana-marcas { display: flex; justify-content: center; gap: 3px; height: 6px; margin-top: 6px; }
 .semana-dia .semana-marca { width: 5px; height: 5px; border-radius: 50%; }
 .semana-dia[data-estado="passado"] { color: var(--chocolate-2); }
 .semana-dia[data-estado="passado"] b { font-weight: 600; }
-.semana-dia[data-estado="hoje"] { background: var(--branco); color: var(--cereja); box-shadow: inset 0 0 0 2px var(--cereja); }
+.semana-dia[data-estado="hoje"] { background: var(--columbia); color: var(--cereja); box-shadow: none; }
 .semana-dia[data-estado="hoje"] small { color: var(--cereja); }
 .rastro { display: block; width: 100%; height: 26px; margin-top: 30px; overflow: visible; }
 .droide-no-rastro { position: absolute; bottom: 4px; width: 38px; height: 41px; z-index: 2; }
@@ -33,10 +34,11 @@
   @keyframes droide-pisca { 50% { opacity: .15; } }
 }
 
-/* Moldura dupla da agenda */
-.moldura { background: var(--branco); box-shadow: var(--sombra-cartao); border: 1.5px solid var(--columbia); border-radius: var(--raio); padding: 5px; }
-.moldura-dentro { border: 1px solid var(--columbia); border-radius: 21px; padding: 18px 20px 10px; }
-.compromisso { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--columbia); font-size: 15px; }
+/* Moldura dupla da agenda: borda rosa por fora, pontilhado lilás por dentro. */
+.moldura { background: var(--branco); box-shadow: var(--sombra-cartao); border: 1.5px solid var(--columbia); border-radius: var(--raio); padding: 6px; }
+.moldura-dentro { border: 1.5px dashed var(--lilas); border-radius: calc(var(--raio) - 6px); padding: 18px 20px 10px; }
+.moldura .titulo-secao { color: var(--cereja); font-size: 21px; }
+.compromisso { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1.5px dotted var(--columbia); font-size: 15px; }
 .compromisso:first-of-type { border-top: 0; }
 .compromisso time { font-weight: 800; font-size: 14px; color: var(--cereja); font-variant-numeric: tabular-nums; }
 .etiqueta { font-size: 12px; padding: 3px 10px; border-radius: var(--raio-pilula); font-weight: 700; white-space: nowrap; color: var(--chocolate); }
@@ -53,24 +55,25 @@
 /* Botões em pílula */
 .botao {
   border: 0; cursor: pointer; border-radius: var(--raio-pilula); padding: 10px 18px; font-size: 14.5px; font-weight: 700; line-height: 1.2;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   transition: background-color var(--transicao), box-shadow var(--transicao), transform var(--transicao);
 }
 @media (prefers-reduced-motion: no-preference) { .botao:active:not(:disabled) { transform: scale(.97); } }
-.botao-principal { box-shadow: 0 4px 12px rgba(142, 24, 37, .18); }
+.botao-principal { box-shadow: 0 6px 14px -6px rgba(107, 24, 48, .55); }
 .botao:disabled { opacity: .5; cursor: default; }
 .botao-principal { background: var(--cereja); color: #fff; }
 .botao-principal:hover:not(:disabled) { background: var(--cereja-2); }
-.botao-secundario { background: var(--columbia-claro); color: var(--cereja); }
-.botao-secundario:hover:not(:disabled) { background: var(--columbia); }
-.botao-perigo { background: #fff; color: var(--erro); box-shadow: inset 0 0 0 1.5px #F0C7CC; }
+.botao-secundario { background: var(--lilas-claro); color: var(--cereja); }
+.botao-secundario:hover:not(:disabled) { background: #E2D6F7; }
+.botao-perigo { background: #fff; color: var(--erro); box-shadow: inset 0 0 0 1.5px #F3C9B8; }
 
 /* Cartões simples */
-.cartao { background: var(--branco); border-radius: var(--raio); padding: 22px 24px; border: 1px solid var(--borda); box-shadow: var(--sombra-cartao); }
+.cartao { background: var(--branco); border-radius: var(--raio); padding: 22px 24px; border: 1.5px solid var(--borda); box-shadow: var(--sombra-cartao); }
 
 /* Folha (formulário em camada) de Finanças e do Calendário: sobe de baixo no celular, centralizada no computador. */
 .folha-fundo {
   position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 20px;
-  background: rgba(61, 39, 34, .35);
+  background: rgba(58, 20, 32, .35);
 }
 .folha-lancamento {
   width: 100%; max-width: 520px; max-height: calc(100dvh - 40px); overflow-y: auto;
@@ -103,7 +106,7 @@
 .botao-flutuante {
   position: fixed; right: 32px; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 15;
   display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font-size: 16px;
-  box-shadow: 0 10px 24px rgba(142, 24, 37, .28);
+  box-shadow: 0 12px 26px -8px rgba(107, 24, 48, .5);
 }
 .botao-flutuante svg { display: none; }
 @media (max-width: 899px) {
@@ -113,3 +116,30 @@
   .botao-flutuante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
+
+/* Cabeçalho das áreas (FaixaArea): cartão no tom da área, moldura dupla, ícone num círculo da cor da área. */
+.faixa-area {
+  margin: 16px var(--margem) 18px; padding: 6px; border-radius: 26px; background: var(--fa-tom);
+  border: 1.5px solid color-mix(in srgb, var(--fa-cor) 50%, transparent);
+  box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--fa-cor) 80%, transparent);
+}
+.faixa-area-dentro {
+  display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 20px;
+  border: 1.5px dashed color-mix(in srgb, var(--fa-cor) 38%, transparent);
+}
+.faixa-area-icone {
+  flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--fa-cor); color: #fff; box-shadow: 0 6px 14px -8px var(--fa-cor);
+}
+.faixa-area-texto { flex: 1; min-width: 0; }
+.faixa-area .titulo-pagina { margin: 0; color: color-mix(in srgb, var(--fa-cor) 70%, #1A0610); }
+.faixa-area-sub { margin: 3px 0 0; font-size: 14.5px; font-weight: 650; color: color-mix(in srgb, var(--fa-cor) 72%, #1A0610); }
+.faixa-area-extra { flex: none; display: flex; align-items: center; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .faixa-area-icone { animation: faixa-icone 700ms var(--saida) both; }
+  @keyframes faixa-icone { from { transform: scale(.6) rotate(-18deg); opacity: 0; } }
+}
+@media (max-width: 480px) {
+  .faixa-area-dentro { gap: 12px; padding: 12px 12px; }
+  .faixa-area-icone { width: 44px; height: 44px; }
+}

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { useApp, useEstadoSync, usePreferencias } from '../estado';
 import { AREAS, type Area } from '../visual/areas';
-import { Droide } from '../visual/componentes/Droide';
+import { LogoThali } from '../visual/componentes/LogoThali';
+import { IconeArea } from '../visual/componentes/IconeArea';
 import { COPIA_DE_TESTE, ENDERECO_DO_APP } from '../servicos';
 import { textoDoEstado } from './textoDoEstado';
 
@@ -15,7 +16,7 @@ function EmBreve({ areas }: { areas: Area[] }) {
       <ul>
         {areas.map((a) => (
           <li key={a.id}>
-            <span className="menu-ponto" style={{ background: a.cor }} aria-hidden="true" />
+            <IconeArea id={a.id} tamanho={16} />
             {a.nome}
           </li>
         ))}
@@ -49,11 +50,37 @@ function RodapeSync() {
 
 function ItemDoMenu({ area }: { area: Area }) {
   return (
-    <NavLink to={area.rota} end={area.rota === '/'} className="menu-item">
-      <span className="menu-ponto" style={{ background: area.cor }} aria-hidden="true" />
-      {area.nome}
+    <NavLink to={area.rota} end={area.rota === '/'} className="menu-item" title={area.nome}>
+      <IconeArea id={area.id} tamanho={18} />
+      <span className="menu-rotulo">{area.nome}</span>
     </NavLink>
   );
+}
+
+/**
+ * A pílula vinho que fica sob a aba aberta e desliza até a próxima quando a área muda:
+ * o único movimento do casco. Mede a aba ativa a cada troca de rota e a cada mudança de largura.
+ */
+function usePilulaDaAba(pathname: string, abas: string) {
+  const nav = useRef<HTMLElement>(null);
+  const [pos, setPos] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = nav.current;
+    if (!el) return;
+    const medir = () => {
+      const ativa = el.querySelector<HTMLElement>('.menu-item.active');
+      setPos(ativa ? { x: ativa.offsetLeft, y: ativa.offsetTop, w: ativa.offsetWidth, h: ativa.offsetHeight } : null);
+    };
+    medir();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', medir);
+      return () => window.removeEventListener('resize', medir);
+    }
+    const obs = new ResizeObserver(medir);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [pathname, abas]);
+  return { nav, pos };
 }
 
 export function Casco({ children }: { children: ReactNode }) {
@@ -68,6 +95,8 @@ export function Casco({ children }: { children: ReactNode }) {
   const [maisAberto, setMaisAberto] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const local = useLocation();
+  // A lista de abas entra na dependência: o menu só existe depois que as preferências chegam.
+  const { nav, pos } = usePilulaDaAba(local.pathname, prefs ? prontas.map((a) => a.id).join() : '');
 
   useEffect(() => setMaisAberto(false), [local.pathname]);
   useEffect(() => {
@@ -82,35 +111,39 @@ export function Casco({ children }: { children: ReactNode }) {
 
   return (
     <div className="casco">
-      <aside className="lateral">
-        <Link to="/" className="marca-app">
-          <Droide tamanho={34} />
-          Meu Caderno
-        </Link>
-        <nav aria-label="Áreas" className="menu">
-          {prontas.map((a) => <ItemDoMenu key={a.id} area={a} />)}
-        </nav>
-        <EmBreve areas={emBreve} />
-        <div className="lateral-pe">
-          <NavLink to="/configuracoes" className="menu-item menu-config">Configurações</NavLink>
-          <RodapeSync />
+      <header className="topo">
+        <div className="topo-faixa">
+          <Link to="/" className="marca-app">
+            <LogoThali />
+          </Link>
+          <nav aria-label="Áreas" className="abas-topo" ref={nav}>
+            {pos && <span className="topo-pilula" aria-hidden="true" style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, width: pos.w, height: pos.h }} />}
+            {prontas.map((a) => <ItemDoMenu key={a.id} area={a} />)}
+          </nav>
+          <div className="topo-direita">
+            <EmBreve areas={emBreve} />
+            <RodapeSync />
+            <NavLink to="/configuracoes" className="topo-config" aria-label="Configurações" title="Configurações">
+              <IconeArea id="configuracoes" />
+            </NavLink>
+          </div>
         </div>
-      </aside>
+        <div className="babado" aria-hidden="true" />
+      </header>
 
-      <main className="conteudo">{children}</main>
+      <main className="conteudo" key={local.pathname.split('/')[1] || 'hoje'}>{children}</main>
 
       <div className="barra-celular">
-        <div className="barra-sync"><RodapeSync /></div>
         <nav aria-label="Áreas principais" className="barra">
           {naBarra.map((a) => (
             <NavLink key={a.id} to={a.rota} end={a.rota === '/'} className="barra-item">
-              <span className="menu-ponto" style={{ background: a.cor }} aria-hidden="true" />
+              <IconeArea id={a.id} tamanho={22} />
               {a.nome}
             </NavLink>
           ))}
           <button type="button" className={noMais.some((a) => local.pathname.startsWith(a.rota)) ? 'barra-item barra-item-fora' : 'barra-item'}
             aria-haspopup="dialog" onClick={() => setMaisAberto(true)}>
-            <span className="mais-pontos" aria-hidden="true">•••</span>
+            <IconeArea id="mais" tamanho={22} />
             Mais
           </button>
         </nav>
@@ -119,7 +152,7 @@ export function Casco({ children }: { children: ReactNode }) {
       <dialog ref={dialogo} className="folha" aria-label="Mais áreas" onClose={() => setMaisAberto(false)}>
         <nav aria-label="Mais áreas" className="menu">
           {noMais.map((a) => <ItemDoMenu key={a.id} area={a} />)}
-          <NavLink to="/configuracoes" className="menu-item menu-config">Configurações</NavLink>
+          <NavLink to="/configuracoes" className="menu-item"><IconeArea id="configuracoes" /><span className="menu-rotulo">Configurações</span></NavLink>
         </nav>
         <EmBreve areas={emBreve} />
         <button type="button" className="botao botao-secundario folha-fechar" onClick={() => setMaisAberto(false)}>Fechar</button>

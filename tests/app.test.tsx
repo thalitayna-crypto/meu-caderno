@@ -4,5 +4,5 @@ import { bancoPronto } from './ajudantes';
 
 test('mostra o nome do app', async () => {
   render(<App db={await bancoPronto()} motor={null} />);
-  expect(await screen.findByRole('link', { name: /Meu Caderno/ })).toBeInTheDocument();
+  expect(await screen.findByRole('link', { name: /Thali's Life/ })).toBeInTheDocument();
 });

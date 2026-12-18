@@ -200,7 +200,7 @@ export function Configuracoes() {
         <SecaoBackup />
         <SecaoArmazenamento />
         <Secao titulo="Sobre">
-          <p className="nota">Meu Caderno, versão {__VERSAO__}.</p>
+          <p className="nota">Thali's Life, versão {__VERSAO__}.</p>
         </Secao>
       </div>
     </div>

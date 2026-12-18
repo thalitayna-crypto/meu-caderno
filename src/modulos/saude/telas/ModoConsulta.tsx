@@ -41,8 +41,8 @@ export function ModoConsulta({ evento, nomeMedico, onSair, onFinalizado }: {
     <div className="sau-modo" role="dialog" aria-modal="true" aria-label="Durante a consulta">
       <header className="sau-modo-cabeca">
         <div>
-          <p className="sau-modo-rotulo">{etapa === 'checklist' ? 'Durante a consulta' : 'Finalizar'}</p>
           <h2>{nomeMedico ?? evento.titulo ?? 'Consulta'}</h2>
+          <p className="sau-modo-rotulo">{etapa === 'checklist' ? 'Durante a consulta' : 'Finalizar'}</p>
         </div>
         <button type="button" className="sau-icone" aria-label="Sair do modo consulta (fica salvo)" onClick={onSair}>×</button>
       </header>

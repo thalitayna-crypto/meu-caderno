@@ -7,14 +7,15 @@ interface Props {
   resumo: string;
 }
 
-/** Saudação limpa: a data como sobretítulo, a saudação grande e o resumo do dia logo abaixo. */
+/** Saudação: o título grande (com o nome, se houver) e o resumo do dia começando pela data em negrito. */
 export function CartaoSaudacao({ saudacao, nome, dia, resumo }: Props) {
-  const texto = nome?.trim() ? `${saudacao.replace(/!$/, '')}, ${nome.trim()}!` : saudacao;
+  const base = saudacao.replace(/!$/, '');
   return (
     <header className="saudacao">
-      <p className="saudacao-data">{formatarDiaLongo(dia)}.</p>
-      <h1 className="titulo titulo-solto saudacao-titulo">{texto}</h1>
-      {resumo && <p className="saudacao-resumo">{resumo}</p>}
+      <h1 className="titulo titulo-solto saudacao-titulo">
+        {nome?.trim() ? <>{base}, <em>{nome.trim()}!</em></> : `${base}!`}
+      </h1>
+      <p className="saudacao-resumo"><b>{formatarDiaLongo(dia)}.</b>{resumo ? ` ${resumo}` : ''}</p>
     </header>
   );
 }

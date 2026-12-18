@@ -51,8 +51,7 @@ export function AbaPortal({ dados }: { dados: DadosDoEstagio }) {
     <>
       <div className="etg-cartao etg-portal-topo">
         <div className="etg-portal-progresso">
-          <p className="etg-rotulo">Chamado do Portal do Aluno</p>
-          <p className="etg-h2">{atual ? atual.titulo : 'Tudo enviado ✓'}</p>
+          <p className="etg-h2">Chamado do Portal: {atual ? atual.titulo.charAt(0).toLowerCase() + atual.titulo.slice(1) : 'tudo enviado ✓'}</p>
           <Barra valor={feitos.length} total={TOTAL_PASSOS} rotulo="Passos do chamado feitos" />
           <p className="etg-sub">{feitos.length} de {TOTAL_PASSOS} passos · {atual ? atual.resumo : 'Relatório, avaliação e frequência enviados.'}</p>
         </div>

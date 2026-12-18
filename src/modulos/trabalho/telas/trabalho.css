@@ -3,7 +3,7 @@
 .trab-corpo { display: flex; flex-direction: column; gap: 18px; padding: 0 var(--margem) 96px; }
 .trab-cartao { background: var(--branco); border-radius: var(--raio); padding: 18px 20px; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); }
 .trab-cartao-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-.trab-rotulo { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--chocolate-2); margin-bottom: 6px; }
+.trab-rotulo { display: block; font-size: 13px; font-weight: 700; color: var(--chocolate-2); margin-bottom: 6px; }
 .trab-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: start; }
 .trab-link {
   border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--cereja);
@@ -83,11 +83,11 @@
 .trab-ficha dt { font-weight: 800; color: var(--chocolate-2); }
 .trab-ficha dd { margin: 0; white-space: pre-line; }
 @media (max-width: 560px) { .trab-ficha { grid-template-columns: minmax(0, 1fr); } .trab-ficha dd { margin-bottom: 6px; } }
-.trab-privacidade { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--columbia); font-size: 13px; }
+.trab-privacidade { margin-top: 12px; padding-top: 10px; border-top: 1.5px dotted var(--columbia); font-size: 13px; }
 
 /* Listas */
 .trab-lista { list-style: none; margin: 0; padding: 0; }
-.trab-lista > li + li { border-top: 1px dashed var(--columbia); }
+.trab-lista > li + li { border-top: 1.5px dotted var(--columbia); }
 .trab-item { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; }
 .trab-item-corpo {
   flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0 -8px; padding: 9px 8px;
@@ -127,7 +127,7 @@ button.trab-item-corpo:hover { background: var(--gelo); }
 /* Eventos no início */
 .trab-eventos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .trab-evento {
-  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 0; border-left: 4px solid #3F6E9E;
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1.5px solid #3F6E9E;
   border-radius: 12px; background: #EEF4FA; font: inherit; color: inherit; text-align: left; cursor: pointer;
 }
 .trab-evento:hover { background: #E1ECF7; }
@@ -138,7 +138,7 @@ button.trab-item-corpo:hover { background: var(--gelo); }
 .trab-legenda { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--chocolate-2); }
 .trab-legenda li { display: flex; align-items: center; gap: 6px; }
 .trab-legenda span { width: 8px; height: 8px; border-radius: 50%; }
-.trab-dia-acoes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--columbia); }
+.trab-dia-acoes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dotted var(--columbia); }
 
 /* Filtros */
 .trab-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
@@ -154,7 +154,7 @@ button.trab-item-corpo:hover { background: var(--gelo); }
 .trab-recolhido[open] summary { margin-bottom: 8px; }
 .trab-contatos, .trab-contatos-curtos { list-style: none; margin: 0; padding: 0; }
 .trab-contatos li, .trab-contatos-curtos li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0; }
-.trab-contatos li + li, .trab-contatos-curtos li + li { border-top: 1px dashed var(--columbia); }
+.trab-contatos li + li, .trab-contatos-curtos li + li { border-top: 1.5px dotted var(--columbia); }
 .trab-contatos-curtos li { padding: 8px 0; }
 .trab-contato-botoes { display: flex; gap: 6px; }
 .trab-contato-botao {
@@ -192,7 +192,7 @@ button.trab-item-corpo:hover { background: var(--gelo); }
 
 /* Final do expediente */
 .trab-fim { display: flex; flex-direction: column; gap: 18px; }
-.trab-fim-titulo { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--chocolate-2); margin-bottom: 4px; }
+.trab-fim-titulo { font-size: 13px; font-weight: 700; color: var(--chocolate-2); margin-bottom: 4px; }
 .trab-fim-ok { font-weight: 700; color: var(--receita); }
 
 /* Materiais */

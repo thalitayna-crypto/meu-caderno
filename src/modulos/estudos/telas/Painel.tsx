@@ -29,7 +29,7 @@ export function Painel({ dados }: { dados: DadosEstudos }) {
       <CabecalhoVivo dados={dados} />
 
       <section className="est-numeros" aria-label="Números da semana">
-        <Anel pct={pct} rotulo="Meta da semana" cor={pct >= 100 ? '#E0603A' : '#2BA39A'}>
+        <Anel pct={pct} rotulo="Meta da semana" cor={pct >= 100 ? '#E0603A' : '#7B4BB5'}>
           <strong>{formatarMinutos(minSemana)}</strong>
           <span>de {formatarMinutos(dados.meta)}</span>
         </Anel>

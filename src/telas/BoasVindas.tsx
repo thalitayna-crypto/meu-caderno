@@ -25,7 +25,7 @@ export function BoasVindas() {
     <main className="boas-vindas">
       <div className="boas-vindas-cartao">
         <Droide tamanho={104} humor="feliz" />
-        <h1 className="titulo titulo-solto">Meu Caderno</h1>
+        <h1 className="titulo titulo-solto">Thali's Life</h1>
         <p className="boas-vindas-lema">Sua vida inteira, num lugar só.</p>
 
         <div className="boas-vindas-passos">

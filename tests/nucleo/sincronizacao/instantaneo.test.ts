@@ -17,9 +17,9 @@ test('ida e volta: exportar e importar num banco novo dá os mesmos dados', asyn
 
 describe('arquivos inválidos são recusados sem mudar nada', () => {
   test.each([
-    ['{quebrado', 'Este arquivo não é um backup do Meu Caderno.'],
-    ['{"formato":"outro"}', 'Este arquivo não é um backup do Meu Caderno.'],
-    ['{"formato":"meu-caderno","versaoEsquema":1,"geradoEm":"x","tabelas":{"preferencias":"oi"}}', 'Este arquivo não é um backup do Meu Caderno.'],
+    ['{quebrado', "Este arquivo não é um backup do Thali's Life."],
+    ['{"formato":"outro"}', "Este arquivo não é um backup do Thali's Life."],
+    ['{"formato":"meu-caderno","versaoEsquema":1,"geradoEm":"x","tabelas":{"preferencias":"oi"}}', "Este arquivo não é um backup do Thali's Life."],
     ['{"formato":"meu-caderno","versaoEsquema":99,"geradoEm":"x","tabelas":{}}', 'Este backup foi feito numa versão mais nova do app. Atualize o app e tente de novo.'],
   ])('%s', async (texto, mensagem) => {
     const db = criarBanco(`inst-ruim-${mensagem.length}-${texto.length}`);

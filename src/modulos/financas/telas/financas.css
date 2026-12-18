@@ -7,7 +7,7 @@
   color: var(--chocolate); background: #fff; box-shadow: inset 0 0 0 1.5px var(--borda);
 }
 .aba:hover { background: var(--columbia-claro); }
-.aba[aria-current="page"] { background: var(--columbia-claro); color: #2F5A84; box-shadow: inset 0 0 0 2px #3F6E9E; }
+.aba[aria-current="page"] { background: #DCE7F3; color: #2F5A84; box-shadow: inset 0 0 0 2px #3F6E9E; }
 
 /* Botão "Lançar": fixo no canto; no celular, acima da barra inferior. */
 .lancar {
@@ -69,7 +69,7 @@
 .grupo-dia { display: flex; flex-direction: column; gap: 8px; }
 .dia-cabecalho { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .dia-titulo { margin: 0; font-size: 15px; font-weight: 700; color: var(--chocolate); }
-.dia-titulo::first-letter { text-transform: uppercase; }
+.dia-titulo::first-letter { }
 .dia-total { font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .linhas, .a-confirmar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .linha, .a-confirmar-item { background: #fff; border-radius: 20px; box-shadow: inset 0 0 0 1.5px var(--borda); padding: 4px; }
@@ -119,7 +119,7 @@
 .resumo { display: flex; flex-direction: column; gap: 20px; }
 .resumo-mes { display: flex; align-items: center; gap: 10px; }
 .resumo-mes-nome { min-width: 0; }
-.resumo-mes-nome::first-letter { text-transform: uppercase; }
+.resumo-mes-nome::first-letter { }
 .resumo-mes-seta {
   flex: none; width: 38px; height: 38px; border: 0; border-radius: var(--raio-pilula); cursor: pointer;
   background: #fff; box-shadow: inset 0 0 0 1.5px var(--borda); color: var(--cereja); font-size: 22px; line-height: 1; padding-bottom: 3px;
@@ -167,7 +167,7 @@
   content: ""; position: absolute; left: -6px; bottom: 16px; width: 13px; height: 13px; border-radius: 3px;
   background: var(--branco); box-shadow: inset 1px -1px 0 0 var(--borda); transform: rotate(45deg);
 }
-.narrador-bip { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--cereja); margin-bottom: 2px; }
+.narrador-bip { display: block; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 400; color: var(--cereja); margin-bottom: 2px; }
 .narrador-balao b { font-weight: 800; color: var(--cereja); }
 /* Só o dinheiro fica inteiro numa linha; um nome de categoria comprido pode quebrar. */
 .narrador-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
