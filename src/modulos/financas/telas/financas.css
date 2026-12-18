@@ -6,7 +6,7 @@
   flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none;
   color: var(--chocolate); background: #fff; box-shadow: inset 0 0 0 1.5px var(--borda);
 }
-.aba:hover { background: var(--columbia-claro); }
+.aba:hover { background: #EEF3FA; }
 .aba[aria-current="page"] { background: #DCE7F3; color: #2F5A84; box-shadow: inset 0 0 0 2px #3F6E9E; }
 
 /* Botão "Lançar": fixo no canto; no celular, acima da barra inferior. */
@@ -115,44 +115,75 @@
 .categoria-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .categoria-formulario select, .categoria-formulario input[type="color"] { width: 100%; }
 
-/* Resumo: seletor de mês e blocos; duas colunas no computador, uma no celular. */
+/* Resumo: mês, recado do droide, painel (saldo + entradas e saídas), pendências e gráficos. */
 .resumo { display: flex; flex-direction: column; gap: 20px; }
-.resumo-mes { display: flex; align-items: center; gap: 10px; }
-.resumo-mes-nome { min-width: 0; }
-.resumo-mes-nome::first-letter { }
+.resumo-mes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.resumo-mes-nome { min-width: 0; font-size: 24px; color: var(--cereja); }
 .resumo-mes-seta {
   flex: none; width: 38px; height: 38px; border: 0; border-radius: var(--raio-pilula); cursor: pointer;
   background: #fff; box-shadow: inset 0 0 0 1.5px var(--borda); color: var(--cereja); font-size: 22px; line-height: 1; padding-bottom: 3px;
 }
 .resumo-mes-seta:hover:not(:disabled) { background: var(--columbia-claro); }
 .resumo-mes-seta:disabled { opacity: .35; cursor: default; }
-.resumo-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
-.resumo-coluna { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-@media (max-width: 899px) { .resumo-grade { grid-template-columns: minmax(0, 1fr); } }
+.resumo-mes-hoje { border: 0; background: none; cursor: pointer; color: var(--cereja); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
-.resumo-bloco { background: var(--branco); border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); padding: 20px 22px; }
-.resumo-bloco-titulo { font-family: var(--fonte-titulo); font-weight: 600; font-size: 15px; color: var(--chocolate); margin-bottom: 8px; }
-.resumo-valor { font-family: var(--fonte-titulo); font-weight: 600; font-size: 22px; color: var(--chocolate); font-variant-numeric: tabular-nums; }
+.resumo-bloco { background: var(--branco); border-radius: var(--raio); box-shadow: inset 0 0 0 1.5px var(--borda), var(--sombra-cartao); padding: 20px 22px; min-width: 0; }
+.resumo-bloco-titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: 18px; color: var(--cereja); margin-bottom: 8px; }
+/* Dinheiro sempre em sans, com números tabulares (regra "Dinheiro em Sans"). */
+.resumo-valor { font-family: var(--fonte-texto); font-weight: 800; font-size: 24px; letter-spacing: -.01em; color: var(--chocolate); font-variant-numeric: tabular-nums; }
 .resumo-valor-receita { color: var(--receita); }
 .resumo-valor-negativo { color: var(--erro); }
-/* "Disponível até o fim do mês" mantém a cereja, mesmo negativo. */
 .resumo-valor-disponivel { color: var(--cereja); }
-.resumo-valor-grande { font-size: 36px; line-height: 1.15; }
+.resumo-valor-grande { font-size: clamp(36px, 5vw, 46px); line-height: 1.05; letter-spacing: -.02em; }
 .resumo-nota { font-size: 13.5px; color: var(--chocolate-2); }
-/* Destaque azul-claro: contorno columbia e sombra para não se perder no fundo gelo. */
-.resumo-saldo { background: var(--columbia-claro); box-shadow: inset 0 0 0 1px var(--columbia), var(--sombra-cartao); }
-.resumo-saldo .resumo-nota { color: var(--chocolate); }
+
+/* Painel do mês: saldo em destaque à esquerda, entradas e saídas à direita; empilha no celular. */
+.resumo-painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: stretch; }
+.resumo-saldo {
+  background: #EAF1F9; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #3F6E9E 45%, transparent), var(--sombra-cartao);
+  display: flex; flex-direction: column;
+}
+.resumo-saldo .resumo-bloco-titulo { color: #2F5A84; }
+.resumo-saldo .resumo-valor-grande { color: #1F3F63; }
+.resumo-saldo .resumo-valor-grande.resumo-valor-negativo { color: var(--erro); }
+.resumo-previsao {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 16px; margin-top: auto; padding-top: 16px;
+}
+.resumo-saldo .resumo-previsao { margin-top: 18px; border-top: 1.5px dotted color-mix(in srgb, #3F6E9E 40%, transparent); }
+.resumo-previsao dt { font-size: 13px; font-weight: 700; color: #2F5A84; }
+.resumo-previsao dd { margin: 2px 0 0; font-size: 21px; }
 
 .resumo-totais { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 18px; }
-.resumo-total { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.resumo-total { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 12px 14px; border-radius: 16px; }
+.resumo-total-receita { background: #EAF4EF; }
+.resumo-total-despesa { background: #EEF3FA; }
 .resumo-total dt { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
-.resumo-total dt i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .resumo-total dd { margin: 0; }
-.resumo-previsao { box-shadow: inset 0 0 0 1.5px #3F6E9E, var(--sombra-cartao); }
+.resumo-seta {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 800; color: #fff;
+}
+.resumo-total-receita .resumo-seta { background: var(--receita); }
+.resumo-total-despesa .resumo-seta { background: #3F6E9E; }
+.resumo-proporcao { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--chocolate-2); }
+.resumo-proporcao b { color: var(--chocolate); font-weight: 800; }
+.resumo-proporcao-trilho { display: block; height: 10px; border-radius: 99px; background: #EAF4EF; overflow: hidden; }
+.resumo-proporcao-trilho span { display: block; height: 100%; border-radius: 99px; background: #3F6E9E; }
+.resumo-proporcao-trilho span[data-passou] { background: var(--erro); }
+@media (prefers-reduced-motion: no-preference) {
+  .resumo-proporcao-trilho span { animation: enche 900ms var(--saida) both; transform-origin: left; }
+  @keyframes enche { from { transform: scaleX(0); } }
+}
 
-.resumo-atrasadas { box-shadow: inset 0 0 0 1.5px var(--erro); }
+.resumo-pendencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.resumo-atrasadas { box-shadow: inset 0 0 0 1.5px var(--erro), var(--sombra-cartao); }
 .resumo-atrasadas .resumo-bloco-titulo { color: var(--erro); }
 .resumo .a-confirmar-item { box-shadow: inset 0 0 0 1.5px var(--borda); }
+
+/* Gráficos lado a lado (três no computador); os desenhos têm largura própria de ~360px, então a coluna não passa muito disso. */
+.resumo-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: stretch; }
+@media (max-width: 899px) {
+  .resumo-painel { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Narrador: o droide à esquerda e o balão com a frase do mês (mockup narrador-layout-v3, modelo A). */
 .narrador { display: flex; align-items: flex-end; gap: 10px; }
@@ -171,3 +202,4 @@
 .narrador-balao b { font-weight: 800; color: var(--cereja); }
 /* Só o dinheiro fica inteiro numa linha; um nome de categoria comprido pode quebrar. */
 .narrador-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.resumo .grafico figcaption { font-family: var(--fonte-titulo); font-weight: 400; font-size: 18px; color: var(--cereja); }

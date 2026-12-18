@@ -41,11 +41,14 @@ async function abrir(db: Banco) {
 // A Testing Library troca o espaço não separável do Intl por espaço comum.
 const reais = (centavos: number) => formatarReais(centavos).replace(/\s/g, ' ');
 const bloco = (nome: string) => screen.getByRole('region', { name: nome });
+/** O valor grande do saldo (o bloco também traz o disponível e a previsão, que podem ter o mesmo valor). */
+const saldoGrande = async (centavos: number) =>
+  waitFor(() => expect(bloco('Saldo total').querySelector('.resumo-valor-grande')).toHaveTextContent(reais(centavos)));
 
 test('mostra o saldo total e as receitas e despesas do mês com a comparação', async () => {
   const { db } = await comDados();
   await abrir(db);
-  expect(await within(bloco('Saldo total')).findByText(reais(310000))).toBeInTheDocument();
+  await saldoGrande(310000);
   const mes = bloco('Receitas e despesas do mês');
   expect(within(mes).getByText(reais(300000))).toBeInTheDocument();
   expect(within(mes).getByText(reais(50000))).toBeInTheDocument();
@@ -67,7 +70,7 @@ test('lançar uma despesa pela folha muda os números e o gráfico de categorias
   await user.click(await within(folha).findByRole('radio', { name: 'Mercado' }));
   await user.click(within(folha).getByRole('button', { name: 'Salvar' }));
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  expect(await within(bloco('Saldo total')).findByText(reais(308000))).toBeInTheDocument();
+  await saldoGrande(308000);
   expect(within(bloco('Receitas e despesas do mês')).getByText(reais(52000))).toBeInTheDocument();
   expect(screen.getByRole('img', { name: `Gastos por categoria: Alimentação ${formatarReais(52000)}` })).toBeInTheDocument();
 });

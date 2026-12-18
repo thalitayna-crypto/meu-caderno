@@ -85,7 +85,7 @@ body { background: var(--gelo); }
 /* A página sobe uma vez ao trocar de área. */
 @media (prefers-reduced-motion: no-preference) {
   /* Sobe com "top", não com transform: um transform prenderia o botão flutuante (fixo) dentro da página. */
-  .conteudo { position: relative; animation: conteudo-sobe 480ms var(--saida) both; }
+  .conteudo { position: relative; animation: conteudo-sobe 480ms var(--saida) backwards; }
   @keyframes conteudo-sobe { from { opacity: .35; top: 10px; } to { top: 0; } }
 }
 .pagina { padding-bottom: 56px; }

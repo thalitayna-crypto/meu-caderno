@@ -14,7 +14,8 @@ import { Narrador } from './Narrador';
 import { useDadosFinancas } from './usoFinancas';
 import './financas.css';
 
-const COR_RECEITAS = areaPorId('estudos').cor;
+/** Receita em verde calmo (o mesmo do token --receita); despesa no azul de Finanças. */
+const COR_RECEITAS = '#2E6B55';
 const COR_DESPESAS = areaPorId('financas').cor;
 
 const dataDoMes = (mes: MesISO) => new Date(`${primeiroDiaDoMes(mes)}T12:00:00Z`);
@@ -92,67 +93,78 @@ export function Resumo() {
   const atrasadas = previsao?.atrasadas ?? [];
   const deHoje = previsao?.aConfirmar.filter((o) => o.data >= hoje) ?? [];
 
+  const { receitas, despesas } = comparacao.atual;
+  const gastoPct = receitas > 0 ? Math.round((despesas / receitas) * 100) : null;
+
   return (
     <section className="resumo" aria-label="Resumo">
       <div className="resumo-mes">
         <button type="button" className="resumo-mes-seta" aria-label="Mês anterior" onClick={() => setMes(mesAnterior)}>‹</button>
         <h2 className="titulo titulo-secao resumo-mes-nome">{formatarMes(mes)}</h2>
         <button type="button" className="resumo-mes-seta" aria-label="Próximo mês" disabled={atual} onClick={() => setMes(somarMeses(mes, 1))}>›</button>
+        {!atual && <button type="button" className="resumo-mes-hoje" onClick={() => setMes(mesDeHoje)}>Voltar para este mês</button>}
       </div>
 
       <Narrador frase={painel.frase} />
 
-      <div className="resumo-grade">
-        <div className="resumo-coluna">
-          <Bloco titulo="Saldo total" className="resumo-saldo">
-            <p className={`resumo-valor resumo-valor-grande${painel.saldo < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(painel.saldo)}</p>
-            <p className="resumo-nota">{atual ? 'Hoje' : `Em ${formatarDiaCurto(painel.corte)}`}</p>
-          </Bloco>
-
-          <Bloco titulo="Receitas e despesas do mês">
-            <dl className="resumo-totais">
-              <div className="resumo-total">
-                <dt><i style={{ background: COR_RECEITAS }} aria-hidden="true" />Receitas</dt>
-                <dd className="resumo-valor resumo-valor-receita">{formatarReais(comparacao.atual.receitas)}</dd>
-                <dd className="resumo-nota">{textoComparacao(comparacao.atual.receitas, comparacao.anterior.receitas, comparacao.percentual.receitas, mesAnterior)}</dd>
+      <div className="resumo-painel">
+        <Bloco titulo="Saldo total" className="resumo-saldo">
+          <p className={`resumo-valor resumo-valor-grande${painel.saldo < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(painel.saldo)}</p>
+          <p className="resumo-nota">{atual ? 'Somando todas as contas, hoje' : `Somando todas as contas, em ${formatarDiaCurto(painel.corte)}`}</p>
+          {previsao && (
+            <dl className="resumo-previsao">
+              <div>
+                <dt>Disponível até o fim do mês</dt>
+                <dd className={`resumo-valor resumo-valor-disponivel${previsao.disponivel < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(previsao.disponivel)}</dd>
               </div>
-              <div className="resumo-total">
-                <dt><i style={{ background: COR_DESPESAS }} aria-hidden="true" />Despesas</dt>
-                <dd className="resumo-valor">{formatarReais(comparacao.atual.despesas)}</dd>
-                <dd className="resumo-nota">{textoComparacao(comparacao.atual.despesas, comparacao.anterior.despesas, comparacao.percentual.despesas, mesAnterior)}</dd>
+              <div>
+                <dt>Previsão do saldo total no fim do mês</dt>
+                <dd className={`resumo-valor${previsao.total < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(previsao.total)}</dd>
               </div>
             </dl>
-          </Bloco>
+          )}
+        </Bloco>
 
-          {previsao && (
-            <div className="resumo-bloco resumo-previsao">
-              <dl className="resumo-totais">
-                <div className="resumo-total">
-                  <dt>Disponível até o fim do mês</dt>
-                  <dd className="resumo-valor resumo-valor-disponivel">{formatarReais(previsao.disponivel)}</dd>
-                </div>
-                <div className="resumo-total">
-                  <dt>Previsão do saldo total no fim do mês</dt>
-                  <dd className={`resumo-valor${previsao.total < 0 ? ' resumo-valor-negativo' : ''}`}>{formatarReais(previsao.total)}</dd>
-                </div>
-              </dl>
+        <Bloco titulo="Receitas e despesas do mês" className="resumo-entradas">
+          <dl className="resumo-totais">
+            <div className="resumo-total resumo-total-receita">
+              <dt><span className="resumo-seta" aria-hidden="true">↑</span>Receitas</dt>
+              <dd className="resumo-valor resumo-valor-receita">{formatarReais(receitas)}</dd>
+              <dd className="resumo-nota">{textoComparacao(receitas, comparacao.anterior.receitas, comparacao.percentual.receitas, mesAnterior)}</dd>
+            </div>
+            <div className="resumo-total resumo-total-despesa">
+              <dt><span className="resumo-seta" aria-hidden="true">↓</span>Despesas</dt>
+              <dd className="resumo-valor">{formatarReais(despesas)}</dd>
+              <dd className="resumo-nota">{textoComparacao(despesas, comparacao.anterior.despesas, comparacao.percentual.despesas, mesAnterior)}</dd>
+            </div>
+          </dl>
+          {gastoPct !== null && (
+            <div className="resumo-proporcao">
+              <p><b>{gastoPct}%</b> do que entrou já saiu{gastoPct > 100 ? ': gastou mais do que recebeu' : ''}.</p>
+              <span className="resumo-proporcao-trilho" aria-hidden="true">
+                <span style={{ width: `${Math.min(gastoPct, 100)}%` }} data-passou={gastoPct > 100 || undefined} />
+              </span>
             </div>
           )}
+        </Bloco>
+      </div>
 
+      {(atrasadas.length > 0 || deHoje.length > 0) && (
+        <div className="resumo-pendencias">
           {atrasadas.length > 0 && (
             <Bloco titulo="Atrasadas" className="resumo-atrasadas">
               <ListaAConfirmar ocorrencias={atrasadas} />
             </Bloco>
           )}
-
           {deHoje.length > 0 && (
             <Bloco titulo="A confirmar">
               <ListaAConfirmar ocorrencias={deHoje} />
             </Bloco>
           )}
         </div>
+      )}
 
-        <div className="resumo-coluna">
+      <div className="resumo-graficos">
           <div className="resumo-bloco">
             {mesesComMovimento >= 2 ? (
               <BarrasAgrupadas
@@ -188,7 +200,6 @@ export function Resumo() {
               </>
             )}
           </div>
-        </div>
       </div>
     </section>
   );

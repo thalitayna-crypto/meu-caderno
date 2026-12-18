@@ -6,6 +6,7 @@ import { useLancador } from './Lancador';
 import { Movimentacoes } from './Movimentacoes';
 import { Recorrentes } from './Recorrentes';
 import { Resumo } from './Resumo';
+import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 import './financas.css';
 
 const ABAS = [
@@ -39,9 +40,7 @@ export function Financas() {
   const escondido = useRolandoParaBaixo();
   return (
     <div className="pagina financas">
-      <header className="pagina-cabecalho">
-        <h1 className="titulo titulo-pagina titulo-solto">Finanças</h1>
-      </header>
+      <FaixaArea area="financas" titulo="Finanças" sub="Saldo, gastos e o que sobra até o fim do mês" />
       <nav aria-label="Seções de Finanças" className="abas">
         {ABAS.map((a) => (
           <NavLink key={a.rota} to={a.rota} end className="aba">{a.titulo}</NavLink>
