@@ -11,10 +11,8 @@
 .etg-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .etg-link:focus-visible, .etg-icone:focus-visible, .etg-mini:focus-visible, .etg-chip:focus-visible, .etg-tag:focus-visible, .etg-grande:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
 .etg-cartao { background: var(--branco); border-radius: var(--raio); padding: 18px 20px; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); min-width: 0; }
-.etg-secao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.etg-secao-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
 .etg-secao-topo .titulo-secao { margin-bottom: 10px; }
-.etg-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-@media (max-width: 760px) { .etg-duas { grid-template-columns: 1fr; } }
 .etg-alerta { margin: 4px 0 0; display: inline-block; padding: 3px 10px; border-radius: 8px; background: #FDEBDD; color: #8F4310; font-size: 13.5px; font-weight: 800; }
 .etg-dica { margin: 0; padding: 12px 16px; border-radius: 16px; background: #E4E9F2; color: #112855; font-weight: 700; }
 .etg-salvo { align-self: center; font-weight: 800; color: #2F4F8F; }
@@ -31,6 +29,8 @@
 .etg-abas { display: flex; gap: 8px; padding: 0 var(--margem) 22px; overflow-x: auto; scrollbar-width: none; }
 .etg-abas::-webkit-scrollbar { display: none; }
 .etg-aba { flex: none; padding: 8px 16px; border-radius: var(--raio-pilula); font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--chocolate); background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); }
+.etg-aba { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px 8px 13px; }
+.etg-aba svg { flex: none; color: #2F4F8F; }
 .etg-aba:hover { background: #EEF1F7; }
 .etg-aba[aria-current="page"] { background: #E2E9F6; color: #112855; box-shadow: inset 0 0 0 2px #2F4F8F; }
 .etg-aba:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
@@ -75,19 +75,8 @@
 .etg-atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
 /* Resumo */
-.etg-resumo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 980px) { .etg-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.etg-resumo-cartao { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px 16px; border: 0; border-radius: var(--raio); background: #fff; box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao); text-decoration: none; color: var(--chocolate); font: inherit; text-align: left; min-width: 0; }
-a.etg-resumo-cartao:hover, button.etg-resumo-cartao:hover { box-shadow: inset 0 0 0 2px #2F4F8F, var(--sombra-cartao); }
-.etg-resumo-cartao:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 2px; }
-.etg-resumo-cartao:first-child { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
-.etg-resumo-cartao:first-child > span:last-child { display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 560px) { .etg-resumo-cartao:first-child { flex-direction: column; align-items: flex-start; gap: 8px; } }
-.etg-resumo-cartao strong { font-size: 15.5px; overflow-wrap: anywhere; }
-.etg-horas { font-size: 15px; }
 .etg-horas-numero { display: inline-block; font-family: var(--fonte-titulo); font-size: 24px; color: #112855; }
 .etg-atrasado { box-shadow: inset 0 0 0 1.5px #C0392B, var(--sombra-cartao); }
-.etg-resumo-hoje { cursor: pointer; }
 .etg-hoje-sim { background: linear-gradient(140deg, #E4E9F2, #fff 80%); box-shadow: inset 0 0 0 2px #2F4F8F, var(--sombra-cartao); }
 
 .etg-anel { position: relative; display: inline-grid; place-items: center; flex: none; }
@@ -159,7 +148,6 @@ a.etg-resumo-cartao:hover, button.etg-resumo-cartao:hover { box-shadow: inset 0 
 .etg-doc-pe:empty { display: none; }
 .etg-prazo { font-size: 13px; font-weight: 800; color: #112855; }
 .etg-prazo-atrasado { color: #A3261A; }
-.etg-lista-compacta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .etg-doc-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px 12px 18px; border-radius: 16px; background: #fff; text-decoration: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--est-cor); }
 .etg-doc-linha:hover { box-shadow: inset 0 0 0 1.5px var(--est-cor); }
 .etg-doc-linha-nome { font-weight: 800; overflow-wrap: anywhere; }
@@ -379,3 +367,97 @@ a.etg-resumo-cartao:hover, button.etg-resumo-cartao:hover { box-shadow: inset 0 
 .etg-portal-campos input:focus-visible { outline: 2.5px solid #274FA0; outline-offset: 1px; }
 .etg-portal-datas { margin-top: 16px; }
 .etg-portal-topo > .nota { margin: 10px 0 0; }
+
+
+/* Painel em duas colunas: robô, horas, dia de estágio, próximos dias e documentos; ao lado, o resumo. */
+.etg-painel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 22px; align-items: start; }
+.etg-principal, .etg-lado { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.etg-principal .etg-secao, .etg-lado .etg-secao { margin: 0; }
+.etg-corpo .titulo-secao { color: var(--cereja); font-size: 21px; }
+@media (max-width: 999px) {
+  .etg-painel { display: flex; flex-direction: column; align-items: stretch; }
+  .etg-principal, .etg-lado { display: contents; }
+  .etg-vivo { order: 1; } .etg-modo-dia { order: 2; } .etg-prazo { order: 3; } .etg-secao:has(#etg-p-dias) { order: 4; }
+  .etg-secao:has(#etg-p-docs) { order: 5; } .etg-lado-cartao:has(#etg-l-docs) { order: 6; } .etg-lado-cartao:has(#etg-p-rel) { order: 7; }
+}
+
+/* Horas cumpridas: o cartão bordô, com a trilha de um pontinho por dia de estágio. */
+.etg-horas-hero {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding: 18px 22px 16px; border-radius: var(--raio);
+  background: var(--cereja); color: #FBE0E7; text-decoration: none; box-shadow: 0 14px 30px -18px var(--cereja); transition: transform var(--transicao);
+}
+.etg-horas-hero:hover { transform: translateY(-2px); }
+.etg-horas-hero:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 3px; }
+.etg-hh-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.etg-hh-rotulo { font-size: 12.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--columbia); }
+.etg-hh-fim { font-size: 13px; font-weight: 650; color: #F3D3DC; }
+.etg-hh-numeros { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.etg-horas-hero .etg-horas-numero { font-family: var(--fonte-texto); font-size: 40px; font-weight: 800; line-height: 1; color: #fff; }
+.etg-hh-de { font-size: 16px; font-weight: 650; color: #F3D3DC; }
+.etg-hh-pct { margin-left: auto; padding: 4px 11px; border-radius: var(--raio-pilula); background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(244, 201, 212, .45); font-size: 13.5px; font-weight: 750; color: #fff; }
+.etg-horas-hero .etg-barra { height: 10px; background: rgba(255, 255, 255, .16); }
+.etg-horas-hero .etg-barra span { background: linear-gradient(90deg, #F4C9D4, #fff); }
+.etg-trilha { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.etg-pip { display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 50%; }
+.etg-pip-feito { background: #F4C9D4; }
+.etg-pip-falta { background: transparent; box-shadow: inset 0 0 0 2.5px #F2A36B; }
+.etg-pip-depois { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1.5px rgba(244, 201, 212, .5); }
+.etg-pip-hoje { outline: 2px solid #fff; outline-offset: 2px; }
+.etg-hh-legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; font-weight: 650; color: #F3D3DC; }
+.etg-hh-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.etg-hh-legenda .etg-pip { width: 10px; height: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .etg-trilha .etg-pip { animation: etg-pip-entra 360ms ease-out both; }
+  .etg-trilha .etg-pip:nth-child(n + 5) { animation-delay: 80ms; }
+  .etg-trilha .etg-pip:nth-child(n + 10) { animation-delay: 160ms; }
+  .etg-trilha .etg-pip:nth-child(n + 15) { animation-delay: 240ms; }
+}
+@keyframes etg-pip-entra { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+
+/* Próximos dias: folhinhas de data. */
+.etg-dias-cartao .etg-dias-lista { gap: 10px; }
+.etg-dias-cartao .etg-dia-chip { width: 58px; padding: 0 0 7px; overflow: visible; box-shadow: inset 0 0 0 1.5px #E1BBC5; color: #5D1426; background: #FFFBFC; }
+.etg-dias-cartao .etg-dia-chip::before { content: ''; display: block; width: 100%; height: 6px; margin-bottom: 5px; border-radius: 16px 16px 0 0; background: #B83E5C; }
+.etg-dias-cartao .etg-dia-chip b { font-size: 21px; font-weight: 800; }
+.etg-dias-cartao .etg-dia-hoje { background: var(--cereja); color: #fff; box-shadow: none; }
+.etg-dias-cartao .etg-dia-hoje::before { background: #F4C9D4; }
+.etg-dias-cartao .etg-dia-feito::after { background: var(--cereja); }
+
+/* Documentos que pedem atenção: lista com divisórias dentro do cartão. */
+.etg-lista-atencao { list-style: none; margin: 0; padding: 6px 20px; }
+.etg-lista-atencao li + li { border-top: 1.5px dotted #EBD3D9; }
+.etg-lista-atencao .etg-doc-linha { margin: 0 -10px; padding: 12px 10px; border-radius: 12px; box-shadow: none; background: none; }
+.etg-lista-atencao .etg-doc-linha:hover { background: #FBF3F5; box-shadow: none; }
+.etg-lista-atencao .etg-doc-linha-nome { display: flex; align-items: center; gap: 10px; }
+.etg-lista-atencao .etg-doc-linha-nome::before { content: ''; flex: none; width: 4px; height: 22px; border-radius: 4px; background: var(--est-cor); }
+
+/* Coluna do lado */
+.etg-docs-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.etg-docs-topo p { margin: 0; font-size: 15px; color: var(--chocolate-2); }
+.etg-docs-topo strong { display: block; font-size: 24px; font-weight: 800; color: var(--chocolate); }
+.etg-lado .etg-anel-cheio { stroke: #B83E5C; }
+.etg-lado .etg-anel b { color: #5D1426; }
+.etg-docs-barra { display: flex; gap: 3px; height: 10px; margin-bottom: 12px; }
+.etg-docs-barra span { border-radius: var(--raio-pilula); }
+.etg-docs-legenda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13.5px; font-weight: 650; color: var(--chocolate-2); }
+.etg-docs-legenda li { display: flex; align-items: center; gap: 7px; }
+.etg-docs-legenda i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.etg-docs-legenda b { margin-left: auto; color: var(--chocolate); font-variant-numeric: tabular-nums; }
+.etg-docs-feito { background: #B83E5C; }
+.etg-docs-assina { background: #E7B416; }
+.etg-docs-andamento { background: #E0873C; }
+.etg-docs-pendente { background: #E4DCDA; }
+.etg-prazo .etg-rotulo { margin: 0 0 10px; }
+.etg-prazo-linha { display: flex; align-items: center; gap: 14px; }
+.etg-prazo-dia {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 56px; height: 64px; border-radius: 16px;
+  background: #FCE6EA; color: #5D1426; box-shadow: inset 0 5px 0 #B83E5C; line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.etg-prazo-dia b { font-size: 22px; font-weight: 800; }
+.etg-prazo-dia small { font-size: 11px; font-weight: 700; }
+.etg-prazo-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.etg-prazo-texto strong { font-size: 16px; color: var(--chocolate); overflow-wrap: anywhere; }
+.etg-prazo.etg-atrasado { box-shadow: inset 0 0 0 1.5px #E0873C, var(--sombra-cartao); }
+.etg-prazo.etg-atrasado .etg-prazo-dia { background: #FDE9DE; color: #A3460F; box-shadow: inset 0 5px 0 #E0873C; }
+.etg-lado .etg-barra span { background: linear-gradient(90deg, #B83E5C, var(--cereja)); }
+@media (max-width: 480px) { .etg-docs-legenda { grid-template-columns: 1fr; } .etg-horas-hero .etg-horas-numero { font-size: 34px; } }

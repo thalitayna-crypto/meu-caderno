@@ -1,3 +1,4 @@
+import { BookOpenText, CalendarDays, FileStack, Info, LayoutGrid, MonitorSmartphone, NotebookPen, StickyNote, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
 import type { DiaISO } from '../../../nucleo/datas';
@@ -20,15 +21,15 @@ import { type DadosDoEstagio, useDadosEstagio } from './usoEstagio';
 import './estagio.css';
 import { FaixaArea } from '../../../visual/componentes/FaixaArea';
 
-const SECOES = [
-  { rota: '', nome: 'Painel' },
-  { rota: 'portal', nome: 'Chamado do portal' },
-  { rota: 'documentos', nome: 'Documentação' },
-  { rota: 'agenda', nome: 'Agenda' },
-  { rota: 'diario', nome: 'Diário de campo' },
-  { rota: 'anotacoes', nome: 'Anotações' },
-  { rota: 'relatorio', nome: 'Relatório final' },
-  { rota: 'informacoes', nome: 'Informações' },
+const SECOES: { rota: string; nome: string; icone: LucideIcon }[] = [
+  { rota: '', nome: 'Painel', icone: LayoutGrid },
+  { rota: 'portal', nome: 'Chamado do portal', icone: MonitorSmartphone },
+  { rota: 'documentos', nome: 'Documentação', icone: FileStack },
+  { rota: 'agenda', nome: 'Agenda', icone: CalendarDays },
+  { rota: 'diario', nome: 'Diário de campo', icone: NotebookPen },
+  { rota: 'anotacoes', nome: 'Anotações', icone: StickyNote },
+  { rota: 'relatorio', nome: 'Relatório final', icone: BookOpenText },
+  { rota: 'informacoes', nome: 'Informações', icone: Info },
 ];
 
 /** Estágio: documentação, agenda, diário de campo e o relatório final, com o robô organizador. */
@@ -95,8 +96,10 @@ function CascoEstagio({ dados }: { dados: DadosDoEstagio }) {
         <span className="etg-faixa-selo" aria-hidden="true">{dados.cfg!.estagio}</span>
       </FaixaArea>
       <nav aria-label="Seções do Estágio" className="etg-abas">
-        {SECOES.map((s) => (
-          <NavLink key={s.rota} to={s.rota ? `/estagio/${s.rota}` : '/estagio'} end={!s.rota} className="etg-aba">{s.nome}</NavLink>
+        {SECOES.map(({ rota, nome, icone: Icone }) => (
+          <NavLink key={rota} to={rota ? `/estagio/${rota}` : '/estagio'} end={!rota} className="etg-aba">
+            <Icone size={16} strokeWidth={1.75} aria-hidden="true" />{nome}
+          </NavLink>
         ))}
       </nav>
       <div className="etg-corpo"><Outlet /></div>

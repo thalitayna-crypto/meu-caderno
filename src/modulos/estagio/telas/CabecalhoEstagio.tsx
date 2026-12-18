@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { formatarDiaCurto, hojeISO } from '../../../nucleo/datas';
 import { Droide } from '../../../visual/componentes/Droide';
-import { ehDiaDeEstagio, falasEstagio, fimPrevisto, formatarHoras, horasCumpridas, prazoDoRelatorio, progressoDocumentos } from '../regras';
+import { diasDeEstagio, falasEstagio, fimPrevisto, formatarHoras, horasCumpridas } from '../regras';
 import { useAcoesEstagio } from './contexto';
-import { Anel, Barra, Prancheta } from './pecas';
+import { Barra, Prancheta } from './pecas';
 import type { DadosDoEstagio } from './usoEstagio';
 
-/** Robô organizador + balão, e os cartões de status geral. */
+/** Robô organizador + balão, e o cartão das horas com a trilha dos dias. */
 export function CabecalhoEstagio({ dados }: { dados: DadosDoEstagio }) {
   const cfg = dados.cfg!;
   const navegar = useNavigate();
@@ -28,16 +28,18 @@ export function CabecalhoEstagio({ dados }: { dados: DadosDoEstagio }) {
 
   const lista = falasEstagio({ hoje, cfg, docs: dados.docs, dias: dados.dias, notas: dados.notas, relatorio: dados.relatorio, portal: dados.portal, aulasHoje: dados.aulasDo(hoje) });
   const fala = mostrarReacao && reacao ? reacao : lista[indice % lista.length];
-  const docs = progressoDocumentos(dados.docs);
   const feitas = horasCumpridas(dados.dias, cfg);
   const fim = fimPrevisto(cfg, dados.dias, hoje);
-  const prazoRel = prazoDoRelatorio(cfg, fim);
-  const prazos = dados.docs.filter((d) => d.prazo && d.status !== 'concluido' && d.status !== 'nao-se-aplica').map((d) => ({ nome: d.nome, dia: d.prazo! }));
-  if (dados.portal?.prazoEnvioTce && !dados.portal.feitos.includes('e2')) prazos.push({ nome: 'Enviar o TCE no portal', dia: dados.portal.prazoEnvioTce });
-  if (prazoRel && !dados.relatorio?.entregue) prazos.push({ nome: 'Entrega do relatório', dia: prazoRel });
-  const proximo = prazos.sort((a, b) => a.dia.localeCompare(b.dia))[0];
-  const diaDeEstagio = ehDiaDeEstagio(cfg, hoje);
-  const registrado = dados.dias.some((d) => d.dia === hoje);
+  const pct = cfg.cargaTotal ? Math.min(100, Math.round((feitas / cfg.cargaTotal) * 100)) : 0;
+  // A trilha: um pontinho por dia de estágio, do início ao fim previsto.
+  const registrados = new Set(dados.dias.map((d) => d.dia));
+  const trilha = cfg.inicio && fim
+    ? [...new Set([...diasDeEstagio(cfg, cfg.inicio, fim, fim), ...registrados])].sort().map((dia) => ({
+      dia, estado: registrados.has(dia) ? 'feito' : dia < hoje ? 'falta' : 'depois',
+    }))
+    : [];
+  const contagem = { feito: 0, falta: 0, depois: 0 };
+  for (const t of trilha) contagem[t.estado as keyof typeof contagem]++;
 
   return (
     <section className="etg-vivo" aria-label="Seu robô do estágio">
@@ -68,27 +70,30 @@ export function CabecalhoEstagio({ dados }: { dados: DadosDoEstagio }) {
         </div>
       </div>
 
-      <div className="etg-resumo">
-        <Link to="/estagio/documentos" className="etg-resumo-cartao">
-          <Anel valor={docs.concluidos} total={docs.total} rotulo={`${docs.concluidos} de ${docs.total} documentos concluídos`} />
-          <span><span className="etg-rotulo">Documentação</span><strong>{docs.concluidos} de {docs.total} concluídos</strong></span>
-        </Link>
-        <Link to="/estagio/agenda" className="etg-resumo-cartao etg-resumo-horas">
-          <span className="etg-rotulo">Horas cumpridas</span>
-          <strong className="etg-horas"><span key={feitas} className="etg-horas-numero">{formatarHoras(feitas)}</span> / {formatarHoras(cfg.cargaTotal)}</strong>
-          <Barra valor={feitas} total={cfg.cargaTotal} rotulo="Horas cumpridas" />
-          {fim && <span className="etg-sub">{feitas >= cfg.cargaTotal ? `Concluídas em ${formatarDiaCurto(fim)}` : `Término previsto: ${formatarDiaCurto(fim)}`}</span>}
-        </Link>
-        <div className={`etg-resumo-cartao etg-resumo-prazo${proximo && proximo.dia < hoje ? ' etg-atrasado' : ''}`}>
-          <span className="etg-rotulo">Próximo prazo</span>
-          {proximo ? <><strong>{proximo.nome}</strong><span className="etg-sub">{formatarDiaCurto(proximo.dia)}{proximo.dia < hoje ? ' · atrasado' : ''}</span></> : <span className="etg-sub">Nenhum prazo marcado.</span>}
-        </div>
-        <button type="button" className={`etg-resumo-cartao etg-resumo-hoje${diaDeEstagio ? ' etg-hoje-sim' : ''}`} onClick={() => abrirDia(hoje)}>
-          <span className="etg-rotulo">Hoje</span>
-          <strong>{diaDeEstagio ? (registrado ? 'Dia registrado ✓' : 'Dia de estágio') : 'Sem estágio hoje'}</strong>
-          <span className="etg-sub">{diaDeEstagio && !registrado ? 'Toque para registrar' : 'Registrar um dia'}</span>
-        </button>
-      </div>
+      <Link to="/estagio/agenda" className="etg-horas-hero" aria-label={`Horas cumpridas: ${formatarHoras(feitas)} de ${formatarHoras(cfg.cargaTotal)}. Abrir a agenda`}>
+        <span className="etg-hh-topo">
+          <span className="etg-hh-rotulo">Horas cumpridas</span>
+          {fim && <span className="etg-hh-fim">{feitas >= cfg.cargaTotal ? `Concluídas em ${formatarDiaCurto(fim)}` : `Término previsto: ${formatarDiaCurto(fim)}`}</span>}
+        </span>
+        <span className="etg-hh-numeros">
+          <strong key={feitas} className="etg-horas-numero">{formatarHoras(feitas)}</strong>
+          <span className="etg-hh-de">de {formatarHoras(cfg.cargaTotal)}</span>
+          <span className="etg-hh-pct">{pct}%</span>
+        </span>
+        <Barra valor={feitas} total={cfg.cargaTotal} rotulo="Horas cumpridas" />
+        {trilha.length > 0 && (
+          <span className="etg-trilha" role="img" aria-label={`Dias de estágio: ${contagem.feito} registrados, ${contagem.falta} sem registro, ${contagem.depois} por vir`}>
+            {trilha.map((t) => <i key={t.dia} className={`etg-pip etg-pip-${t.estado}${t.dia === hoje ? ' etg-pip-hoje' : ''}`} aria-hidden="true" />)}
+          </span>
+        )}
+        {trilha.length > 0 && (
+          <span className="etg-hh-legenda" aria-hidden="true">
+            <span><i className="etg-pip etg-pip-feito" />{contagem.feito} registrados</span>
+            {contagem.falta > 0 && <span><i className="etg-pip etg-pip-falta" />{contagem.falta} sem registro</span>}
+            <span><i className="etg-pip etg-pip-depois" />{contagem.depois} por vir</span>
+          </span>
+        )}
+      </Link>
     </section>
   );
 }
