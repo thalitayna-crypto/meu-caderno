@@ -56,10 +56,10 @@ test('o caracol saiu do app', () => {
   expect(achados).toEqual([]);
 });
 
-test('ícones apontam para o droide', () => {
-  expect(ler('index.html')).toContain('icones/droide.svg');
-  expect(ler('vite.config.ts')).toContain("'icones/droide.svg'");
-  expect(existsSync(join(RAIZ, 'public/icones/droide.svg'))).toBe(true);
+test('ícones apontam para o coração TL', () => {
+  expect(ler('index.html')).toContain('icones/coracao-tl.svg');
+  expect(ler('vite.config.ts')).toContain("'icones/coracao-tl.svg'");
+  expect(existsSync(join(RAIZ, 'public/icones/coracao-tl.svg'))).toBe(true);
   expect(existsSync(join(RAIZ, 'public/icones/caracol.svg'))).toBe(false);
 });
 

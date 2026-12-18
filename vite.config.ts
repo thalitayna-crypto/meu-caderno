@@ -15,7 +15,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icones/droide.svg', 'icones/apple-touch-icon.png'],
+      includeAssets: ['icones/coracao-tl.svg', 'icones/apple-touch-icon.png'],
       manifest: {
         name: "Thali's Life",
         short_name: "Thali's Life",
