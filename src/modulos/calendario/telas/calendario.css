@@ -1,74 +1,128 @@
 /* Calendário: cor da área vinho #5E1428 (a mesma da marca), tom #FBEAF0. */
 
 .calendario .pagina-corpo, .calendario-corpo { padding: 0 var(--margem) 96px; }
-.calendario-corpo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.calendario-corpo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+.calendario-lado { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (min-width: 900px) { .calendario-lado { position: sticky; top: 110px; } }
 @media (max-width: 899px) { .calendario-corpo { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
-/* Cartões brancos, como os blocos do Resumo. */
-.calendario-mes, .calendario-dia-painel {
-  background: var(--branco); border-radius: var(--raio); padding: 18px;
-  box-shadow: inset 0 0 0 1px var(--borda), var(--sombra-cartao);
+/* O mês em moldura dupla, como a agenda de Hoje; o painel do dia e "Depois" em cartões brancos. */
+.calendario-mes { background: var(--branco); border: 1.5px solid var(--columbia); border-radius: var(--raio); padding: 6px; box-shadow: var(--sombra-cartao); }
+.calendario-mes-dentro { border: 1.5px dashed var(--lilas); border-radius: calc(var(--raio) - 6px); padding: 14px; }
+.calendario-dia-painel, .calendario-proximos {
+  background: var(--branco); border-radius: var(--raio); padding: 18px 20px;
+  box-shadow: inset 0 0 0 1.5px var(--borda), var(--sombra-cartao);
 }
 
 /* Navegação do mês */
 .calendario-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.calendario-mes-nome { min-width: 0; flex: 1; }
-.calendario-mes-nome::first-letter { }
+.calendario-mes-nome { min-width: 0; flex: 1; order: 0; font-size: 24px; color: var(--cereja); }
 .calendario-seta {
   flex: none; width: 38px; height: 38px; border: 0; border-radius: var(--raio-pilula); cursor: pointer;
   background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--borda); color: var(--cereja); font-size: 22px; line-height: 1; padding-bottom: 3px;
   transition: background-color var(--transicao);
 }
 .calendario-seta:hover { background: var(--columbia-claro); }
-.calendario-mes-nome { order: 0; }
 .calendario-hoje { flex: none; padding: 7px 14px; font-size: 14px; }
 
-/* Grade: 7 colunas, cabeçalho com os dias da semana. */
+/* Grade: 7 colunas; fim de semana em rosa bem claro; no computador cada dia mostra até dois títulos. */
 .calendario-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .calendario-semana { text-align: center; font-size: 13px; font-weight: 700; color: var(--chocolate-2); padding-bottom: 6px; }
 .calendario-dia {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0;
   min-height: 56px; padding: 7px 2px 6px; border: 0; border-radius: 14px; cursor: pointer;
   background: transparent; color: var(--chocolate); font: inherit;
   transition: background-color var(--transicao), box-shadow var(--transicao);
 }
+.calendario-grade > .calendario-dia:nth-child(7n + 6), .calendario-grade > .calendario-dia:nth-child(7n + 7) { background: color-mix(in srgb, var(--columbia-claro) 45%, transparent); }
 .calendario-dia:hover { background: var(--columbia-claro); }
 .calendario-dia:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 1px; }
-.calendario-dia-fora { color: #9C8C88; }
+.calendario-dia-fora { color: #A8979C; }
+.calendario-dia-fora .calendario-eventos { opacity: .6; }
 .calendario-numero {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
   font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
-/* Hoje: número em cereja cheia. Escolhido: contorno cereja no dia inteiro. */
+/* Hoje: número em vinho cheio. Escolhido: contorno vinho no dia inteiro. */
 .calendario-dia[aria-current="date"] .calendario-numero { background: var(--cereja); color: #fff; }
-.calendario-dia[aria-pressed="true"] { background: var(--columbia-claro); box-shadow: inset 0 0 0 2px var(--cereja); }
+.calendario-grade > .calendario-dia[aria-pressed="true"] { background: var(--columbia-claro); box-shadow: inset 0 0 0 2px var(--cereja); }
 .calendario-marcas { display: flex; gap: 3px; height: 6px; }
 .calendario-marca { width: 6px; height: 6px; border-radius: 50%; }
+.calendario-eventos { display: none; }
+@media (min-width: 900px) {
+  .calendario-dia { min-height: 88px; align-items: stretch; padding: 6px 5px; }
+  .calendario-numero { width: 28px; height: 28px; font-size: 14px; }
+  .calendario-dia-cheio .calendario-marcas { display: none; }
+  .calendario-eventos { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .calendario-evento {
+    display: block; min-width: 0; padding: 2px 6px; border-radius: 7px; text-align: left;
+    font-size: 11.5px; font-weight: 650; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: color-mix(in srgb, var(--area) 13%, var(--branco)); color: color-mix(in srgb, var(--area) 80%, #1A0610);
+    box-shadow: inset 2.5px 0 0 0 var(--area);
+  }
+  .calendario-evento-mais { font-size: 11.5px; font-weight: 750; color: var(--chocolate-2); text-align: left; padding-left: 6px; }
+}
 @media (max-width: 899px) {
-  .calendario-mes, .calendario-dia-painel { padding: 14px 10px; }
+  .calendario-mes-dentro { padding: 10px 6px; }
+  .calendario-mes-nome { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calendario-dia-painel, .calendario-proximos { padding: 16px; }
   .calendario-dia { min-height: 48px; border-radius: 12px; }
   .calendario-numero { width: 28px; height: 28px; font-size: 14.5px; }
-  .calendario-dia-painel { padding: 16px; }
 }
 
-/* Lista do dia */
-.calendario-dia-painel > h2 { margin-bottom: 8px; }
-.calendario-lista { list-style: none; margin: 0; padding: 0; }
-.calendario-lista li + li { border-top: 1.5px dotted var(--columbia); }
+/* Painel do dia: o dia grande, a contagem e a lista em linha do tempo. */
+.calendario-dia-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.calendario-dia-grande {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; height: 62px; border-radius: 18px;
+  background: var(--cereja); color: #fff;
+}
+.calendario-dia-grande b { font-size: 26px; line-height: 1; font-weight: 800; }
+.calendario-dia-grande small { font-size: 12px; font-weight: 650; color: var(--columbia); }
+.calendario-dia-topo .titulo-secao { margin: 0; font-size: 20px; color: var(--cereja); }
+.calendario-dia-conta { font-size: 13.5px; color: var(--chocolate-2); }
+.calendario-lista { list-style: none; margin: 0; padding: 0; position: relative; }
+.calendario-lista::before { content: ''; position: absolute; left: 97px; top: 22px; bottom: 22px; border-left: 2px dotted var(--columbia); }
 .calendario-item {
-  display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%;
-  padding: 12px 8px; margin: 0 -8px; border: 0; border-radius: 12px; background: none; cursor: pointer;
-  font: inherit; color: inherit; text-align: left; text-decoration: none;
+  display: grid; grid-template-columns: 74px 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%;
+  padding: 10px 8px; margin: 0 -8px; border: 0; border-radius: 12px; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; text-decoration: none; position: relative;
   transition: background-color var(--transicao);
   box-sizing: content-box;
 }
 .calendario-item:hover { background: var(--gelo); }
 .calendario-item:focus-visible { outline: 2.5px solid var(--cereja); outline-offset: 0; }
+.calendario-ponto {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--branco); color: var(--area); box-shadow: inset 0 0 0 1.5px var(--area);
+}
 .calendario-hora { font-weight: 800; font-size: 13.5px; color: var(--cereja); font-variant-numeric: tabular-nums; }
 .calendario-texto { display: flex; flex-direction: column; min-width: 0; }
-.calendario-titulo { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.calendario-titulo { font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
 .calendario-local { font-size: 13px; color: var(--chocolate-2); overflow-wrap: anywhere; }
 .calendario-vazio { display: flex; align-items: center; gap: 12px; padding: 8px 0 4px; color: var(--chocolate-2); }
+.calendario-adicionar {
+  margin-top: 10px; width: 100%; padding: 10px; border: 1.5px dashed var(--columbia); border-radius: 14px; background: none; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 14px; color: var(--cereja); transition: background-color var(--transicao);
+}
+.calendario-adicionar:hover { background: var(--columbia-claro); }
+@media (max-width: 480px) {
+  .calendario-item { grid-template-columns: 62px 28px minmax(0, 1fr); }
+  .calendario-item .etiqueta { display: none; }
+  .calendario-lista::before { left: 85px; }
+}
+
+/* "Depois, em dezembro": os próximos itens do mês; tocar abre o dia. */
+.calendario-proximos .titulo-secao { font-size: 18px; color: var(--cereja); margin-bottom: 6px; }
+.calendario-proximos ul { list-style: none; margin: 0; padding: 0; }
+.calendario-proximos li + li { border-top: 1.5px dotted var(--columbia); }
+.calendario-proximo {
+  display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%;
+  padding: 9px 6px; margin: 0 -6px; box-sizing: content-box; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit;
+}
+.calendario-proximo:hover { background: var(--gelo); }
+.calendario-proximo-dia { font-size: 13px; font-weight: 750; color: color-mix(in srgb, var(--area) 80%, #1A0610); }
+.calendario-proximo-titulo { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calendario-proximo-hora { font-size: 13px; color: var(--chocolate-2); font-variant-numeric: tabular-nums; }
 
 /* Folha do compromisso: formulário comum em visual/componentes.css (.folha-form). */
 .compromisso-dia-todo { justify-self: start; margin-bottom: 4px; }
